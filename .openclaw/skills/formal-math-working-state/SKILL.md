@@ -160,7 +160,15 @@ A checkpoint (`χ`) is required at:
 | before `HUMAN_GATE` / `HUMAN_MERGE_READY` exit | the controller |
 | every K mutations (K = 10) | any companion skill, opportunistic |
 
-A checkpoint is **idempotent** — calling it twice with no intervening writes produces the same row and increments `checkpoint_count` by one. This is by design: a context-compaction-aware runtime that has just restored state will checkpoint to record "I am here now" and the next compaction will see the new `state_entered_at`.
+Each successful checkpoint updates the existing working-state row, resets
+`state_entered_at` to the checkpoint time, increments `checkpoint_count` once,
+and appends one `working_state_checkpoint` log entry. Calling it again has
+those effects again, even if the other state fields are unchanged.
+
+If a checkpoint result is uncertain, read the saved state and checkpoint log
+before retrying. When the log confirms that the intended checkpoint completed,
+reuse that result. A deliberate new checkpoint after recovery records a new
+entry time and counts as a separate call.
 
 ### Recovery After Context Compaction
 
