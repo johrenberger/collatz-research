@@ -9,7 +9,7 @@ description: "Invoke Codex as an independent reviewer when RCS >= 24, three proo
 
 Codex is an **independent reviewer**, not a continuation of MiniMax's repair loop. Codex must not be used to launder MiniMax hypotheses back into the workflow.
 
-> **Stage 1 routing:** the Codex review invocation itself is `effect_label = "code_review"`. It MUST be dispatched via `formal-math-effect-dispatch` with `tools_allow = [read, browser, exec:gh PR view, exec:gh api]` (per `collatz-pr-review-gate`). The reviewer MUST be spawned with a different model alias from the orchestrator (per `collatz-pr-review-gate`: `openai/gpt-5.6-terra`). One-shot; no follow-ups; parent sees only the typed review record.
+> **Stage 1 routing:** the Codex review invocation itself is `effect_label = "code_review"`. It MUST be dispatched via `formal-math-effect-dispatch` with `tools_allow = [read, browser, exec:gh PR view, exec:gh api]` (per `collatz-pr-review-gate`). The reviewer MUST be spawned with a different model alias from the orchestrator (`openai/gpt-5.6-terra` for this structural escalation). This is a one-shot diagnostic review with no follow-ups. The parent sees only the typed review record. Feature PR reviews follow the separate route and continuation rules in `docs/codex-pr-review-gate.md`.
 
 ## When to Invoke Codex
 

@@ -158,7 +158,7 @@ The optimizer is invoked the first time on the following known opportunities:
 | Target | Law | Expected gain |
 |---|---|---|
 | PR_REVIEW: `fetch_pr_comments ‖ fetch_ci_status ‖ fetch_last_diff` (replace the `OPEN_OR_VERIFY_PR` step's three sequential `gh` calls) | L3 | up to 3× latency reduction on PR_REVIEW entry |
-| `DISPATCH_REVIEW` of gpt-5.6-terra: parallel fetch of PR URL, head SHA, last review SHA, reviewer model registration check | L3 | up to 4× latency reduction on review dispatch |
+| `DISPATCH_REVIEW` for the reviewer route pinned by `scripts/dispatch_codex_pr_review.py`: parallel fetch of PR URL, head SHA, last review SHA, reviewer model registration check | L3 | up to 4× latency reduction on review dispatch |
 | `NARROW_VALIDATE.v1` extraction across `formal-math-validate` and `formal-math-pr-review` | L2 + L5 | drift impossible, single edit propagates |
 | `GIT_HEAD.v1` extraction across 4 sites | L5 | drift impossible, 1 fewer API call per dispatch |
 | PR_REVIEW arm specialization (`RE_VALIDATE_P1` vs `RE_VALIDATE_P2`) | L4 | up to 60% wallclock reduction on P2 path |
