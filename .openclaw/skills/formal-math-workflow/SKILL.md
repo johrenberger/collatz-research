@@ -9,11 +9,45 @@ Use for a bounded Lean proof, Python certificate tool, or Lean/Python bridge
 work packet in `johrenberger/collatz-research`. Do not use it for ordinary
 documentation or repository-administration work.
 
+## Verify runtime capabilities before dispatch
+
+Before entering the formal state machine, identify the installed runtime and
+verify that it can route effect-labeled requests with scoped tools and typed
+results, enforce per-leaf and aggregate story bounds, and read and recover
+durable typed working state. Check the implementation and its available
+validation evidence for the installed version. A skill description, SQL
+schema, or declared budget describes a contract; it does not establish that
+the runtime enforces it.
+
+This checkout contains `scripts/agent_lifecycle.py` for per-turn limits and
+review handoffs, and `scripts/dispatch_codex_pr_review.py` for the standalone
+PR review protocol. Those capabilities are narrower than this controller's
+contract. The checkout does not supply the general effect dispatcher, the
+composite story budget checker, or the durable formal-math working-state API.
+An installation can supply those components separately if their capabilities
+are verified.
+
+At each dispatch, confirm the required capability is available and the leaf
+fits its approved bounds. Before yielding on a wait, also verify that the
+runtime can persist the handle and deliver the required completion event.
+On resume, recover the checkpoint and recheck the capabilities and remaining
+bounds relevant to the next action.
+
+If a required capability is missing or cannot be verified, enter
+`HUMAN_GATE` before the affected operation. Report the story or packet,
+blocked action, missing capability, evidence checked, and last verified
+checkpoint if one exists. Use the current session for this handoff if durable
+state is unavailable. Read-only inspection to establish capability status is
+allowed. Do not bypass the dispatcher with inline execution, start repair or
+delivery, or claim a budget, checkpoint, watcher, or review was enforced
+without evidence. Resume when the required capabilities are verified. A
+separately requested standalone PR review follows its own repository protocol.
+
 ## Load only what the current state needs
 
-At every state entry, read `formal-math-working-state` for the story. Then
-read the named companion skill for that state; do not preload every companion
-or its schemas.
+At every state entry, read the story's record through the verified working-state
+API. Consult `formal-math-working-state` when you need the schema or recovery
+contract. Load only the companion listed for the current state.
 
 | State | Required companion |
 |---|---|
@@ -27,7 +61,7 @@ or its schemas.
 | DELIVER | no additional companion; use the delivery transition below |
 | PR_REVIEW | `formal-math-pr-review` |
 
-Every primitive is dispatched through `formal-math-effect-dispatch` with one
+Once preflight passes, every workflow primitive is dispatched through `formal-math-effect-dispatch` with one
 effect label: `deterministic`, `code_review`, or `op_LLM`. Pass typed results
 between states; do not paste raw build logs, diffs, review prose, or whole
 source files into the controller context.
