@@ -58,7 +58,7 @@ The dispatcher refuses to launch a leaf whose declared `c_max` is below the tool
 
 ## Branch Resolution
 
-Resolve the current GitHub default branch at runtime. Do not hard-code `main`. At the time of the workflow spec generation, the default branch was `agent/bootstrap-research-monorepo`.
+Resolve the current GitHub default branch at runtime. Do not hard-code `main`.
 
 ## Transition (Pass)
 
