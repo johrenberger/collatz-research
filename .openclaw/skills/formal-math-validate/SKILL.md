@@ -15,11 +15,9 @@ VALIDATE runs the narrowest meaningful gate first, then progressively broader ga
 
 1. During repair, run the narrowest target-specific Lean/Python check first, then
    affected subsystem checks. Keep these checks narrow while iterating.
-2. Before story completion, run the canonical final gate exactly once:
-
-   ```bash
-   python3 scripts/full_validate.py
-   ```
+2. Before story completion, dispatch `call(FULL_VALIDATE.v1)` exactly once.
+   Use the invocation and leaf budget in
+   [the canonical skill](../formal-math-extracted-full_validate-v1/SKILL.md).
 
 The tested helper runs `make ci` once and retains its complete output in a log
 outside the controller's stdout. `make ci` runs format-check, lint, the full
@@ -29,7 +27,7 @@ subset of that full pytest suite (`tests/test_checker.py` and
 exit or timeout fails closed and transitions to `CLASSIFY_FAILURE`; do not skip
 or retry the gate without a new hypothesis.
 
-Per-leaf `c_max` for VALIDATE (default — overridable per work packet):
+Per-leaf `c_max` for narrow checks (defaults — overridable per work packet):
 
 ```yaml
 validate_c_max:
@@ -38,7 +36,6 @@ validate_c_max:
   test:           { tokens: 0, wallclock_seconds: 600 }
   lean:           { tokens: 0, wallclock_seconds: 900 }
   cert-test:      { tokens: 0, wallclock_seconds: 600 }
-  ci:             { tokens: 0, wallclock_seconds: 1500 }
 ```
 
 The dispatcher refuses to launch a leaf whose declared `c_max` is below the tool's expected runtime. If `make lean` overruns its `c_max`, the dispatcher emits `failure_signature { tool:"make", category:"timeout", … }` and the controller transitions to `CLASSIFY_FAILURE → INVESTIGATE`.
