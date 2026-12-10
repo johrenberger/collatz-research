@@ -24,9 +24,10 @@ review artifact, not the controller prompt.
    gate evidence.
 
 The reviewer may inspect and comment but must not edit, push, resolve threads,
-or merge. Use a model route different from the implementation session when one
-is available. If the requested route is unavailable, stop at `HUMAN_GATE`;
-never substitute an unbounded continuation.
+or merge. Use the route pinned by `scripts/dispatch_codex_pr_review.py` and documented in
+`docs/codex-pr-review-gate.md`: `openai/gpt-6.1-terra` at `high` reasoning effort,
+independent of the implementation session. Stop at `HUMAN_GATE` if that route
+is unavailable or would violate reviewer independence.
 
 ## Findings and transitions
 
@@ -35,13 +36,18 @@ never substitute an unbounded continuation.
   termination check; then transition to `HUMAN_MERGE_READY`.
 - **P0, architecture/mathematical decision, dispatch failure, or budget
   violation:** transition to `HUMAN_GATE` without autonomous repair.
-- **P1:** write a falsifiable repair hypothesis, make one bounded change,
-  validate it, push it, and start a new round for the new SHA.
+- **P1:** confirm a review round remains before editing. Write a falsifiable repair
+  hypothesis, make one bounded change, validate it, push it, and start a new
+  round for the new SHA.
+  Resume the existing reviewer using the prior receipt's continuation handle,
+  subject to the exceptions in the repository review protocol.
 - **P2:** fix when inexpensive; otherwise only a maintainer may defer it.
 
-Two total review rounds are permitted by default; the repository protocol
-allows at most three total rounds, including the initial review. Any unresolved
-third round is `HUMAN_GATE`; no fourth round may start. Include reviewed SHAs,
+Two total review rounds are permitted by default. The repository protocol caps
+review at three total rounds, including the initial review and any serial
+independent second opinion. Honor any lower finite plan budget. If the allowed
+rounds are exhausted with unresolved findings, enter `HUMAN_GATE`; no fourth
+round may start. Include reviewed SHAs,
 typed findings, hypotheses, validation records, and the last-green commit.
 
 ## Validation scope

@@ -25,7 +25,7 @@ Three labels only. Adding a fourth requires an ADR-equivalent change to this ski
 | `effect_label` | What runs | Returns | May use model reasoning context? |
 |---|---|---|---|
 | `deterministic` | orchestrator `exec` / `read` / `apply_patch` directly on the host. No spawned subagent, no model call. | a typed record (see "Return Schema" below) | **no** |
-| `code_review` | spawned isolated subagent with `toolsAllow` restricted to read/inspection. **Never** edit, push, or merge. | a typed record (addressed/unresolved/suggested_changes) | **no** in the parent context; one-shot in the subagent |
+| `code_review` | spawned isolated subagent with `toolsAllow` restricted to read/inspection. **Never** edit, push, or merge. | a typed record (addressed/unresolved/suggested_changes) | **no** in the parent context; one bounded review per dispatch |
 | `op_LLM` | runs in model reasoning context (orchestrator or another same-model subagent with full tool access scoped to the leaf). | a typed record | **yes** |
 
 ## Required Pre-Dispatch Declaration
@@ -60,10 +60,15 @@ effect_label = "deterministic"
    -> capture stdout / file content / exit code into a typed record
    -> no spawned session, no model call
 
-effect_label = "code_review"
+effect_label = "code_review" and parent_state = "PR_REVIEW"
+   -> use scripts/dispatch_codex_pr_review.py and the repository PR review protocol
+   -> resume from the prior receipt's continuation handle when the protocol requires it
+   -> parent context sees only the typed record
+
+effect_label = "code_review" outside PR_REVIEW
    -> sessions_spawn(
         runtime: "subagent",
-        model:   "<cheapest viable model>"      # never the same model as the orchestrator
+        model:   "<reviewer route declared by the calling skill>"      # never the same model as the orchestrator
         agentId: "default"
         context: "isolated"
         toolsAllow: <scope.tools_allow>
@@ -83,7 +88,7 @@ effect_label = "op_LLM"
 
 ### Why a different model for `code_review`
 
-The existing controller's invariant #9 ("Codex review is independent, not continuation bias") generalises: any code-review effect must not be performed by the same model that performed the implementation. The current `collatz-pr-review-gate` skill already specifies `openai/gpt-5.6-terra` as the reviewer. The dispatcher respects that. If the reviewer model is unset, the dispatcher fails closed and surfaces a `model_resolution_required` typed record.
+The existing controller's invariant #9 ("Codex review is independent, not continuation bias") generalises: any code-review effect must not be performed by the same model that performed the implementation. For PR review, the executable route is pinned by `scripts/dispatch_codex_pr_review.py` to `openai/gpt-6.1-terra` at `high` reasoning effort. Apply the round limits and continuation rules in `docs/codex-pr-review-gate.md`. Structural escalation uses the route in `formal-math-codex-escalate`. If the required reviewer route is unset, unavailable, or incompatible with reviewer independence, fail closed and surface a `model_resolution_required` typed record.
 
 ## Return Schema (Mandatory Typed Record)
 
