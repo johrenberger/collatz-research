@@ -1,6 +1,6 @@
 ---
 name: formal-math-extractor
-description: "L2/L5 auto-extraction. Scans the formal-math skills library for repeated sub-sequences, matches against known canonical patterns, and (on --apply) creates the canonical FAOP file and rewrites the call sites. The Stage 5 tool that makes REVIEW_ROUND.v1, GIT_HEAD.v1, NARROW_VALIDATE.v1, and CHECKPOINT_AND_LOG.v1 repeatable rather than hand-coded."
+description: "L2/L5 auto-extraction. Scans the formal-math skills library for repeated sub-sequences, matches against known canonical patterns, and proposes a canonical FAOP file and call-site rewrites with the apply subcommand. Apply is a dry run by default; pass --commit to write files. The Stage 5 tool that makes REVIEW_ROUND.v1, GIT_HEAD.v1, NARROW_VALIDATE.v1, and CHECKPOINT_AND_LOG.v1 repeatable rather than hand-coded."
 ---
 
 # Formal Math Engineering — Extractor (L2/L5 auto-extraction)

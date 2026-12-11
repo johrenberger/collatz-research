@@ -1,6 +1,6 @@
 ---
 name: formal-math-baseline
-description: "Capture the last-known-good Lean/Python build state before any modification; required first state on `formal-math-engineering`."
+description: "Capture the last-known-good Lean/Python build state before any modification; required after DISCOVERY and PLAN and before IMPLEMENT in `formal-math-engineering`."
 ---
 
 # Formal Math Engineering — BASELINE State
