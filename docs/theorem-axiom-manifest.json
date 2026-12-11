@@ -11,7 +11,7 @@
       "name": "CollatzResearch.AffineMap.comp_apply_eq",
       "simple_name": "AffineMap.comp_apply_eq",
       "module": "CollatzResearch.Affine",
-      "location": "Lean/CollatzResearch/Affine.lean:155",
+      "location": "Lean/CollatzResearch/Affine.lean:158",
       "tier": "conditional_generic_theorem",
       "approved_axioms": [
         "Classical.choice",
@@ -25,7 +25,7 @@
       "name": "CollatzResearch.AffineMap.comp_assoc",
       "simple_name": "AffineMap.comp_assoc",
       "module": "CollatzResearch.Affine",
-      "location": "Lean/CollatzResearch/Affine.lean:83",
+      "location": "Lean/CollatzResearch/Affine.lean:86",
       "tier": "kernel_proof",
       "approved_axioms": [
         "propext"
@@ -37,7 +37,7 @@
       "name": "CollatzResearch.AffineMap.comp_id_left",
       "simple_name": "AffineMap.comp_id_left",
       "module": "CollatzResearch.Affine",
-      "location": "Lean/CollatzResearch/Affine.lean:89",
+      "location": "Lean/CollatzResearch/Affine.lean:92",
       "tier": "kernel_proof",
       "approved_axioms": [
         "propext"
@@ -49,7 +49,7 @@
       "name": "CollatzResearch.AffineMap.comp_id_right",
       "simple_name": "AffineMap.comp_id_right",
       "module": "CollatzResearch.Affine",
-      "location": "Lean/CollatzResearch/Affine.lean:95",
+      "location": "Lean/CollatzResearch/Affine.lean:98",
       "tier": "kernel_proof",
       "approved_axioms": [
         "propext"
@@ -89,8 +89,78 @@
       "name": "CollatzResearch.BranchWord.appliesTo",
       "simple_name": "BranchWord.appliesTo",
       "module": "CollatzResearch.Affine",
-      "location": "Lean/CollatzResearch/Affine.lean:215",
+      "location": "Lean/CollatzResearch/Affine.lean:218",
       "tier": "kernel_proof",
+      "approved_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "native_axiom_owners": {},
+      "native_axiom_names": []
+    },
+    {
+      "name": "CollatzResearch.BranchWord.closedForm",
+      "simple_name": "BranchWord.closedForm",
+      "module": "CollatzResearch.BranchWordSemantics",
+      "location": "Lean/CollatzResearch/BranchWordSemantics.lean:233",
+      "tier": "conditional_generic_theorem",
+      "approved_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "native_axiom_owners": {},
+      "native_axiom_names": []
+    },
+    {
+      "name": "CollatzResearch.BranchWord.closedForm_divisible",
+      "simple_name": "BranchWord.closedForm_divisible",
+      "module": "CollatzResearch.BranchWordSemantics",
+      "location": "Lean/CollatzResearch/BranchWordSemantics.lean:245",
+      "tier": "conditional_generic_theorem",
+      "approved_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "native_axiom_owners": {},
+      "native_axiom_names": []
+    },
+    {
+      "name": "CollatzResearch.BranchWord.closedForm_execute",
+      "simple_name": "BranchWord.closedForm_execute",
+      "module": "CollatzResearch.BranchWordSemantics",
+      "location": "Lean/CollatzResearch/BranchWordSemantics.lean:189",
+      "tier": "conditional_generic_theorem",
+      "approved_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "native_axiom_owners": {},
+      "native_axiom_names": []
+    },
+    {
+      "name": "CollatzResearch.BranchWord.descent_criterion",
+      "simple_name": "BranchWord.descent_criterion",
+      "module": "CollatzResearch.BranchWordSemantics",
+      "location": "Lean/CollatzResearch/BranchWordSemantics.lean:265",
+      "tier": "conditional_generic_theorem",
+      "approved_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "native_axiom_owners": {},
+      "native_axiom_names": []
+    },
+    {
+      "name": "CollatzResearch.BranchWord.descent_criterion_nat",
+      "simple_name": "BranchWord.descent_criterion_nat",
+      "module": "CollatzResearch.BranchWordSemantics",
+      "location": "Lean/CollatzResearch/BranchWordSemantics.lean:293",
+      "tier": "conditional_generic_theorem",
       "approved_axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -103,7 +173,7 @@
       "name": "CollatzResearch.BranchWord.execute",
       "simple_name": "BranchWord.execute",
       "module": "CollatzResearch.Affine",
-      "location": "Lean/CollatzResearch/Affine.lean:227",
+      "location": "Lean/CollatzResearch/Affine.lean:230",
       "tier": "kernel_proof",
       "approved_axioms": [
         "propext"
@@ -115,7 +185,7 @@
       "name": "CollatzResearch.BranchWord.execute_eq_toAffine_apply",
       "simple_name": "BranchWord.execute_eq_toAffine_apply",
       "module": "CollatzResearch.Affine",
-      "location": "Lean/CollatzResearch/Affine.lean:247",
+      "location": "Lean/CollatzResearch/Affine.lean:250",
       "tier": "conditional_generic_theorem",
       "approved_axioms": [
         "Classical.choice",
@@ -126,14 +196,98 @@
       "native_axiom_names": []
     },
     {
-      "name": "CollatzResearch.BranchWord.toAffine",
-      "simple_name": "BranchWord.toAffine",
-      "module": "CollatzResearch.Affine",
-      "location": "Lean/CollatzResearch/Affine.lean:209",
+      "name": "CollatzResearch.BranchWord.execute_eq_trajectory",
+      "simple_name": "BranchWord.execute_eq_trajectory",
+      "module": "CollatzResearch.BranchWordSemantics",
+      "location": "Lean/CollatzResearch/BranchWordSemantics.lean:100",
+      "tier": "conditional_generic_theorem",
+      "approved_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "native_axiom_owners": {},
+      "native_axiom_names": []
+    },
+    {
+      "name": "CollatzResearch.BranchWord.offset",
+      "simple_name": "BranchWord.offset",
+      "module": "CollatzResearch.BranchWordSemantics",
+      "location": "Lean/CollatzResearch/BranchWordSemantics.lean:63",
       "tier": "kernel_proof",
       "approved_axioms": [
         "propext"
       ],
+      "native_axiom_owners": {},
+      "native_axiom_names": []
+    },
+    {
+      "name": "CollatzResearch.BranchWord.toAffine",
+      "simple_name": "BranchWord.toAffine",
+      "module": "CollatzResearch.Affine",
+      "location": "Lean/CollatzResearch/Affine.lean:212",
+      "tier": "kernel_proof",
+      "approved_axioms": [
+        "propext"
+      ],
+      "native_axiom_owners": {},
+      "native_axiom_names": []
+    },
+    {
+      "name": "CollatzResearch.BranchWord.toAffine_a",
+      "simple_name": "BranchWord.toAffine_a",
+      "module": "CollatzResearch.BranchWordSemantics",
+      "location": "Lean/CollatzResearch/BranchWordSemantics.lean:133",
+      "tier": "kernel_proof",
+      "approved_axioms": [
+        "propext"
+      ],
+      "native_axiom_owners": {},
+      "native_axiom_names": []
+    },
+    {
+      "name": "CollatzResearch.BranchWord.toAffine_b",
+      "simple_name": "BranchWord.toAffine_b",
+      "module": "CollatzResearch.BranchWordSemantics",
+      "location": "Lean/CollatzResearch/BranchWordSemantics.lean:160",
+      "tier": "kernel_proof",
+      "approved_axioms": [
+        "propext"
+      ],
+      "native_axiom_owners": {},
+      "native_axiom_names": []
+    },
+    {
+      "name": "CollatzResearch.BranchWord.toAffine_b_nonneg",
+      "simple_name": "BranchWord.toAffine_b_nonneg",
+      "module": "CollatzResearch.BranchWordSemantics",
+      "location": "Lean/CollatzResearch/BranchWordSemantics.lean:177",
+      "tier": "kernel_proof",
+      "approved_axioms": [
+        "propext"
+      ],
+      "native_axiom_owners": {},
+      "native_axiom_names": []
+    },
+    {
+      "name": "CollatzResearch.BranchWord.toAffine_k",
+      "simple_name": "BranchWord.toAffine_k",
+      "module": "CollatzResearch.BranchWordSemantics",
+      "location": "Lean/CollatzResearch/BranchWordSemantics.lean:147",
+      "tier": "kernel_proof",
+      "approved_axioms": [
+        "propext"
+      ],
+      "native_axiom_owners": {},
+      "native_axiom_names": []
+    },
+    {
+      "name": "CollatzResearch.BranchWord.valuationSum",
+      "simple_name": "BranchWord.valuationSum",
+      "module": "CollatzResearch.BranchWordSemantics",
+      "location": "Lean/CollatzResearch/BranchWordSemantics.lean:55",
+      "tier": "kernel_proof",
+      "approved_axioms": [],
       "native_axiom_owners": {},
       "native_axiom_names": []
     },
@@ -321,7 +475,7 @@
       "name": "CollatzResearch.Partition",
       "simple_name": "Partition",
       "module": "CollatzResearch.Residues",
-      "location": "Lean/CollatzResearch/Residues.lean:45",
+      "location": "Lean/CollatzResearch/Residues.lean:46",
       "tier": "kernel_proof",
       "approved_axioms": [],
       "native_axiom_owners": {},
@@ -331,7 +485,7 @@
       "name": "CollatzResearch.Partition.trivial",
       "simple_name": "trivial",
       "module": "CollatzResearch.Residues",
-      "location": "Lean/CollatzResearch/Residues.lean:55",
+      "location": "Lean/CollatzResearch/Residues.lean:56",
       "tier": "kernel_proof",
       "approved_axioms": [],
       "native_axiom_owners": {},
@@ -341,7 +495,7 @@
       "name": "CollatzResearch.Partition.trivial_complete",
       "simple_name": "trivial_complete",
       "module": "CollatzResearch.Residues",
-      "location": "Lean/CollatzResearch/Residues.lean:70",
+      "location": "Lean/CollatzResearch/Residues.lean:71",
       "tier": "conditional_generic_theorem",
       "approved_axioms": [
         "Quot.sound",
@@ -354,7 +508,7 @@
       "name": "CollatzResearch.Partition.trivial_mem",
       "simple_name": "trivial_mem",
       "module": "CollatzResearch.Residues",
-      "location": "Lean/CollatzResearch/Residues.lean:57",
+      "location": "Lean/CollatzResearch/Residues.lean:58",
       "tier": "kernel_proof",
       "approved_axioms": [
         "Quot.sound",
@@ -367,7 +521,7 @@
       "name": "CollatzResearch.Partition.trivial_nodup",
       "simple_name": "trivial_nodup",
       "module": "CollatzResearch.Residues",
-      "location": "Lean/CollatzResearch/Residues.lean:60",
+      "location": "Lean/CollatzResearch/Residues.lean:61",
       "tier": "kernel_proof",
       "approved_axioms": [
         "Classical.choice",
@@ -381,7 +535,7 @@
       "name": "CollatzResearch.Partition.trivial_partition",
       "simple_name": "trivial_partition",
       "module": "CollatzResearch.Residues",
-      "location": "Lean/CollatzResearch/Residues.lean:77",
+      "location": "Lean/CollatzResearch/Residues.lean:78",
       "tier": "conditional_generic_theorem",
       "approved_axioms": [
         "Classical.choice",
@@ -395,7 +549,7 @@
       "name": "CollatzResearch.Partition.trivial_valid",
       "simple_name": "trivial_valid",
       "module": "CollatzResearch.Residues",
-      "location": "Lean/CollatzResearch/Residues.lean:64",
+      "location": "Lean/CollatzResearch/Residues.lean:65",
       "tier": "conditional_generic_theorem",
       "approved_axioms": [
         "Quot.sound",
@@ -422,7 +576,7 @@
       "name": "CollatzResearch.Residue",
       "simple_name": "Residue",
       "module": "CollatzResearch.Residues",
-      "location": "Lean/CollatzResearch/Residues.lean:24",
+      "location": "Lean/CollatzResearch/Residues.lean:25",
       "tier": "kernel_proof",
       "approved_axioms": [],
       "native_axiom_owners": {},
@@ -927,7 +1081,7 @@
       "name": "CollatzResearch.eventually_descends_of_reaches_one",
       "simple_name": "eventually_descends_of_reaches_one",
       "module": "CollatzResearch.DescentToConvergence",
-      "location": "Lean/CollatzResearch/DescentToConvergence.lean:192",
+      "location": "Lean/CollatzResearch/DescentToConvergence.lean:194",
       "tier": "conditional_generic_theorem",
       "approved_axioms": [
         "Classical.choice",
@@ -1133,7 +1287,7 @@
       "name": "CollatzResearch.residue",
       "simple_name": "residue",
       "module": "CollatzResearch.Residues",
-      "location": "Lean/CollatzResearch/Residues.lean:27",
+      "location": "Lean/CollatzResearch/Residues.lean:28",
       "tier": "kernel_proof",
       "approved_axioms": [],
       "native_axiom_owners": {},
@@ -1143,7 +1297,7 @@
       "name": "CollatzResearch.residue_lt",
       "simple_name": "residue_lt",
       "module": "CollatzResearch.Residues",
-      "location": "Lean/CollatzResearch/Residues.lean:29",
+      "location": "Lean/CollatzResearch/Residues.lean:30",
       "tier": "conditional_generic_theorem",
       "approved_axioms": [],
       "native_axiom_owners": {},
@@ -1153,7 +1307,7 @@
       "name": "CollatzResearch.residue_zero",
       "simple_name": "residue_zero",
       "module": "CollatzResearch.Residues",
-      "location": "Lean/CollatzResearch/Residues.lean:34",
+      "location": "Lean/CollatzResearch/Residues.lean:35",
       "tier": "kernel_proof",
       "approved_axioms": [],
       "native_axiom_owners": {},
@@ -1652,6 +1806,20 @@
       "location": "Lean/CollatzResearch/ArithmeticWitnessTests.lean:215",
       "tier": "kernel_proof",
       "approved_axioms": [
+        "propext"
+      ],
+      "native_axiom_owners": {},
+      "native_axiom_names": []
+    },
+    {
+      "name": "CollatzResearch.trajectory_acceleratedStep_shift",
+      "simple_name": "trajectory_acceleratedStep_shift",
+      "module": "CollatzResearch.BranchWordSemantics",
+      "location": "Lean/CollatzResearch/BranchWordSemantics.lean:73",
+      "tier": "kernel_proof",
+      "approved_axioms": [
+        "Classical.choice",
+        "Quot.sound",
         "propext"
       ],
       "native_axiom_owners": {},

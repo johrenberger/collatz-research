@@ -71,3 +71,10 @@ import CollatzResearch.BoundedInputCertificateParserTests
 -- obstruction on every run.
 import CollatzResearch.FixedDepthDescent
 import CollatzResearch.FixedDepthDescentTests
+
+-- Story R06: the branch-word trajectory semantics. Root-imported so `make ci`
+-- and `lake build` validate the bridge between the symbolic word executor
+-- and the accelerated trajectory, the exact closed form, the descent
+-- criteria, and their regression tests on every run.
+import CollatzResearch.BranchWordSemantics
+import CollatzResearch.BranchWordSemanticsTests

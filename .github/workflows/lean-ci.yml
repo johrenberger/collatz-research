@@ -187,6 +187,20 @@ jobs:
             lake build CollatzResearch.FixedDepthDescentTests
           fi
 
+      # Story R06: the branch-word trajectory semantics, its exact closed
+      # form, and its regression tests are built directly so an elaboration
+      # error cannot hide behind the library's default targets.
+      - name: Build branch-word trajectory semantics
+        if: success()
+        run: lake build CollatzResearch.BranchWordSemantics
+
+      - name: Build branch-word trajectory tests when present
+        if: success()
+        run: |
+          if [ -f Lean/CollatzResearch/BranchWordSemanticsTests.lean ]; then
+            lake build CollatzResearch.BranchWordSemanticsTests
+          fi
+
       # The admission budget is counted from Lean's own diagnostics, so it
       # has to run after the Lean build: elaborating a file loads its
       # imports from the build cache.
