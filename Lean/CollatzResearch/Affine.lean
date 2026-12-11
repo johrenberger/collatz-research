@@ -1,4 +1,7 @@
-import Mathlib
+import Mathlib.Data.Nat.Factorization.Basic
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
 import CollatzResearch.Basic
 
 /-!
