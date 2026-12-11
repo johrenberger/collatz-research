@@ -166,9 +166,19 @@ and appends one `working_state_checkpoint` log entry. Calling it again has
 those effects again, even if the other state fields are unchanged.
 
 If a checkpoint result is uncertain, read the saved state and checkpoint log
-before retrying. When the log confirms that the intended checkpoint completed,
-reuse that result. A deliberate new checkpoint after recovery records a new
-entry time and counts as a separate call.
+before retrying. The reference sequence commits the state before appending the
+log, so a missing log entry alone does not prove the write failed.
+
+- If the state and a matching log entry confirm that the intended checkpoint
+  completed, reuse its result.
+- Retry only if the evidence confirms that the intended checkpoint did not
+  commit.
+- If the state and log disagree or cannot establish what happened to the
+  intended checkpoint, route to `HUMAN_GATE` for reconciliation. Do not retry
+  or resume the workflow while the result is unresolved.
+
+A deliberate new checkpoint after recovery records a new entry time and counts
+as a separate call.
 
 ### Recovery After Context Compaction
 
@@ -177,8 +187,10 @@ The agent's first action when it detects a context break (or when it is asked to
 ```text
 1. read_working_state(story_id)
 2. cross-check current_state against controller's allowed states
-3. emit a "context_recovered" dispatch_log row (effect_label: deterministic)
-4. resume from current_state
+3. if a checkpoint result is uncertain, apply the checkpoint reconciliation rule above
+4. if reconciliation is required, stop at HUMAN_GATE before proceeding
+5. emit a "context_recovered" dispatch_log row (effect_label: deterministic)
+6. resume from current_state
 ```
 
 The "Recovery Manifest" returned by `restore_after_compaction` includes:
