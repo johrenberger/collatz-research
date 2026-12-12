@@ -75,3 +75,42 @@ def test_two_connections_race_checkpoint(tmp_path):
     store = WorkingStateStore(path)
     assert store.read('story').checkpoint_count == 1
     store.close()
+
+
+def test_concurrent_first_open_waits_for_initializer(tmp_path, monkeypatch):
+    from concurrent.futures import ThreadPoolExecutor
+    from threading import Event
+    import collatz_research.working_state as module
+    path = tmp_path / 'race.sqlite'
+    entered, release = Event(), Event()
+    original = module.sqlite3.connect
+    def connect(*args, **kwargs):
+        if not entered.is_set():
+            entered.set()
+            assert release.wait(5)
+        return original(*args, **kwargs)
+    monkeypatch.setattr(module.sqlite3, 'connect', connect)
+    def open_store():
+        store = WorkingStateStore(path)
+        store.close()
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        first = pool.submit(open_store)
+        assert entered.wait(5)
+        second = pool.submit(open_store)
+        release.set()
+        first.result(timeout=5)
+        second.result(timeout=5)
+
+
+def test_failed_first_initialization_can_retry(tmp_path, monkeypatch):
+    import collatz_research.working_state as module
+    path = tmp_path / 'state.sqlite'
+    original = module.sqlite3.connect
+    def fail(*args, **kwargs):
+        raise OSError('injected failure')
+    monkeypatch.setattr(module.sqlite3, 'connect', fail)
+    with pytest.raises(OSError, match='injected'):
+        WorkingStateStore(path)
+    assert not path.exists()
+    monkeypatch.setattr(module.sqlite3, 'connect', original)
+    WorkingStateStore(path).close()

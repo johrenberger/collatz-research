@@ -1,6 +1,7 @@
 """Isolated checkpoint building block; not a controller or a dispatch log."""
 from dataclasses import asdict, dataclass
 import json
+import fcntl
 import math
 import os
 import sqlite3
@@ -37,11 +38,37 @@ class WorkingStateStore:
         p = Path(path).expanduser().resolve()
         if p.name == 'openclaw.sqlite' or p == Path('/data/.openclaw/state/openclaw.sqlite').resolve():
             raise ValueError('OpenClaw database is not a working-state store')
+        directory = os.open(p.parent, os.O_RDONLY | os.O_DIRECTORY)
+        try:
+            fcntl.flock(directory, fcntl.LOCK_EX)
+            self._open_locked(p)
+        finally:
+            os.close(directory)
+
+    def _open_locked(self, p):
+        created = False
+        identity = None
+        try:
+            self._initialize(p)
+        except BaseException:
+            identity = getattr(self, '_created_identity', None)
+            if identity is not None:
+                try:
+                    current = p.stat()
+                    if (current.st_dev, current.st_ino, current.st_nlink) == (*identity, 1):
+                        p.unlink()
+                except FileNotFoundError:
+                    pass
+            raise
+
+    def _initialize(self, p):
         try:
             fd = os.open(p, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
         except FileExistsError:
             created = False
         else:
+            stat = os.fstat(fd)
+            self._created_identity = (stat.st_dev, stat.st_ino)
             os.close(fd)
             created = True
         if p.stat().st_nlink != 1:
