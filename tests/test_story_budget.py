@@ -109,3 +109,104 @@ def test_concurrent_reservations_cannot_oversubscribe(tmp_path, require_publicat
     store = WorkingStateStore(path)
     assert BudgetLedger(store).usage("s") == Usage(6, 0, 0, 0)
     store.close()
+
+
+def test_settlement_survives_reopen_and_releases_only_unused_budget(tmp_path, require_publication):
+    from collatz_research.story_budget import BudgetLedger
+    from collatz_research.working_state import WorkingStateStore
+
+    path = tmp_path / "ledger.sqlite"
+    store = WorkingStateStore(path)
+    ledger = BudgetLedger(store)
+    ledger.create_story("s", Budget(10, 10, 2, 8))
+    ledger.reserve("s", "r", Usage(8, 8, 1, 0))
+    ledger.settle("s", "r", Usage(3, 5, 1, 0))
+    store.close()
+    store = WorkingStateStore(path)
+    ledger = BudgetLedger(store)
+    assert ledger.usage("s") == Usage(3, 5, 1, 0)
+    assert ledger.reserve("s", "next", Usage(7, 5, 1, 0)).allowed
+    store.close()
+
+
+def test_settlement_is_idempotent_and_conflicts_are_rejected(tmp_path, require_publication):
+    from collatz_research.story_budget import BudgetLedger
+    from collatz_research.working_state import WorkingStateStore
+
+    store = WorkingStateStore(tmp_path / "ledger.sqlite")
+    ledger = BudgetLedger(store)
+    ledger.create_story("s", Budget(10, 10, 2, 8))
+    ledger.reserve("s", "r", Usage(8, 8, 1, 0))
+    ledger.settle("s", "r", Usage(3, 5, 1, 0))
+    ledger.settle("s", "r", Usage(3, 5, 1, 0))
+    with pytest.raises(ValueError, match="conflict"):
+        ledger.settle("s", "r", Usage(0, 0, 0, 0))
+    with pytest.raises(ValueError, match="unknown"):
+        ledger.settle("s", "missing", Usage(0, 0, 0, 0))
+    assert ledger.usage("s") == Usage(3, 5, 1, 0)
+    store.close()
+
+
+def test_overrun_is_recorded_and_blocks_future_reservation(tmp_path, require_publication):
+    from collatz_research.story_budget import BudgetLedger
+    from collatz_research.working_state import WorkingStateStore
+
+    store = WorkingStateStore(tmp_path / "ledger.sqlite")
+    ledger = BudgetLedger(store)
+    ledger.create_story("s", Budget(10, 10, 2, 8))
+    ledger.reserve("s", "r", Usage(8, 1, 0, 0))
+    ledger.settle("s", "r", Usage(11, 1, 0, 0))
+    assert ledger.usage("s") == Usage(11, 1, 0, 0)
+    with pytest.raises(ValueError, match="overrun"):
+        ledger.reserve("s", "next", Usage(0, 0, 0, 0))
+    store.close()
+
+
+def test_leaf_overrun_blocks_even_when_story_has_capacity(tmp_path, require_publication):
+    from collatz_research.story_budget import BudgetLedger
+    from collatz_research.working_state import WorkingStateStore
+
+    store = WorkingStateStore(tmp_path / "ledger.sqlite")
+    ledger = BudgetLedger(store)
+    ledger.create_story("s", Budget(100, 100, 2, 8))
+    ledger.reserve("s", "r", Usage(2, 1, 0, 0))
+    ledger.settle("s", "r", Usage(3, 1, 0, 0))
+    with pytest.raises(ValueError, match="overrun"):
+        ledger.reserve("s", "next", Usage(1, 0, 0, 0))
+    store.close()
+
+
+def test_settlement_does_not_refund_reserved_rounds_or_cycles(tmp_path, require_publication):
+    from collatz_research.story_budget import BudgetLedger
+    from collatz_research.working_state import WorkingStateStore
+
+    store = WorkingStateStore(tmp_path / "ledger.sqlite")
+    ledger = BudgetLedger(store)
+    ledger.create_story("s", Budget(100, 100, 2, 8))
+    ledger.reserve("s", "r", Usage(2, 2, 1, 1))
+    ledger.settle("s", "r", Usage(1, 1, 0, 0))
+    assert ledger.usage("s") == Usage(1, 1, 1, 1)
+    store.close()
+
+
+def test_failed_settlement_keeps_full_reservation_after_reopen(tmp_path, require_publication):
+    import sqlite3
+
+    from collatz_research.story_budget import BudgetLedger
+    from collatz_research.working_state import WorkingStateStore
+
+    path = tmp_path / "ledger.sqlite"
+    store = WorkingStateStore(path)
+    ledger = BudgetLedger(store)
+    ledger.create_story("s", Budget(10, 10, 2, 8))
+    ledger.reserve("s", "r", Usage(8, 8, 1, 0))
+    store.db.execute(
+        "CREATE TRIGGER reject_settlement BEFORE INSERT ON budget_settlements_v1 "
+        "BEGIN SELECT RAISE(ABORT, 'injected'); END"
+    )
+    with pytest.raises(sqlite3.IntegrityError, match="injected"):
+        ledger.settle("s", "r", Usage(1, 1, 1, 0))
+    store.close()
+    store = WorkingStateStore(path)
+    assert BudgetLedger(store).usage("s") == Usage(8, 8, 1, 0)
+    store.close()
