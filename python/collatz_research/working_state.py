@@ -2,6 +2,7 @@
 from dataclasses import asdict, dataclass
 import json
 import math
+import os
 import sqlite3
 from pathlib import Path
 
@@ -36,9 +37,35 @@ class WorkingStateStore:
         p = Path(path).expanduser().resolve()
         if p.name == 'openclaw.sqlite' or p == Path('/data/.openclaw/state/openclaw.sqlite').resolve():
             raise ValueError('OpenClaw database is not a working-state store')
+        try:
+            fd = os.open(p, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
+        except FileExistsError:
+            created = False
+        else:
+            os.close(fd)
+            created = True
+        if p.stat().st_nlink != 1:
+            raise ValueError('hardlinked database is not a dedicated store')
         self.db = sqlite3.connect(p)
-        self.db.execute('CREATE TABLE IF NOT EXISTS checkpoints (story_id TEXT PRIMARY KEY, payload TEXT NOT NULL)')
-        self.db.commit()
+        try:
+            self.db.execute('BEGIN IMMEDIATE')
+            if p.stat().st_nlink != 1:
+                raise ValueError('hardlinked database is not a dedicated store')
+            if created:
+                self.db.execute('PRAGMA application_id = 1179472723')
+                self.db.execute('CREATE TABLE checkpoints (story_id TEXT PRIMARY KEY, payload TEXT NOT NULL)')
+            else:
+                identity = self.db.execute('PRAGMA application_id').fetchone()[0]
+                if identity != 1179472723:
+                    raise ValueError('not a dedicated working-state store')
+                schema = self.db.execute("SELECT sql FROM sqlite_master WHERE type = 'table' AND name = 'checkpoints'").fetchone()
+                if schema != ('CREATE TABLE checkpoints (story_id TEXT PRIMARY KEY, payload TEXT NOT NULL)',):
+                    raise ValueError('invalid working-state schema')
+            self.db.commit()
+        except BaseException:
+            self.db.rollback()
+            self.db.close()
+            raise
 
     def close(self):
         self.db.close()
