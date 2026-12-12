@@ -161,3 +161,16 @@ def test_exception_after_publication_preserves_database(tmp_path, monkeypatch):
         WorkingStateStore(path)
     monkeypatch.setattr(WorkingStateStore, '_open_existing', original)
     WorkingStateStore(path).close()
+
+
+def test_unsupported_atomic_publication_fails_closed(tmp_path, monkeypatch):
+    import errno
+    import collatz_research.working_state as module
+    class NoRename:
+        pass
+    monkeypatch.setattr(module.ctypes, 'CDLL', lambda *args, **kwargs: NoRename())
+    path = tmp_path / 'state.sqlite'
+    with pytest.raises(OSError) as exc:
+        WorkingStateStore(path)
+    assert exc.value.errno == errno.ENOSYS
+    assert list(tmp_path.iterdir()) == []

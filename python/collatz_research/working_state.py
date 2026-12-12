@@ -35,7 +35,15 @@ class WorkingState:
 
 
 class WorkingStateStore:
-    """Use a caller-selected dedicated database, never the OpenClaw database."""
+    """Use a dedicated database in a caller-controlled, trusted directory.
+
+    All path components, the database, and SQLite sidecars must be protected
+    from untrusted modification for the lifetime of every connection. Path
+    checks do not defend against concurrent namespace or hardlink attacks.
+    Initialization requires Linux renameat2(RENAME_NOREPLACE) support by libc,
+    kernel and filesystem; unsupported systems fail closed without publishing.
+    Existing stores can be opened without that initialization capability.
+    """
     def __init__(self, path: str | Path):
         p = Path(path).expanduser().resolve()
         if p.name == 'openclaw.sqlite' or p == Path('/data/.openclaw/state/openclaw.sqlite').resolve():
@@ -54,7 +62,13 @@ class WorkingStateStore:
                 finally:
                     db.close()
                 libc = ctypes.CDLL(None, use_errno=True)
-                result = libc.renameat2(-100, os.fsencode(name), -100, os.fsencode(p), 1)
+                try:
+                    rename = libc.renameat2
+                except AttributeError as exc:
+                    raise OSError(errno.ENOSYS, 'renameat2 unavailable; store not published') from exc
+                rename.argtypes = [ctypes.c_int, ctypes.c_char_p, ctypes.c_int, ctypes.c_char_p, ctypes.c_uint]
+                rename.restype = ctypes.c_int
+                result = rename(-100, os.fsencode(name), -100, os.fsencode(p), 1)
                 if result and ctypes.get_errno() != errno.EEXIST:
                     raise OSError(ctypes.get_errno(), os.strerror(ctypes.get_errno()))
             finally:
