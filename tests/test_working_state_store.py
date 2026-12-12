@@ -4,6 +4,25 @@ import pytest
 from collatz_research.working_state import WorkingState, WorkingStateStore
 
 
+@pytest.fixture(autouse=True)
+def require_atomic_publication(request, tmp_path):
+    """Keep unrelated and explicit unsupported-platform tests runnable."""
+    if request.node.name in {
+        "test_invalid_and_live_path",
+        "test_foreign_hot_journal_is_untouched",
+        "test_unsupported_atomic_publication_fails_closed",
+    }:
+        return
+    import errno
+
+    try:
+        WorkingStateStore(tmp_path / "capability.sqlite").close()
+    except OSError as exc:
+        if exc.errno in {errno.ENOSYS, errno.EINVAL, errno.ENOTSUP, errno.EOPNOTSUPP}:
+            pytest.skip(f"atomic no-replace publication unavailable: {exc}")
+        raise
+
+
 def test_checkpoint_reopen_and_stale_writer(tmp_path):
     path = tmp_path / "state.sqlite"
     store = WorkingStateStore(path)
@@ -198,3 +217,66 @@ def test_unsupported_atomic_publication_fails_closed(tmp_path, monkeypatch):
         WorkingStateStore(path)
     assert exc.value.errno == errno.ENOSYS
     assert list(tmp_path.iterdir()) == []
+
+
+def test_delayed_initializer_preserves_winner(tmp_path, monkeypatch):
+    from concurrent.futures import ThreadPoolExecutor
+    from threading import Event
+
+    import collatz_research.working_state as module
+
+    path = tmp_path / "race-preserve.sqlite"
+    entered, release = Event(), Event()
+    original = module.sqlite3.connect
+
+    def connect(*args, **kwargs):
+        if not entered.is_set():
+            entered.set()
+            assert release.wait(10)
+        return original(*args, **kwargs)
+
+    monkeypatch.setattr(module.sqlite3, "connect", connect)
+    with ThreadPoolExecutor(max_workers=1) as pool:
+
+        def open_and_close():
+            WorkingStateStore(path).close()
+
+        first = pool.submit(open_and_close)
+        assert entered.wait(10)
+        winner = WorkingStateStore(path)
+        saved = winner.checkpoint(WorkingState("story", "PLAN", "branch", "abc"))
+        winner.close()
+        release.set()
+        first.result(timeout=10)
+    reopened = WorkingStateStore(path)
+    try:
+        assert reopened.read("story") == saved
+    finally:
+        reopened.close()
+
+
+def test_foreign_hot_journal_is_untouched(tmp_path):
+    import sqlite3
+    import subprocess
+    import sys
+
+    path = tmp_path / "foreign.sqlite"
+    with sqlite3.connect(path) as db:
+        db.execute("CREATE TABLE data (value BLOB)")
+        db.executemany("INSERT INTO data VALUES (zeroblob(4000))", [()] * 100)
+    script = """
+import os, sqlite3, sys
+c = sqlite3.connect(sys.argv[1])
+c.execute('PRAGMA cache_size=5')
+c.execute('BEGIN IMMEDIATE')
+c.execute('UPDATE data SET value = randomblob(4000)')
+os._exit(0)
+"""
+    subprocess.run([sys.executable, "-c", script, str(path)], check=True)
+    journal = path.with_name(path.name + "-journal")
+    assert journal.exists()
+    assert journal.read_bytes()[:8] == bytes.fromhex("d9d505f920a163d7")
+    before = path.read_bytes(), journal.read_bytes()
+    with pytest.raises(ValueError, match="dedicated"):
+        WorkingStateStore(path)
+    assert (path.read_bytes(), journal.read_bytes()) == before

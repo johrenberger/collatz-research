@@ -101,6 +101,16 @@ class WorkingStateStore:
     def _open_existing(self, p):
         if p.stat().st_nlink != 1:
             raise ValueError("hardlinked database is not a dedicated store")
+        # Inspect the SQLite header without invoking SQLite recovery. In particular,
+        # opening an unrelated database must not replay its hot rollback journal.
+        with p.open("rb") as source:
+            header = source.read(72)
+        if (
+            len(header) < 72
+            or header[:16] != b"SQLite format 3\x00"
+            or int.from_bytes(header[68:72], "big") != 1179472723
+        ):
+            raise ValueError("not a dedicated working-state store")
         self.db = sqlite3.connect(p)
         try:
             self.db.execute("BEGIN IMMEDIATE")
@@ -113,7 +123,7 @@ class WorkingStateStore:
                 "SELECT sql FROM sqlite_master WHERE type = 'table' AND name = 'checkpoints'"
             ).fetchone()
             if schema != (
-                "CREATE TABLE checkpoints " "(story_id TEXT PRIMARY KEY, payload TEXT NOT NULL)",
+                "CREATE TABLE checkpoints (story_id TEXT PRIMARY KEY, payload TEXT NOT NULL)",
             ):
                 raise ValueError("invalid working-state schema")
             self.db.commit()
