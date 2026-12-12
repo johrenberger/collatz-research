@@ -47,7 +47,6 @@ example : checkPrefix oneModFour 6 [(5, 1)] = true := by
   have ht : trajectory 5 1 = 1 := by
     simp [trajectory, acceleratedStep, hv]
   simp [checkPrefix, checkException, acceleratedStep, hv, oneModFour, ResidueFamily.Contains, Nat.odd_iff]
-  omega
 
 example : checkPrefix oneModFour 6 [] = false := by decide
 example : checkException (1, 1) = false := by
@@ -78,5 +77,22 @@ example : checkWord start64 [] [] = false := by decide
 /-- Four steps exercise the recursive checker beyond the two-step fixture. -/
 example : checkWord ⟨1024, 7, 7⟩ [1, 1, 2, 3]
     [⟨512, 11, 0⟩, ⟨256, 17, 0⟩, ⟨64, 13, 0⟩, ⟨8, 5, 0⟩] = true := by decide
+
+/-- The empty interval must not enumerate the enormous lower prefix. -/
+example : checkPrefix ⟨4, 1, 1000000000⟩ 1000000000 [] = true := by decide
+example : checkPrefix ⟨4, 1, 1000000001⟩ 1000000000 [] = true := by decide
+/-- Even in an empty interval all supplied witnesses must be checked. -/
+example : checkPrefix ⟨4, 1, 1000000000⟩ 1000000000 [(5, 0)] = false := by decide
+/-- Both the lower and upper included endpoints must be covered. -/
+example : checkPrefix ⟨4, 1, 5⟩ 6 [] = false := by decide
+example : checkPrefix ⟨4, 1, 9⟩ 10 [] = false := by decide
+/-- Covering the lower endpoint does not hide a missing upper endpoint. -/
+example : checkPrefix ⟨4, 1, 5⟩ 10 [(5, 1)] = false := by
+  have hv : twoAdicValuation 16 = 4 := by
+    have h := valuation_of_exact_remainder 5 4 (by decide)
+    norm_num at h ⊢
+    exact h
+  simp [checkPrefix, checkException, acceleratedStep, hv, ResidueFamily.Contains, Nat.odd_iff]
+  exact ⟨4, by decide, by decide, by decide, by decide⟩
 
 end CollatzResearch
