@@ -114,16 +114,23 @@ class BudgetLedger:
             )
 
     def usage(self, story: str) -> Usage:
-        row = self.db.execute(
-            "SELECT COALESCE(SUM(COALESCE(s.tokens, r.tokens)), 0), "
-            "COALESCE(SUM(COALESCE(s.wall, r.wall)), 0), "
-            "COALESCE(SUM(MAX(COALESCE(s.rounds, r.rounds), r.rounds)), 0), "
-            "COALESCE(SUM(MAX(COALESCE(s.cycles, r.cycles), r.cycles)), 0) "
+        # SQLite SUM can overflow even when each stored INTEGER is valid.
+        # Accumulate row values as exact, unbounded Python integers instead.
+        rows = self.db.execute(
+            "SELECT COALESCE(s.tokens, r.tokens), COALESCE(s.wall, r.wall), "
+            "MAX(COALESCE(s.rounds, r.rounds), r.rounds), "
+            "MAX(COALESCE(s.cycles, r.cycles), r.cycles) "
             "FROM budget_reservations_v1 r LEFT JOIN budget_settlements_v1 s "
             "ON r.story = s.story AND r.request = s.request WHERE r.story = ?",
             (story,),
-        ).fetchone()
-        return Usage(*row)
+        )
+        tokens = wall = rounds = cycles = 0
+        for row in rows:
+            tokens += row[0]
+            wall += row[1]
+            rounds += row[2]
+            cycles += row[3]
+        return Usage(tokens, wall, rounds, cycles)
 
     def reserve(self, story: str, request: str, requested: Usage) -> Decision:
         if type(story) is not str or not story or type(request) is not str or not request:

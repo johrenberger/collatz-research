@@ -210,3 +210,19 @@ def test_failed_settlement_keeps_full_reservation_after_reopen(tmp_path, require
     store = WorkingStateStore(path)
     assert BudgetLedger(store).usage("s") == Usage(8, 8, 1, 0)
     store.close()
+
+
+def test_large_overrun_keeps_usage_exact_and_blocks_dispatch(tmp_path, require_publication):
+    from collatz_research.story_budget import BudgetLedger
+    from collatz_research.working_state import WorkingStateStore
+
+    store = WorkingStateStore(tmp_path / "ledger.sqlite")
+    ledger = BudgetLedger(store)
+    ledger.create_story("s", Budget(10, 10, 2, 8))
+    ledger.reserve("s", "first", Usage(1, 0, 0, 0))
+    ledger.reserve("s", "second", Usage(1, 0, 0, 0))
+    ledger.settle("s", "first", Usage(2**63 - 1, 0, 0, 0))
+    assert ledger.usage("s") == Usage(2**63, 0, 0, 0)
+    with pytest.raises(ValueError, match="overrun"):
+        ledger.reserve("s", "third", Usage(0, 0, 0, 0))
+    store.close()
