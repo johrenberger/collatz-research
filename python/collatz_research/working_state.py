@@ -1,12 +1,13 @@
 """Isolated checkpoint building block; not a controller or a dispatch log."""
-from dataclasses import asdict, dataclass
-import json
+
 import ctypes
 import errno
+import json
 import math
 import os
 import sqlite3
 import tempfile
+from dataclasses import asdict, dataclass
 from pathlib import Path
 
 
@@ -22,16 +23,20 @@ class WorkingState:
     checkpoint_count: int = 0
 
     def __post_init__(self):
-        for name in ('story_id', 'current_state', 'branch', 'current_head_sha'):
+        for name in ("story_id", "current_state", "branch", "current_head_sha"):
             if type(getattr(self, name)) is not str or not getattr(self, name):
-                raise ValueError(f'{name} must be a nonempty string')
-        for name in ('current_hypothesis', 'last_validation'):
+                raise ValueError(f"{name} must be a nonempty string")
+        for name in ("current_hypothesis", "last_validation"):
             if getattr(self, name) is not None and type(getattr(self, name)) is not str:
-                raise ValueError(f'{name} must be a string or None')
-        if type(self.current_rcs) not in (int, float) or not math.isfinite(self.current_rcs) or self.current_rcs < 0:
-            raise ValueError('invalid current_rcs')
+                raise ValueError(f"{name} must be a string or None")
+        if (
+            type(self.current_rcs) not in (int, float)
+            or not math.isfinite(self.current_rcs)
+            or self.current_rcs < 0
+        ):
+            raise ValueError("invalid current_rcs")
         if type(self.checkpoint_count) is not int or self.checkpoint_count < 0:
-            raise ValueError('invalid checkpoint_count')
+            raise ValueError("invalid checkpoint_count")
 
 
 class WorkingStateStore:
@@ -44,20 +49,27 @@ class WorkingStateStore:
     kernel and filesystem; unsupported systems fail closed without publishing.
     Existing stores can be opened without that initialization capability.
     """
+
     def __init__(self, path: str | Path):
         p = Path(path).expanduser().resolve()
-        if p.name == 'openclaw.sqlite' or p == Path('/data/.openclaw/state/openclaw.sqlite').resolve():
-            raise ValueError('OpenClaw database is not a working-state store')
+        if (
+            p.name == "openclaw.sqlite"
+            or p == Path("/data/.openclaw/state/openclaw.sqlite").resolve()
+        ):
+            raise ValueError("OpenClaw database is not a working-state store")
         # Construct privately and atomically publish without replacing a foreign file.
         if not p.exists():
-            fd, name = tempfile.mkstemp(prefix=f'.{p.name}.init-', dir=p.parent)
+            fd, name = tempfile.mkstemp(prefix=f".{p.name}.init-", dir=p.parent)
             os.close(fd)
             try:
                 db = sqlite3.connect(name)
                 try:
-                    db.execute('BEGIN IMMEDIATE')
-                    db.execute('PRAGMA application_id = 1179472723')
-                    db.execute('CREATE TABLE checkpoints (story_id TEXT PRIMARY KEY, payload TEXT NOT NULL)')
+                    db.execute("BEGIN IMMEDIATE")
+                    db.execute("PRAGMA application_id = 1179472723")
+                    db.execute(
+                        "CREATE TABLE checkpoints "
+                        "(story_id TEXT PRIMARY KEY, payload TEXT NOT NULL)"
+                    )
                     db.commit()
                 finally:
                     db.close()
@@ -65,8 +77,16 @@ class WorkingStateStore:
                 try:
                     rename = libc.renameat2
                 except AttributeError as exc:
-                    raise OSError(errno.ENOSYS, 'renameat2 unavailable; store not published') from exc
-                rename.argtypes = [ctypes.c_int, ctypes.c_char_p, ctypes.c_int, ctypes.c_char_p, ctypes.c_uint]
+                    raise OSError(
+                        errno.ENOSYS, "renameat2 unavailable; store not published"
+                    ) from exc
+                rename.argtypes = [
+                    ctypes.c_int,
+                    ctypes.c_char_p,
+                    ctypes.c_int,
+                    ctypes.c_char_p,
+                    ctypes.c_uint,
+                ]
                 rename.restype = ctypes.c_int
                 result = rename(-100, os.fsencode(name), -100, os.fsencode(p), 1)
                 if result and ctypes.get_errno() != errno.EEXIST:
@@ -80,18 +100,22 @@ class WorkingStateStore:
 
     def _open_existing(self, p):
         if p.stat().st_nlink != 1:
-            raise ValueError('hardlinked database is not a dedicated store')
+            raise ValueError("hardlinked database is not a dedicated store")
         self.db = sqlite3.connect(p)
         try:
-            self.db.execute('BEGIN IMMEDIATE')
+            self.db.execute("BEGIN IMMEDIATE")
             if p.stat().st_nlink != 1:
-                raise ValueError('hardlinked database is not a dedicated store')
-            identity = self.db.execute('PRAGMA application_id').fetchone()[0]
+                raise ValueError("hardlinked database is not a dedicated store")
+            identity = self.db.execute("PRAGMA application_id").fetchone()[0]
             if identity != 1179472723:
-                raise ValueError('not a dedicated working-state store')
-            schema = self.db.execute("SELECT sql FROM sqlite_master WHERE type = 'table' AND name = 'checkpoints'").fetchone()
-            if schema != ('CREATE TABLE checkpoints (story_id TEXT PRIMARY KEY, payload TEXT NOT NULL)',):
-                raise ValueError('invalid working-state schema')
+                raise ValueError("not a dedicated working-state store")
+            schema = self.db.execute(
+                "SELECT sql FROM sqlite_master WHERE type = 'table' AND name = 'checkpoints'"
+            ).fetchone()
+            if schema != (
+                "CREATE TABLE checkpoints " "(story_id TEXT PRIMARY KEY, payload TEXT NOT NULL)",
+            ):
+                raise ValueError("invalid working-state schema")
             self.db.commit()
         except BaseException:
             self.db.rollback()
@@ -102,28 +126,33 @@ class WorkingStateStore:
         self.db.close()
 
     def read(self, story_id: str) -> WorkingState | None:
-        row = self.db.execute('SELECT payload FROM checkpoints WHERE story_id = ?', (story_id,)).fetchone()
+        row = self.db.execute(
+            "SELECT payload FROM checkpoints WHERE story_id = ?", (story_id,)
+        ).fetchone()
         if row is None:
             return None
         state = WorkingState(**json.loads(row[0]))
         if state.story_id != story_id:
-            raise ValueError('checkpoint identity mismatch')
+            raise ValueError("checkpoint identity mismatch")
         return state
 
     def checkpoint(self, state: WorkingState) -> WorkingState:
         if type(state) is not WorkingState:
-            raise TypeError('expected WorkingState')
+            raise TypeError("expected WorkingState")
         # BEGIN IMMEDIATE serializes read-modify-write across connections.
         try:
-            self.db.execute('BEGIN IMMEDIATE')
+            self.db.execute("BEGIN IMMEDIATE")
             previous = self.read(state.story_id)
             if state.checkpoint_count != (previous.checkpoint_count if previous else 0):
-                raise ValueError('stale checkpoint')
+                raise ValueError("stale checkpoint")
             data = asdict(state)
-            data['checkpoint_count'] += 1
+            data["checkpoint_count"] += 1
             result = WorkingState(**data)
-            self.db.execute('INSERT INTO checkpoints VALUES (?, ?) ON CONFLICT(story_id) DO UPDATE SET payload=excluded.payload',
-                            (state.story_id, json.dumps(data, allow_nan=False)))
+            self.db.execute(
+                "INSERT INTO checkpoints VALUES (?, ?) "
+                "ON CONFLICT(story_id) DO UPDATE SET payload=excluded.payload",
+                (state.story_id, json.dumps(data, allow_nan=False)),
+            )
             self.db.commit()
             return result
         except BaseException:
