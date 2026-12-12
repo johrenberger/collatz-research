@@ -43,6 +43,20 @@ delivery, or claim a budget, checkpoint, watcher, or review was enforced
 without evidence. Resume when the required capabilities are verified. A
 separately requested standalone PR review follows its own repository protocol.
 
+## Availability gate (fail closed)
+
+The persisted working-state API, effect dispatcher, and composite-budget
+checker described by the companion skills are not implemented in this
+repository. Their SQL and pseudocode are specifications, not runnable APIs.
+Consequently this controller cannot currently provide its required checkpoint,
+recovery, dispatch, or budget-enforcement guarantees. Do not start or resume a
+story under this workflow, claim those guarantees, or substitute transcript
+memory for persisted state. Report the missing runtime as a blocker. Resume
+only after an executable implementation, including a separately supplied one,
+and its recovery and enforcement tests have been independently reviewed and
+verified for the installed version.
+This gate does not prohibit separately authorized work outside this workflow.
+
 ## Load only what the current state needs
 
 At every state entry, read the story's record through the verified working-state

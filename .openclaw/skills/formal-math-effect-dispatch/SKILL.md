@@ -92,7 +92,7 @@ The existing controller's invariant #9 ("Codex review is independent, not contin
 
 ## Return Schema (Mandatory Typed Record)
 
-Every dispatch — regardless of `effect_label` — produces **exactly one** typed record of this shape. No transcripts, no diff dumps, no free-form prose:
+The target is that every dispatch — regardless of `effect_label` — produces **exactly one** typed record of this shape. No transcripts, no diff dumps, no free-form prose:
 
 ```yaml
 dispatch_result:
@@ -116,9 +116,9 @@ dispatch_result:
     ...
 ```
 
-The `parent_state` and `sub_state` fields are required for any dispatch originating from a state that has internal sub-states (currently: `PR_REVIEW`, and `CODEX_REVIEW` once the in-packet reviewer is migrated). They MUST be null only for primitives invoked outside a stateful context (e.g., a one-shot `make ci` during baseline). Grep the log for `parent_state=PR_REVIEW` to filter all PR_REVIEW activity.
+The `parent_state` and `sub_state` fields are required for any dispatch originating from a state that has internal sub-states (currently: `PR_REVIEW`, and `CODEX_REVIEW` once the in-packet reviewer is migrated). They MUST be null only for primitives invoked outside a stateful context (e.g., a one-shot `make ci` during baseline). Once implemented, grep the log for `parent_state=PR_REVIEW` to filter all PR_REVIEW activity.
 
-The **parent reasoning context** of the controller only ever sees `dispatch_result`. It never sees raw stdout, raw diff text, raw Lean goal output, or chat transcripts from subagents. This is what closes the "context loss" regression: deterministic and code_review outputs are reduced to typed records before they enter the prompt.
+The target is for the **parent reasoning context** of the controller to see only `dispatch_result`. It never sees raw stdout, raw diff text, raw Lean goal output, or chat transcripts from subagents. This is what closes the "context loss" regression: deterministic and code_review outputs are reduced to typed records before they enter the prompt.
 
 ## Cost Discipline (FAOP +B lightweight)
 
@@ -135,7 +135,7 @@ These map to FAOP Proposition 4 (composite bound) without requiring a SkillBase-
 
 ## Scope Confinement (FAOP FNF-4)
 
-`code_review` and `op_LLM` MUST declare `tools_allow`. The dispatcher passes `toolsAllow` to the spawned subagent (or refuses the dispatch if running locally without an enforceable tool list). Forbidden tool patterns default-deny:
+`code_review` and `op_LLM` MUST declare `tools_allow`. The proposed dispatcher must pass `toolsAllow` to the spawned subagent (or refuses the dispatch if running locally without an enforceable tool list). Forbidden tool patterns default-deny:
 
 ```text
 deterministic:
@@ -153,10 +153,10 @@ op_LLM:
 
 ## What This Skill Does Not Yet Do (Stage 2+ scope)
 
-- **No typed working state schema yet.** Stage 2 of the FAOP adoption introduces `working_state.schema` and persists it across context resets. Stage 1 only persists `dispatch_result` rows to the runtime state.
+- **No implemented typed working-state persistence yet.** The companion skill specifies a schema; Stage 2 of the FAOP adoption would implement and persist it across context resets. The proposed Stage 1 would persist `dispatch_result` rows; no such persistence is implemented.
 - **No auto-parallelization (Law L3).** Independent `deterministic` and `code_review` dispatches remain sequential for now. Stage 5 introduces `par(...)` fan-out via `sessions_spawn` ×N with `context:"fork"`.
-- **No +V termination cap enforcement.** Per-leaf `c_max` is declared and enforced, but no provable wall-clock bound yet.
-- **No SkillBase-style FAOP compiler.** Dispatch happens at runtime by pattern-matching `effect_label`. The static guarantees FAOP obtains at compile-time we obtain at deploy-time by skill author discipline + runtime refusal.
+- **No +V termination cap enforcement.** Per-leaf `c_max` enforcement and a provable wall-clock bound are not implemented.
+- **No SkillBase-style FAOP compiler.** Runtime dispatch and refusal are target behavior, not implemented guarantees.
 
 ## Calling Convention (How Other Skills Use This)
 
@@ -206,7 +206,7 @@ sqlite> CREATE TABLE dispatch_log (
 );
 ```
 
-This makes Stage 1 measurable. **Stage 3** adds the `story_budget` table and the `working_state` table that the bounds skill reads on every dispatch. The full schema lives in `SCHEMA.sql` next to this skill.
+This proposed schema would make Stage 1 measurable. **Stage 3** adds the `story_budget` table and the `working_state` table that the bounds skill would read on every dispatch. The full schema lives in `SCHEMA.sql` next to this skill.
 
 ## Transition
 
