@@ -1,4 +1,5 @@
-import Mathlib
+import Mathlib.Data.List.Range
+import Mathlib.Data.Nat.Basic
 
 /-!
 # Residues and partitions
