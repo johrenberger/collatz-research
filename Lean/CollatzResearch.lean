@@ -78,3 +78,7 @@ import CollatzResearch.FixedDepthDescentTests
 -- criteria, and their regression tests on every run.
 import CollatzResearch.BranchWordSemantics
 import CollatzResearch.BranchWordSemanticsTests
+
+-- Story R07: inductive residue-family descent and regression tests.
+import CollatzResearch.FamilyDescent
+import CollatzResearch.FamilyDescentTests

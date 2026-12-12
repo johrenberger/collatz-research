@@ -148,3 +148,22 @@ Update this table in the same change as any theorem addition. "Checked" means `l
 **Trust tier (ADR 0013).** "Checked" is a build statement, not a trust statement. The trusted base of each exported reachability result — whether it rests only on the Lean kernel, or also on compiler-evaluated evidence — is recorded in `docs/theorem-axiom-manifest.json` and gated by `scripts/check_theorem_axioms.py`. Rows marked **kernel-clean** depend only on `propext`, `Classical.choice`, and `Quot.sound`. Rows marked **compiler-dependent instance** additionally depend on native-evaluation axioms, which may arrive through the fixture data the result quantifies over rather than through its own proof. The measurement is transitive, so it catches a dependency that the source text does not show.
 
 The two unclaimed rows above are specified in [convergence-frontier.md](convergence-frontier.md): what the repo has formalized, which hypothesis carries the Collatz content in each reachability theorem, which evidence the Lean kernel can check, and the bounded work packets that close the closable part.
+
+### R07 family-descent results
+
+| Declaration | Status | Module | Scope |
+|---|---|---|---|
+| `ResidueFamily.unbounded` | Checked | `CollatzResearch.FamilyDescent` | A nonempty family with positive modulus is unbounded. |
+| `valuation_of_exact_remainder` | Checked | `CollatzResearch.FamilyDescent` | The extra modulus bit proves exact two-adic valuation. |
+| `checkExactValuation_sound` | Checked | `CollatzResearch.FamilyDescent` | A finite modulus/residue check proves the valuation for all family members. |
+| `checkAffineDescent_sound` | Checked | `CollatzResearch.FamilyDescent` | Conditional on applicability, a checked strict affine bound proves descent. |
+| `checkSingleStep_sound` | Checked | `CollatzResearch.FamilyDescent` | A finite single-step family check implies descent for all members. |
+| `checkPrefix_sound` | Checked | `CollatzResearch.FamilyDescent` | Checked exceptions cover every family member below the threshold. |
+| `checked_prefix_and_tail_sound` | Checked | `CollatzResearch.FamilyDescent` | Checked prefix and single-step tail imply family descent. |
+| `FamilyDescentEvidence.sound` | Checked | `CollatzResearch.FamilyDescent` | Arbitrary branch word with explicit applicability and affine evidence implies family descent. |
+| `universalOddDescent_of_family_cover` | Checked | `CollatzResearch.FamilyDescent` | Conditional on a family cover and family-descent facts; no cover is asserted. |
+| `family_descent_with_prefix` | Checked | `CollatzResearch.FamilyDescent` | Explicit prefix completeness and soundness compose with tail soundness. |
+| `checkTransition_sound` | Checked | `CollatzResearch.FamilyDescent` | A checked transition preserves exact valuation and the successor residue class. |
+| `checkPath_sound` | Checked | `CollatzResearch.FamilyDescent` | A finite chain of checked transitions proves arbitrary-length branch-word applicability. |
+| `checkWord_sound` | Checked | `CollatzResearch.FamilyDescent` | A checked word and strict affine bound imply descent for the entire family. |
+| `checked_prefix_and_word_sound` | Checked | `CollatzResearch.FamilyDescent` | A checked finite prefix and arbitrary-length word tail imply family descent. |
