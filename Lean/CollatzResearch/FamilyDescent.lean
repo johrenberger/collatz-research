@@ -247,19 +247,28 @@ def checkException (entry : Nat × Nat) : Bool :=
 def checkPrefix (f : ResidueFamily) (threshold : Nat)
     (entries : List (Nat × Nat)) : Bool :=
   entries.all checkException &&
-    (List.range threshold).all (fun n =>
+    (List.range (threshold - f.lowerBound)).all (fun offset =>
+      let n := f.lowerBound + offset
       decide (f.Contains n → n ∈ entries.map Prod.fst))
 
 theorem checkPrefix_sound (f : ResidueFamily) (threshold : Nat)
     (entries : List (Nat × Nat)) (hc : checkPrefix f threshold entries = true) :
     ∀ n, f.Contains n → n < threshold → EventuallyDescends n := by
   have hchecks : entries.all checkException = true ∧
-      (List.range threshold).all (fun n =>
+      (List.range (threshold - f.lowerBound)).all (fun offset =>
+        let n := f.lowerBound + offset
         decide (f.Contains n → n ∈ entries.map Prod.fst)) = true := by
     simpa [checkPrefix] using hc
   intro n hn hlt
-  have hcover := (List.all_eq_true.mp hchecks.2) n (List.mem_range.mpr hlt)
-  have hmem : n ∈ entries.map Prod.fst := (of_decide_eq_true hcover) hn
+  have hoffset : n - f.lowerBound < threshold - f.lowerBound := by
+    have hlower := hn.2.2.1
+    omega
+  have hcover := (List.all_eq_true.mp hchecks.2) (n - f.lowerBound)
+    (List.mem_range.mpr hoffset)
+  have hmem : n ∈ entries.map Prod.fst := by
+    have h := (of_decide_eq_true hcover)
+    rw [Nat.add_sub_of_le hn.2.2.1] at h
+    exact h hn
   obtain ⟨entry, he, heq⟩ := List.mem_map.mp hmem
   have hevalid := (List.all_eq_true.mp hchecks.1) entry he
   have hw : 0 < entry.2 ∧ 0 < trajectory entry.1 entry.2 ∧

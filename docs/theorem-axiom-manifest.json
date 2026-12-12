@@ -988,7 +988,7 @@
       "name": "CollatzResearch.checkPrefix_sound",
       "simple_name": "checkPrefix_sound",
       "module": "CollatzResearch.FamilyDescent",
-      "location": "Lean/CollatzResearch/FamilyDescent.lean:253",
+      "location": "Lean/CollatzResearch/FamilyDescent.lean:254",
       "tier": "conditional_generic_theorem",
       "approved_axioms": [
         "Classical.choice",
@@ -1095,7 +1095,7 @@
       "name": "CollatzResearch.checked_prefix_and_tail_sound",
       "simple_name": "checked_prefix_and_tail_sound",
       "module": "CollatzResearch.FamilyDescent",
-      "location": "Lean/CollatzResearch/FamilyDescent.lean:272",
+      "location": "Lean/CollatzResearch/FamilyDescent.lean:281",
       "tier": "conditional_generic_theorem",
       "approved_axioms": [
         "Classical.choice",
@@ -1109,7 +1109,7 @@
       "name": "CollatzResearch.checked_prefix_and_word_sound",
       "simple_name": "checked_prefix_and_word_sound",
       "module": "CollatzResearch.FamilyDescent",
-      "location": "Lean/CollatzResearch/FamilyDescent.lean:286",
+      "location": "Lean/CollatzResearch/FamilyDescent.lean:295",
       "tier": "conditional_generic_theorem",
       "approved_axioms": [
         "Classical.choice",
@@ -1263,7 +1263,7 @@
       "name": "CollatzResearch.family_descent_with_prefix",
       "simple_name": "family_descent_with_prefix",
       "module": "CollatzResearch.FamilyDescent",
-      "location": "Lean/CollatzResearch/FamilyDescent.lean:311",
+      "location": "Lean/CollatzResearch/FamilyDescent.lean:320",
       "tier": "conditional_generic_theorem",
       "approved_axioms": [
         "Classical.choice",
@@ -2251,7 +2251,7 @@
       "name": "CollatzResearch.universalOddDescent_of_family_cover",
       "simple_name": "universalOddDescent_of_family_cover",
       "module": "CollatzResearch.FamilyDescent",
-      "location": "Lean/CollatzResearch/FamilyDescent.lean:300",
+      "location": "Lean/CollatzResearch/FamilyDescent.lean:309",
       "tier": "conditional_generic_theorem",
       "approved_axioms": [
         "Classical.choice",
