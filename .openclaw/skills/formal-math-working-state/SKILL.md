@@ -5,9 +5,9 @@ description: "Typed working state for the formal-math-engineering controller. Th
 
 # Formal Math Engineering — Working State (FAOP χ + FNF-2)
 
-> Companion skill invoked by the controller and by every other companion skill. Owns the typed `working_state` schema and the read / write / checkpoint / restore API. Implements the FAOP `χ` (checkpoint) primitive and the FNF-2 typed-data-flow discipline applied to the agent's working memory.
+> Companion skill invoked by the controller and by every other companion skill. Owns the typed `working_state` schema and the read / write / checkpoint / restore API. Specifies the FAOP `χ` (checkpoint) primitive and the FNF-2 typed-data-flow discipline applied to the agent's working memory.
 
-This is the load-bearing skill for the "context loss" regression. **The agent's working memory is data persisted in SQLite, not prose accumulated in the prompt.** When the model's context is compacted or a new session resumes, the agent reads its working state from the store and continues — without re-deriving assumptions from conversation history.
+This is the load-bearing skill for the "context loss" regression. The target is to persist working memory in SQLite rather than prose, so a resumed agent can recover it without re-deriving assumptions. This is not implemented.
 
 ## Why This Exists (the Failure Mode It Prevents)
 
@@ -229,7 +229,7 @@ recovery_manifest:
 
 ## The Persistent API (SQLite)
 
-The dispatcher / runner implements the API as four functions over the `working_state` table defined in `formal-math-effect-dispatch/SCHEMA.sql`:
+The proposed dispatcher / runner would implement the API as four functions over the `working_state` table defined in `formal-math-effect-dispatch/SCHEMA.sql`:
 
 ```sql
 -- Schema (defined in SCHEMA.sql)
@@ -290,7 +290,7 @@ def checkpoint(story_id):
 
 ## What This Skill Does Not Do (Stage 3+ scope)
 
-- **No static type checker at compile time.** The FNF-2 guarantee is enforced at runtime by the API refusing undeclared field reads. A full FAOP-style SkillBase compiler is Stage 6.
+- **No static type checker at compile time.** The proposed API would enforce the FNF-2 guarantee by refusing undeclared field reads; it does not exist yet. A full FAOP-style SkillBase compiler is Stage 6.
 - **No automatic inference of `current_hypothesis` from prior state.** The companion skill that mutates the hypothesis writes it explicitly.
 - **No merge logic across concurrent stories.** Stories are independent; cross-story merge is out of scope.
 
@@ -300,4 +300,4 @@ This skill does not itself transition states. It is invoked from any state that 
 
 ## Co-Signed Invariant (controller invariant #18)
 
-> **#18 The agent's working memory is the `working_state` row in `/data/.openclaw/state/openclaw.sqlite`, not the conversation transcript. Every state entry reads `working_state`; every state exit checkpoints (χ). The agent must not re-derive its current hypothesis, last validation, or PR review round from prose; these are typed and persisted.**
+> **#18 (target, not implemented) The agent's working memory is a persisted `working_state` row, not the conversation transcript. Every state entry reads it and every state exit checkpoints (χ). No runtime or database location is established by this specification.**
