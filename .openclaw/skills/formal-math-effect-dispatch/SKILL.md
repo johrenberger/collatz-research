@@ -5,7 +5,7 @@ description: "FAOP-style effect-labeled dispatcher: routes every controller step
 
 # Formal Math Engineering — Effect Dispatch (FAOP-style)
 
-> Companion skill invoked by every other companion skill before performing work. Implements FNF-1 (every step declares exactly one mutating effect) and FNF-4 (scope confinement per step) for the formal-math-engineering controller.
+> Companion contract intended to be invoked before other companion skills perform work. It specifies FNF-1 (every step declares exactly one mutating effect) and FNF-4 (scope confinement per step) for a future formal-math-engineering controller.
 
 The contract below describes the intended EFFECT_DISPATCH behavior. Repository audit found no executable formal-math dispatcher, state store, or composite-budget checker; these statements are requirements, not verified runtime guarantees. The separate `scripts/agent_lifecycle.py` enforces per-turn model/tool/time limits and review handoffs, not formal story budgets or strategy history. Do not claim enforcement until executable code and recovery tests exist.
 
@@ -16,7 +16,7 @@ When implemented, EFFECT_DISPATCH must be the only path through which the formal
 3. Steps labeled `deterministic` or `code_review` **never** consume model reasoning context; their return is a typed record, not a transcript.
 4. Steps labeled `op_LLM` are the only ones that may run in the model's reasoning context.
 
-This is Stage 1 of the FAOP-style adoption. LLM bypass (Benefit #7 in Table 5 of arXiv 2610.22061) is achieved by routing non-`op_LLM` leaves out of the model context entirely.
+This is the intended Stage 1 of FAOP-style adoption. LLM bypass (Benefit #7 in Table 5 of arXiv 2610.22061) would require routing non-`op_LLM` leaves out of the model context entirely; it is not implemented here.
 
 ## Closed Effect Vocabulary
 
