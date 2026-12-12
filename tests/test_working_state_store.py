@@ -114,3 +114,50 @@ def test_failed_first_initialization_can_retry(tmp_path, monkeypatch):
     assert not path.exists()
     monkeypatch.setattr(module.sqlite3, 'connect', original)
     WorkingStateStore(path).close()
+
+
+def _process_first_open(path, ready, start, results):
+    ready.put(True)
+    start.wait(10)
+    try:
+        WorkingStateStore(path).close()
+        results.put('ok')
+    except Exception as exc:
+        results.put(repr(exc))
+
+
+def test_first_open_cross_process(tmp_path):
+    import multiprocessing as mp
+    ctx = mp.get_context('spawn')
+    ready, results = ctx.Queue(), ctx.Queue()
+    start = ctx.Event()
+    path = tmp_path / 'race.sqlite'
+    processes = [ctx.Process(target=_process_first_open, args=(path, ready, start, results))
+                 for _ in range(4)]
+    for process in processes:
+        process.start()
+    try:
+        for _ in processes:
+            assert ready.get(timeout=10)
+        start.set()
+        assert [results.get(timeout=15) for _ in processes] == ['ok'] * len(processes)
+        for process in processes:
+            process.join(10)
+            assert process.exitcode == 0
+    finally:
+        for process in processes:
+            if process.is_alive():
+                process.terminate()
+            process.join()
+
+
+def test_exception_after_publication_preserves_database(tmp_path, monkeypatch):
+    path = tmp_path / 'state.sqlite'
+    original = WorkingStateStore._open_existing
+    def fail(self, path):
+        raise OSError('after publication')
+    monkeypatch.setattr(WorkingStateStore, '_open_existing', fail)
+    with pytest.raises(OSError, match='after publication'):
+        WorkingStateStore(path)
+    monkeypatch.setattr(WorkingStateStore, '_open_existing', original)
+    WorkingStateStore(path).close()

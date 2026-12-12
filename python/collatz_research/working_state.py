@@ -1,10 +1,12 @@
 """Isolated checkpoint building block; not a controller or a dispatch log."""
 from dataclasses import asdict, dataclass
 import json
-import fcntl
+import ctypes
+import errno
 import math
 import os
 import sqlite3
+import tempfile
 from pathlib import Path
 
 
@@ -38,39 +40,31 @@ class WorkingStateStore:
         p = Path(path).expanduser().resolve()
         if p.name == 'openclaw.sqlite' or p == Path('/data/.openclaw/state/openclaw.sqlite').resolve():
             raise ValueError('OpenClaw database is not a working-state store')
-        directory = os.open(p.parent, os.O_RDONLY | os.O_DIRECTORY)
-        try:
-            fcntl.flock(directory, fcntl.LOCK_EX)
-            self._open_locked(p)
-        finally:
-            os.close(directory)
-
-    def _open_locked(self, p):
-        created = False
-        identity = None
-        try:
-            self._initialize(p)
-        except BaseException:
-            identity = getattr(self, '_created_identity', None)
-            if identity is not None:
+        # Construct privately and atomically publish without replacing a foreign file.
+        if not p.exists():
+            fd, name = tempfile.mkstemp(prefix=f'.{p.name}.init-', dir=p.parent)
+            os.close(fd)
+            try:
+                db = sqlite3.connect(name)
                 try:
-                    current = p.stat()
-                    if (current.st_dev, current.st_ino, current.st_nlink) == (*identity, 1):
-                        p.unlink()
+                    db.execute('BEGIN IMMEDIATE')
+                    db.execute('PRAGMA application_id = 1179472723')
+                    db.execute('CREATE TABLE checkpoints (story_id TEXT PRIMARY KEY, payload TEXT NOT NULL)')
+                    db.commit()
+                finally:
+                    db.close()
+                libc = ctypes.CDLL(None, use_errno=True)
+                result = libc.renameat2(-100, os.fsencode(name), -100, os.fsencode(p), 1)
+                if result and ctypes.get_errno() != errno.EEXIST:
+                    raise OSError(ctypes.get_errno(), os.strerror(ctypes.get_errno()))
+            finally:
+                try:
+                    os.unlink(name)
                 except FileNotFoundError:
                     pass
-            raise
+        self._open_existing(p)
 
-    def _initialize(self, p):
-        try:
-            fd = os.open(p, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
-        except FileExistsError:
-            created = False
-        else:
-            stat = os.fstat(fd)
-            self._created_identity = (stat.st_dev, stat.st_ino)
-            os.close(fd)
-            created = True
+    def _open_existing(self, p):
         if p.stat().st_nlink != 1:
             raise ValueError('hardlinked database is not a dedicated store')
         self.db = sqlite3.connect(p)
@@ -78,16 +72,12 @@ class WorkingStateStore:
             self.db.execute('BEGIN IMMEDIATE')
             if p.stat().st_nlink != 1:
                 raise ValueError('hardlinked database is not a dedicated store')
-            if created:
-                self.db.execute('PRAGMA application_id = 1179472723')
-                self.db.execute('CREATE TABLE checkpoints (story_id TEXT PRIMARY KEY, payload TEXT NOT NULL)')
-            else:
-                identity = self.db.execute('PRAGMA application_id').fetchone()[0]
-                if identity != 1179472723:
-                    raise ValueError('not a dedicated working-state store')
-                schema = self.db.execute("SELECT sql FROM sqlite_master WHERE type = 'table' AND name = 'checkpoints'").fetchone()
-                if schema != ('CREATE TABLE checkpoints (story_id TEXT PRIMARY KEY, payload TEXT NOT NULL)',):
-                    raise ValueError('invalid working-state schema')
+            identity = self.db.execute('PRAGMA application_id').fetchone()[0]
+            if identity != 1179472723:
+                raise ValueError('not a dedicated working-state store')
+            schema = self.db.execute("SELECT sql FROM sqlite_master WHERE type = 'table' AND name = 'checkpoints'").fetchone()
+            if schema != ('CREATE TABLE checkpoints (story_id TEXT PRIMARY KEY, payload TEXT NOT NULL)',):
+                raise ValueError('invalid working-state schema')
             self.db.commit()
         except BaseException:
             self.db.rollback()
