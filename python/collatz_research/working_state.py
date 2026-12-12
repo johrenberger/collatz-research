@@ -1,8 +1,12 @@
 """Isolated checkpoint building block; not a controller or a dispatch log."""
 from dataclasses import asdict, dataclass
 import json
+import ctypes
+import errno
 import math
+import os
 import sqlite3
+import tempfile
 from pathlib import Path
 
 
@@ -31,14 +35,68 @@ class WorkingState:
 
 
 class WorkingStateStore:
-    """Use a caller-selected dedicated database, never the OpenClaw database."""
+    """Use a dedicated database in a caller-controlled, trusted directory.
+
+    All path components, the database, and SQLite sidecars must be protected
+    from untrusted modification for the lifetime of every connection. Path
+    checks do not defend against concurrent namespace or hardlink attacks.
+    Initialization requires Linux renameat2(RENAME_NOREPLACE) support by libc,
+    kernel and filesystem; unsupported systems fail closed without publishing.
+    Existing stores can be opened without that initialization capability.
+    """
     def __init__(self, path: str | Path):
         p = Path(path).expanduser().resolve()
         if p.name == 'openclaw.sqlite' or p == Path('/data/.openclaw/state/openclaw.sqlite').resolve():
             raise ValueError('OpenClaw database is not a working-state store')
+        # Construct privately and atomically publish without replacing a foreign file.
+        if not p.exists():
+            fd, name = tempfile.mkstemp(prefix=f'.{p.name}.init-', dir=p.parent)
+            os.close(fd)
+            try:
+                db = sqlite3.connect(name)
+                try:
+                    db.execute('BEGIN IMMEDIATE')
+                    db.execute('PRAGMA application_id = 1179472723')
+                    db.execute('CREATE TABLE checkpoints (story_id TEXT PRIMARY KEY, payload TEXT NOT NULL)')
+                    db.commit()
+                finally:
+                    db.close()
+                libc = ctypes.CDLL(None, use_errno=True)
+                try:
+                    rename = libc.renameat2
+                except AttributeError as exc:
+                    raise OSError(errno.ENOSYS, 'renameat2 unavailable; store not published') from exc
+                rename.argtypes = [ctypes.c_int, ctypes.c_char_p, ctypes.c_int, ctypes.c_char_p, ctypes.c_uint]
+                rename.restype = ctypes.c_int
+                result = rename(-100, os.fsencode(name), -100, os.fsencode(p), 1)
+                if result and ctypes.get_errno() != errno.EEXIST:
+                    raise OSError(ctypes.get_errno(), os.strerror(ctypes.get_errno()))
+            finally:
+                try:
+                    os.unlink(name)
+                except FileNotFoundError:
+                    pass
+        self._open_existing(p)
+
+    def _open_existing(self, p):
+        if p.stat().st_nlink != 1:
+            raise ValueError('hardlinked database is not a dedicated store')
         self.db = sqlite3.connect(p)
-        self.db.execute('CREATE TABLE IF NOT EXISTS checkpoints (story_id TEXT PRIMARY KEY, payload TEXT NOT NULL)')
-        self.db.commit()
+        try:
+            self.db.execute('BEGIN IMMEDIATE')
+            if p.stat().st_nlink != 1:
+                raise ValueError('hardlinked database is not a dedicated store')
+            identity = self.db.execute('PRAGMA application_id').fetchone()[0]
+            if identity != 1179472723:
+                raise ValueError('not a dedicated working-state store')
+            schema = self.db.execute("SELECT sql FROM sqlite_master WHERE type = 'table' AND name = 'checkpoints'").fetchone()
+            if schema != ('CREATE TABLE checkpoints (story_id TEXT PRIMARY KEY, payload TEXT NOT NULL)',):
+                raise ValueError('invalid working-state schema')
+            self.db.commit()
+        except BaseException:
+            self.db.rollback()
+            self.db.close()
+            raise
 
     def close(self):
         self.db.close()
