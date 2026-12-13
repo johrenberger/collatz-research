@@ -390,6 +390,20 @@
       "native_axiom_names": []
     },
     {
+      "name": "CollatzResearch.FamilyDescentEvidence.sound",
+      "simple_name": "FamilyDescentEvidence.sound",
+      "module": "CollatzResearch.FamilyDescent",
+      "location": "Lean/CollatzResearch/FamilyDescent.lean:230",
+      "tier": "conditional_generic_theorem",
+      "approved_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "native_axiom_owners": {},
+      "native_axiom_names": []
+    },
+    {
       "name": "CollatzResearch.FiniteOrbitClaim",
       "simple_name": "FiniteOrbitClaim",
       "module": "CollatzResearch.CoverageTree",
@@ -579,6 +593,20 @@
       "location": "Lean/CollatzResearch/Residues.lean:25",
       "tier": "kernel_proof",
       "approved_axioms": [],
+      "native_axiom_owners": {},
+      "native_axiom_names": []
+    },
+    {
+      "name": "CollatzResearch.ResidueFamily.unbounded",
+      "simple_name": "ResidueFamily.unbounded",
+      "module": "CollatzResearch.FamilyDescent",
+      "location": "Lean/CollatzResearch/FamilyDescent.lean:19",
+      "tier": "conditional_generic_theorem",
+      "approved_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
       "native_axiom_owners": {},
       "native_axiom_names": []
     },
@@ -873,6 +901,20 @@
       "native_axiom_names": []
     },
     {
+      "name": "CollatzResearch.checkAffineDescent_sound",
+      "simple_name": "checkAffineDescent_sound",
+      "module": "CollatzResearch.FamilyDescent",
+      "location": "Lean/CollatzResearch/FamilyDescent.lean:95",
+      "tier": "conditional_generic_theorem",
+      "approved_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "native_axiom_owners": {},
+      "native_axiom_names": []
+    },
+    {
       "name": "CollatzResearch.checkBoundedCertificateTree_sound",
       "simple_name": "checkBoundedCertificateTree_sound",
       "module": "CollatzResearch.BoundedInputCertificateTree",
@@ -915,6 +957,48 @@
       "native_axiom_names": []
     },
     {
+      "name": "CollatzResearch.checkExactValuation_sound",
+      "simple_name": "checkExactValuation_sound",
+      "module": "CollatzResearch.FamilyDescent",
+      "location": "Lean/CollatzResearch/FamilyDescent.lean:71",
+      "tier": "conditional_generic_theorem",
+      "approved_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "native_axiom_owners": {},
+      "native_axiom_names": []
+    },
+    {
+      "name": "CollatzResearch.checkPath_sound",
+      "simple_name": "checkPath_sound",
+      "module": "CollatzResearch.FamilyDescent",
+      "location": "Lean/CollatzResearch/FamilyDescent.lean:188",
+      "tier": "conditional_generic_theorem",
+      "approved_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "native_axiom_owners": {},
+      "native_axiom_names": []
+    },
+    {
+      "name": "CollatzResearch.checkPrefix_sound",
+      "simple_name": "checkPrefix_sound",
+      "module": "CollatzResearch.FamilyDescent",
+      "location": "Lean/CollatzResearch/FamilyDescent.lean:254",
+      "tier": "conditional_generic_theorem",
+      "approved_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "native_axiom_owners": {},
+      "native_axiom_names": []
+    },
+    {
       "name": "CollatzResearch.checkRoutingPartitionCertificate_accepts_slot",
       "simple_name": "checkRoutingPartitionCertificate_accepts_slot",
       "module": "CollatzResearch.Q5RoutingPartition",
@@ -943,6 +1027,20 @@
       "native_axiom_names": []
     },
     {
+      "name": "CollatzResearch.checkSingleStep_sound",
+      "simple_name": "checkSingleStep_sound",
+      "module": "CollatzResearch.FamilyDescent",
+      "location": "Lean/CollatzResearch/FamilyDescent.lean:115",
+      "tier": "conditional_generic_theorem",
+      "approved_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "native_axiom_owners": {},
+      "native_axiom_names": []
+    },
+    {
       "name": "CollatzResearch.checkTerminalValueOneClaims",
       "simple_name": "checkTerminalValueOneClaims",
       "module": "CollatzResearch.Q5RoutingPartition",
@@ -959,6 +1057,62 @@
       "location": "Lean/CollatzResearch/Q5RoutingPartition.lean:278",
       "tier": "conditional_generic_theorem",
       "approved_axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "native_axiom_owners": {},
+      "native_axiom_names": []
+    },
+    {
+      "name": "CollatzResearch.checkTransition_sound",
+      "simple_name": "checkTransition_sound",
+      "module": "CollatzResearch.FamilyDescent",
+      "location": "Lean/CollatzResearch/FamilyDescent.lean:144",
+      "tier": "conditional_generic_theorem",
+      "approved_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "native_axiom_owners": {},
+      "native_axiom_names": []
+    },
+    {
+      "name": "CollatzResearch.checkWord_sound",
+      "simple_name": "checkWord_sound",
+      "module": "CollatzResearch.FamilyDescent",
+      "location": "Lean/CollatzResearch/FamilyDescent.lean:212",
+      "tier": "conditional_generic_theorem",
+      "approved_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "native_axiom_owners": {},
+      "native_axiom_names": []
+    },
+    {
+      "name": "CollatzResearch.checked_prefix_and_tail_sound",
+      "simple_name": "checked_prefix_and_tail_sound",
+      "module": "CollatzResearch.FamilyDescent",
+      "location": "Lean/CollatzResearch/FamilyDescent.lean:281",
+      "tier": "conditional_generic_theorem",
+      "approved_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "native_axiom_owners": {},
+      "native_axiom_names": []
+    },
+    {
+      "name": "CollatzResearch.checked_prefix_and_word_sound",
+      "simple_name": "checked_prefix_and_word_sound",
+      "module": "CollatzResearch.FamilyDescent",
+      "location": "Lean/CollatzResearch/FamilyDescent.lean:295",
+      "tier": "conditional_generic_theorem",
+      "approved_axioms": [
+        "Classical.choice",
         "Quot.sound",
         "propext"
       ],
@@ -1096,6 +1250,20 @@
       "simple_name": "exists_odd_normalization",
       "module": "CollatzResearch.StandardMapBridge",
       "location": "Lean/CollatzResearch/StandardMapBridge.lean:107",
+      "tier": "conditional_generic_theorem",
+      "approved_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "native_axiom_owners": {},
+      "native_axiom_names": []
+    },
+    {
+      "name": "CollatzResearch.family_descent_with_prefix",
+      "simple_name": "family_descent_with_prefix",
+      "module": "CollatzResearch.FamilyDescent",
+      "location": "Lean/CollatzResearch/FamilyDescent.lean:320",
       "tier": "conditional_generic_theorem",
       "approved_axioms": [
         "Classical.choice",
@@ -2080,6 +2248,20 @@
       ]
     },
     {
+      "name": "CollatzResearch.universalOddDescent_of_family_cover",
+      "simple_name": "universalOddDescent_of_family_cover",
+      "module": "CollatzResearch.FamilyDescent",
+      "location": "Lean/CollatzResearch/FamilyDescent.lean:309",
+      "tier": "conditional_generic_theorem",
+      "approved_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "native_axiom_owners": {},
+      "native_axiom_names": []
+    },
+    {
       "name": "CollatzResearch.universal_standard_convergence_of_universal_odd_convergence",
       "simple_name": "universal_standard_convergence_of_universal_odd_convergence",
       "module": "CollatzResearch.StandardMapBridge",
@@ -2098,6 +2280,20 @@
       "simple_name": "universal_standard_convergence_of_universal_odd_descent",
       "module": "CollatzResearch.DescentToConvergence",
       "location": "Lean/CollatzResearch/DescentToConvergence.lean:168",
+      "tier": "conditional_generic_theorem",
+      "approved_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "native_axiom_owners": {},
+      "native_axiom_names": []
+    },
+    {
+      "name": "CollatzResearch.valuation_of_exact_remainder",
+      "simple_name": "valuation_of_exact_remainder",
+      "module": "CollatzResearch.FamilyDescent",
+      "location": "Lean/CollatzResearch/FamilyDescent.lean:41",
       "tier": "conditional_generic_theorem",
       "approved_axioms": [
         "Classical.choice",
