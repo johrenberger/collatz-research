@@ -721,6 +721,20 @@
       "native_axiom_names": []
     },
     {
+      "name": "CollatzResearch.acceleratedStep_lt_of_mod_four",
+      "simple_name": "acceleratedStep_lt_of_mod_four",
+      "module": "CollatzResearch.ResidueFamilySuite",
+      "location": "Lean/CollatzResearch/ResidueFamilySuite.lean:17",
+      "tier": "conditional_generic_theorem",
+      "approved_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "native_axiom_owners": {},
+      "native_axiom_names": []
+    },
+    {
       "name": "CollatzResearch.acceleratedStep_odd_of_odd",
       "simple_name": "acceleratedStep_odd_of_odd",
       "module": "CollatzResearch.Basic",
@@ -740,6 +754,20 @@
       "module": "CollatzResearch.ArithmeticWitness",
       "location": "Lean/CollatzResearch/ArithmeticWitness.lean:153",
       "tier": "conditional_generic_theorem",
+      "approved_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "native_axiom_owners": {},
+      "native_axiom_names": []
+    },
+    {
+      "name": "CollatzResearch.acceleratedStep_one_r08",
+      "simple_name": "acceleratedStep_one_r08",
+      "module": "CollatzResearch.ResidueFamilySuite",
+      "location": "Lean/CollatzResearch/ResidueFamilySuite.lean:30",
+      "tier": "kernel_proof",
       "approved_axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -1246,6 +1274,20 @@
       "native_axiom_names": []
     },
     {
+      "name": "CollatzResearch.exact_two_of_one_mod_eight",
+      "simple_name": "exact_two_of_one_mod_eight",
+      "module": "CollatzResearch.ResidueFamilySuite",
+      "location": "Lean/CollatzResearch/ResidueFamilySuite.lean:49",
+      "tier": "conditional_generic_theorem",
+      "approved_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "native_axiom_owners": {},
+      "native_axiom_names": []
+    },
+    {
       "name": "CollatzResearch.exists_odd_normalization",
       "simple_name": "exists_odd_normalization",
       "module": "CollatzResearch.StandardMapBridge",
@@ -1292,6 +1334,20 @@
       "simple_name": "generic_soundness_applies_three",
       "module": "CollatzResearch.ArithmeticWitnessTests",
       "location": "Lean/CollatzResearch/ArithmeticWitnessTests.lean:257",
+      "tier": "kernel_proof",
+      "approved_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "native_axiom_owners": {},
+      "native_axiom_names": []
+    },
+    {
+      "name": "CollatzResearch.mandatory_family_unbounded",
+      "simple_name": "mandatory_family_unbounded",
+      "module": "CollatzResearch.ResidueFamilySuite",
+      "location": "Lean/CollatzResearch/ResidueFamilySuite.lean:62",
       "tier": "kernel_proof",
       "approved_axioms": [
         "Classical.choice",
@@ -1358,11 +1414,67 @@
       "native_axiom_names": []
     },
     {
+      "name": "CollatzResearch.one_not_eventually_descends",
+      "simple_name": "one_not_eventually_descends",
+      "module": "CollatzResearch.ResidueFamilySuite",
+      "location": "Lean/CollatzResearch/ResidueFamilySuite.lean:37",
+      "tier": "conditional_generic_theorem",
+      "approved_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "native_axiom_owners": {},
+      "native_axiom_names": []
+    },
+    {
       "name": "CollatzResearch.orbit_predecessor_reaches_one",
       "simple_name": "orbit_predecessor_reaches_one",
       "module": "CollatzResearch.CoverageTree",
       "location": "Lean/CollatzResearch/CoverageTree.lean:193",
       "tier": "conditional_generic_theorem",
+      "approved_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "native_axiom_owners": {},
+      "native_axiom_names": []
+    },
+    {
+      "name": "CollatzResearch.outside_empty_prefix",
+      "simple_name": "outside_empty_prefix",
+      "module": "CollatzResearch.ResidueFamilySuite",
+      "location": "Lean/CollatzResearch/ResidueFamilySuite.lean:79",
+      "tier": "kernel_proof",
+      "approved_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "native_axiom_owners": {},
+      "native_axiom_names": []
+    },
+    {
+      "name": "CollatzResearch.outside_family_descends",
+      "simple_name": "outside_family_descends",
+      "module": "CollatzResearch.ResidueFamilySuite",
+      "location": "Lean/CollatzResearch/ResidueFamilySuite.lean:71",
+      "tier": "conditional_generic_theorem",
+      "approved_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "native_axiom_owners": {},
+      "native_axiom_names": []
+    },
+    {
+      "name": "CollatzResearch.outside_family_unbounded",
+      "simple_name": "outside_family_unbounded",
+      "module": "CollatzResearch.ResidueFamilySuite",
+      "location": "Lean/CollatzResearch/ResidueFamilySuite.lean:75",
+      "tier": "kernel_proof",
       "approved_axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -1442,6 +1554,20 @@
       "simple_name": "reaches_one_three_of_descent",
       "module": "CollatzResearch.DescentToConvergenceTests",
       "location": "Lean/CollatzResearch/DescentToConvergenceTests.lean:69",
+      "tier": "conditional_generic_theorem",
+      "approved_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "native_axiom_owners": {},
+      "native_axiom_names": []
+    },
+    {
+      "name": "CollatzResearch.residual_exact",
+      "simple_name": "residual_exact",
+      "module": "CollatzResearch.ResidueFamilySuite",
+      "location": "Lean/CollatzResearch/ResidueFamilySuite.lean:84",
       "tier": "conditional_generic_theorem",
       "approved_axioms": [
         "Classical.choice",
@@ -2280,6 +2406,34 @@
       "simple_name": "universal_standard_convergence_of_universal_odd_descent",
       "module": "CollatzResearch.DescentToConvergence",
       "location": "Lean/CollatzResearch/DescentToConvergence.lean:168",
+      "tier": "conditional_generic_theorem",
+      "approved_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "native_axiom_owners": {},
+      "native_axiom_names": []
+    },
+    {
+      "name": "CollatzResearch.valuation_at_least_three_of_five_mod_eight",
+      "simple_name": "valuation_at_least_three_of_five_mod_eight",
+      "module": "CollatzResearch.ResidueFamilySuite",
+      "location": "Lean/CollatzResearch/ResidueFamilySuite.lean:54",
+      "tier": "conditional_generic_theorem",
+      "approved_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "native_axiom_owners": {},
+      "native_axiom_names": []
+    },
+    {
+      "name": "CollatzResearch.valuation_at_least_two_of_mod_four",
+      "simple_name": "valuation_at_least_two_of_mod_four",
+      "module": "CollatzResearch.ResidueFamilySuite",
+      "location": "Lean/CollatzResearch/ResidueFamilySuite.lean:7",
       "tier": "conditional_generic_theorem",
       "approved_axioms": [
         "Classical.choice",

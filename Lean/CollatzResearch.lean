@@ -82,3 +82,7 @@ import CollatzResearch.BranchWordSemanticsTests
 -- Story R07: inductive residue-family descent and regression tests.
 import CollatzResearch.FamilyDescent
 import CollatzResearch.FamilyDescentTests
+
+-- Story R08: baseline residue-family descent suite and tests.
+import CollatzResearch.ResidueFamilySuite
+import CollatzResearch.ResidueFamilySuiteTests
