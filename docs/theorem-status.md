@@ -167,3 +167,19 @@ The two unclaimed rows above are specified in [convergence-frontier.md](converge
 | `checkPath_sound` | Checked | `CollatzResearch.FamilyDescent` | A finite chain of checked transitions proves arbitrary-length branch-word applicability. |
 | `checkWord_sound` | Checked | `CollatzResearch.FamilyDescent` | A checked word and strict affine bound imply descent for the entire family. |
 | `checked_prefix_and_word_sound` | Checked | `CollatzResearch.FamilyDescent` | A checked finite prefix and arbitrary-length word tail imply family descent. |
+
+### R08 baseline residue families
+
+| Declaration | Status | Module | Scope |
+|---|---|---|---|
+| `valuation_at_least_two_of_mod_four` | Checked | `CollatzResearch.ResidueFamilySuite` | Residue 1 mod 4 implies a valuation lower bound, not an exact branch word. |
+| `acceleratedStep_lt_of_mod_four` | Checked | `CollatzResearch.ResidueFamilySuite` | Strict one-step descent when `n > 1` and `n % 4 = 1`. |
+| `acceleratedStep_one_r08` | Checked | `CollatzResearch.ResidueFamilySuite` | One is a fixed point. |
+| `one_not_eventually_descends` | Checked | `CollatzResearch.ResidueFamilySuite` | One cannot strictly descend. |
+| `exact_two_of_one_mod_eight` | Checked | `CollatzResearch.ResidueFamilySuite` | Exact valuation subclass, using the R07 residue checker. |
+| `valuation_at_least_three_of_five_mod_eight` | Checked | `CollatzResearch.ResidueFamilySuite` | A distinct valuation lower bound within the mod-4 family. |
+| `mandatory_family_unbounded` | Checked | `CollatzResearch.ResidueFamilySuite` | The mod-4 descent family contains an unbounded subclass. |
+| `outside_family_descends` | Checked | `CollatzResearch.ResidueFamilySuite` | R07 checks the infinite class 19 mod 32 with word `[1, 3]`. |
+| `outside_family_unbounded` | Checked | `CollatzResearch.ResidueFamilySuite` | The searched outside family is unbounded. |
+| `outside_empty_prefix` | Checked | `CollatzResearch.ResidueFamilySuite` | No positive member lies below the outside family's bound 1. |
+| `residual_exact` | Checked | `CollatzResearch.ResidueFamilySuite` | Exact odd `n > 1` complement at modulus 32; no global convergence. |
