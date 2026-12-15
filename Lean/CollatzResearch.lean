@@ -93,3 +93,7 @@ import CollatzResearch.R09Replay
 -- Story R10: unbounded parameterized ascent macro-step and regression tests.
 import CollatzResearch.AscentMacro
 import CollatzResearch.AscentMacroTests
+
+-- Story R12: a formal obstruction to the R11-state ranking approach.
+import CollatzResearch.R12Obstruction
+import CollatzResearch.R12ObstructionTests

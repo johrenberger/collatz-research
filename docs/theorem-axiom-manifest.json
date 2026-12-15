@@ -1694,6 +1694,34 @@
       "native_axiom_names": []
     },
     {
+      "name": "CollatzResearch.r12_macro_27",
+      "simple_name": "r12_macro_27",
+      "module": "CollatzResearch.R12Obstruction",
+      "location": "Lean/CollatzResearch/R12Obstruction.lean:14",
+      "tier": "kernel_proof",
+      "approved_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "native_axiom_owners": {},
+      "native_axiom_names": []
+    },
+    {
+      "name": "CollatzResearch.r12_universal_strict_decrease_obstruction",
+      "simple_name": "r12_universal_strict_decrease_obstruction",
+      "module": "CollatzResearch.R12Obstruction",
+      "location": "Lean/CollatzResearch/R12Obstruction.lean:31",
+      "tier": "conditional_generic_theorem",
+      "approved_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "native_axiom_owners": {},
+      "native_axiom_names": []
+    },
+    {
       "name": "CollatzResearch.reached",
       "simple_name": "reached",
       "module": "CollatzResearch.ArithmeticWitness",
