@@ -85,6 +85,25 @@ theorem macro_representation (n : Nat) (hn : Odd n) :
   unfold macroStart
   omega
 
+/-- The numerator after the ascent prefix, with exact natural subtraction. -/
+theorem macro_endpoint_numerator (a u : Nat) (ha : 0 < a) (hu : 0 < u) :
+    3 * trajectory (macroStart a u) (a - 1) + 1 = 2 * (3 ^ a * u - 1) := by
+  have h := macro_prefix a u (a - 1) hu (by omega)
+  have he : a - (a - 1) = 1 := by omega
+  rw [he] at h
+  simp only [pow_one] at h
+  have hpos : 0 < 3 ^ (a - 1) * u := by positivity
+  have hpow : 3 ^ a = 3 * 3 ^ (a - 1) := by
+    have heq : a = (a - 1) + 1 := by omega
+    conv_lhs => rw [heq, Nat.pow_succ']
+  rw [hpow]
+  have hx : trajectory (macroStart a u) (a - 1) + 1 = 2 * (3 ^ (a - 1) * u) := by
+    rw [h]; ring
+  have hs := step_fac _ (3 ^ (a - 1) * u) hpos hx
+  have hm : 3 * 3 ^ (a - 1) * u = 3 * (3 ^ (a - 1) * u) := by ring
+  rw [hm]
+  exact hs
+
 end CollatzResearch
 
 #print axioms CollatzResearch.macro_prefix
