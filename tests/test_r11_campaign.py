@@ -48,3 +48,12 @@ def test_macro_boundaries():
     for n in (0, 1, 2, -1):
         with pytest.raises(ValueError):
             r11.macro(n)
+
+
+def test_held_out_is_disjoint_from_development_inputs():
+    suite = r11.suite()
+    held_out = {n for label, n in suite if label == 'held_out'}
+    development = {n for label, n in suite if label != 'held_out'}
+    assert len(held_out) == 128
+    assert held_out.isdisjoint(development)
+    assert held_out == set(range(513, 768, 2))

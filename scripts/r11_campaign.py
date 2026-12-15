@@ -15,7 +15,7 @@ def suite():
                 for offset in (0, 256) if row['residue'] + offset > 1]
     return (residual + [('high_a', 2**a - 1) for a in range(2, 33)]
             + [('boundary', n) for n in (3, 5, 7, 9)]
-            + [('held_out', n) for n in range(257, 512, 2)])
+            + [('held_out', n) for n in range(513, 768, 2)])
 
 
 def macro(n):
