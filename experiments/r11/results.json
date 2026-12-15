@@ -1,0 +1,1243 @@
+{
+  "candidate_count": 36,
+  "input_count": 273,
+  "results": [
+    {
+      "coefficients": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "counterexample": {
+        "category": "residual",
+        "end": 13,
+        "end_rank": 0,
+        "start": 7,
+        "start_rank": 0,
+        "steps": [
+          {
+            "after": 11,
+            "before": 7,
+            "numerator": 22,
+            "valuation": 1
+          },
+          {
+            "after": 17,
+            "before": 11,
+            "numerator": 34,
+            "valuation": 1
+          },
+          {
+            "after": 13,
+            "before": 17,
+            "numerator": 52,
+            "valuation": 2
+          }
+        ]
+      },
+      "status": "rejected_numerical"
+    },
+    {
+      "coefficients": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "counterexample": {
+        "category": "residual",
+        "end": 43,
+        "end_rank": 1,
+        "start": 271,
+        "start_rank": 1,
+        "steps": [
+          {
+            "after": 407,
+            "before": 271,
+            "numerator": 814,
+            "valuation": 1
+          },
+          {
+            "after": 611,
+            "before": 407,
+            "numerator": 1222,
+            "valuation": 1
+          },
+          {
+            "after": 917,
+            "before": 611,
+            "numerator": 1834,
+            "valuation": 1
+          },
+          {
+            "after": 43,
+            "before": 917,
+            "numerator": 2752,
+            "valuation": 6
+          }
+        ]
+      },
+      "status": "rejected_numerical"
+    },
+    {
+      "coefficients": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "counterexample": {
+        "category": "residual",
+        "end": 31,
+        "end_rank": 31,
+        "start": 27,
+        "start_rank": 27,
+        "steps": [
+          {
+            "after": 41,
+            "before": 27,
+            "numerator": 82,
+            "valuation": 1
+          },
+          {
+            "after": 31,
+            "before": 41,
+            "numerator": 124,
+            "valuation": 2
+          }
+        ]
+      },
+      "status": "rejected_numerical"
+    },
+    {
+      "coefficients": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "counterexample": {
+        "category": "residual",
+        "end": 31,
+        "end_rank": 32,
+        "start": 27,
+        "start_rank": 28,
+        "steps": [
+          {
+            "after": 41,
+            "before": 27,
+            "numerator": 82,
+            "valuation": 1
+          },
+          {
+            "after": 31,
+            "before": 41,
+            "numerator": 124,
+            "valuation": 2
+          }
+        ]
+      },
+      "status": "rejected_numerical"
+    },
+    {
+      "coefficients": [
+        0,
+        0,
+        2,
+        0
+      ],
+      "counterexample": {
+        "category": "residual",
+        "end": 31,
+        "end_rank": 62,
+        "start": 27,
+        "start_rank": 54,
+        "steps": [
+          {
+            "after": 41,
+            "before": 27,
+            "numerator": 82,
+            "valuation": 1
+          },
+          {
+            "after": 31,
+            "before": 41,
+            "numerator": 124,
+            "valuation": 2
+          }
+        ]
+      },
+      "status": "rejected_numerical"
+    },
+    {
+      "coefficients": [
+        0,
+        0,
+        2,
+        1
+      ],
+      "counterexample": {
+        "category": "residual",
+        "end": 31,
+        "end_rank": 63,
+        "start": 27,
+        "start_rank": 55,
+        "steps": [
+          {
+            "after": 41,
+            "before": 27,
+            "numerator": 82,
+            "valuation": 1
+          },
+          {
+            "after": 31,
+            "before": 41,
+            "numerator": 124,
+            "valuation": 2
+          }
+        ]
+      },
+      "status": "rejected_numerical"
+    },
+    {
+      "coefficients": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "counterexample": {
+        "category": "residual",
+        "end": 13,
+        "end_rank": 1,
+        "start": 7,
+        "start_rank": 0,
+        "steps": [
+          {
+            "after": 11,
+            "before": 7,
+            "numerator": 22,
+            "valuation": 1
+          },
+          {
+            "after": 17,
+            "before": 11,
+            "numerator": 34,
+            "valuation": 1
+          },
+          {
+            "after": 13,
+            "before": 17,
+            "numerator": 52,
+            "valuation": 2
+          }
+        ]
+      },
+      "status": "rejected_numerical"
+    },
+    {
+      "coefficients": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "counterexample": {
+        "category": "residual",
+        "end": 13,
+        "end_rank": 1,
+        "start": 7,
+        "start_rank": 1,
+        "steps": [
+          {
+            "after": 11,
+            "before": 7,
+            "numerator": 22,
+            "valuation": 1
+          },
+          {
+            "after": 17,
+            "before": 11,
+            "numerator": 34,
+            "valuation": 1
+          },
+          {
+            "after": 13,
+            "before": 17,
+            "numerator": 52,
+            "valuation": 2
+          }
+        ]
+      },
+      "status": "rejected_numerical"
+    },
+    {
+      "coefficients": [
+        0,
+        1,
+        1,
+        0
+      ],
+      "counterexample": {
+        "category": "residual",
+        "end": 31,
+        "end_rank": 31,
+        "start": 27,
+        "start_rank": 27,
+        "steps": [
+          {
+            "after": 41,
+            "before": 27,
+            "numerator": 82,
+            "valuation": 1
+          },
+          {
+            "after": 31,
+            "before": 41,
+            "numerator": 124,
+            "valuation": 2
+          }
+        ]
+      },
+      "status": "rejected_numerical"
+    },
+    {
+      "coefficients": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "counterexample": {
+        "category": "residual",
+        "end": 31,
+        "end_rank": 32,
+        "start": 27,
+        "start_rank": 28,
+        "steps": [
+          {
+            "after": 41,
+            "before": 27,
+            "numerator": 82,
+            "valuation": 1
+          },
+          {
+            "after": 31,
+            "before": 41,
+            "numerator": 124,
+            "valuation": 2
+          }
+        ]
+      },
+      "status": "rejected_numerical"
+    },
+    {
+      "coefficients": [
+        0,
+        1,
+        2,
+        0
+      ],
+      "counterexample": {
+        "category": "residual",
+        "end": 31,
+        "end_rank": 62,
+        "start": 27,
+        "start_rank": 54,
+        "steps": [
+          {
+            "after": 41,
+            "before": 27,
+            "numerator": 82,
+            "valuation": 1
+          },
+          {
+            "after": 31,
+            "before": 41,
+            "numerator": 124,
+            "valuation": 2
+          }
+        ]
+      },
+      "status": "rejected_numerical"
+    },
+    {
+      "coefficients": [
+        0,
+        1,
+        2,
+        1
+      ],
+      "counterexample": {
+        "category": "residual",
+        "end": 31,
+        "end_rank": 63,
+        "start": 27,
+        "start_rank": 55,
+        "steps": [
+          {
+            "after": 41,
+            "before": 27,
+            "numerator": 82,
+            "valuation": 1
+          },
+          {
+            "after": 31,
+            "before": 41,
+            "numerator": 124,
+            "valuation": 2
+          }
+        ]
+      },
+      "status": "rejected_numerical"
+    },
+    {
+      "coefficients": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "counterexample": {
+        "category": "residual",
+        "end": 13,
+        "end_rank": 13,
+        "start": 7,
+        "start_rank": 0,
+        "steps": [
+          {
+            "after": 11,
+            "before": 7,
+            "numerator": 22,
+            "valuation": 1
+          },
+          {
+            "after": 17,
+            "before": 11,
+            "numerator": 34,
+            "valuation": 1
+          },
+          {
+            "after": 13,
+            "before": 17,
+            "numerator": 52,
+            "valuation": 2
+          }
+        ]
+      },
+      "status": "rejected_numerical"
+    },
+    {
+      "coefficients": [
+        1,
+        0,
+        0,
+        1
+      ],
+      "counterexample": {
+        "category": "residual",
+        "end": 13,
+        "end_rank": 13,
+        "start": 7,
+        "start_rank": 1,
+        "steps": [
+          {
+            "after": 11,
+            "before": 7,
+            "numerator": 22,
+            "valuation": 1
+          },
+          {
+            "after": 17,
+            "before": 11,
+            "numerator": 34,
+            "valuation": 1
+          },
+          {
+            "after": 13,
+            "before": 17,
+            "numerator": 52,
+            "valuation": 2
+          }
+        ]
+      },
+      "status": "rejected_numerical"
+    },
+    {
+      "coefficients": [
+        1,
+        0,
+        1,
+        0
+      ],
+      "counterexample": {
+        "category": "residual",
+        "end": 13,
+        "end_rank": 13,
+        "start": 7,
+        "start_rank": 7,
+        "steps": [
+          {
+            "after": 11,
+            "before": 7,
+            "numerator": 22,
+            "valuation": 1
+          },
+          {
+            "after": 17,
+            "before": 11,
+            "numerator": 34,
+            "valuation": 1
+          },
+          {
+            "after": 13,
+            "before": 17,
+            "numerator": 52,
+            "valuation": 2
+          }
+        ]
+      },
+      "status": "rejected_numerical"
+    },
+    {
+      "coefficients": [
+        1,
+        0,
+        1,
+        1
+      ],
+      "counterexample": {
+        "category": "residual",
+        "end": 13,
+        "end_rank": 13,
+        "start": 7,
+        "start_rank": 8,
+        "steps": [
+          {
+            "after": 11,
+            "before": 7,
+            "numerator": 22,
+            "valuation": 1
+          },
+          {
+            "after": 17,
+            "before": 11,
+            "numerator": 34,
+            "valuation": 1
+          },
+          {
+            "after": 13,
+            "before": 17,
+            "numerator": 52,
+            "valuation": 2
+          }
+        ]
+      },
+      "status": "rejected_numerical"
+    },
+    {
+      "coefficients": [
+        1,
+        0,
+        2,
+        0
+      ],
+      "counterexample": {
+        "category": "residual",
+        "end": 31,
+        "end_rank": 62,
+        "start": 27,
+        "start_rank": 54,
+        "steps": [
+          {
+            "after": 41,
+            "before": 27,
+            "numerator": 82,
+            "valuation": 1
+          },
+          {
+            "after": 31,
+            "before": 41,
+            "numerator": 124,
+            "valuation": 2
+          }
+        ]
+      },
+      "status": "rejected_numerical"
+    },
+    {
+      "coefficients": [
+        1,
+        0,
+        2,
+        1
+      ],
+      "counterexample": {
+        "category": "residual",
+        "end": 31,
+        "end_rank": 63,
+        "start": 27,
+        "start_rank": 55,
+        "steps": [
+          {
+            "after": 41,
+            "before": 27,
+            "numerator": 82,
+            "valuation": 1
+          },
+          {
+            "after": 31,
+            "before": 41,
+            "numerator": 124,
+            "valuation": 2
+          }
+        ]
+      },
+      "status": "rejected_numerical"
+    },
+    {
+      "coefficients": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "counterexample": {
+        "category": "residual",
+        "end": 13,
+        "end_rank": 14,
+        "start": 7,
+        "start_rank": 0,
+        "steps": [
+          {
+            "after": 11,
+            "before": 7,
+            "numerator": 22,
+            "valuation": 1
+          },
+          {
+            "after": 17,
+            "before": 11,
+            "numerator": 34,
+            "valuation": 1
+          },
+          {
+            "after": 13,
+            "before": 17,
+            "numerator": 52,
+            "valuation": 2
+          }
+        ]
+      },
+      "status": "rejected_numerical"
+    },
+    {
+      "coefficients": [
+        1,
+        1,
+        0,
+        1
+      ],
+      "counterexample": {
+        "category": "residual",
+        "end": 13,
+        "end_rank": 14,
+        "start": 7,
+        "start_rank": 1,
+        "steps": [
+          {
+            "after": 11,
+            "before": 7,
+            "numerator": 22,
+            "valuation": 1
+          },
+          {
+            "after": 17,
+            "before": 11,
+            "numerator": 34,
+            "valuation": 1
+          },
+          {
+            "after": 13,
+            "before": 17,
+            "numerator": 52,
+            "valuation": 2
+          }
+        ]
+      },
+      "status": "rejected_numerical"
+    },
+    {
+      "coefficients": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "counterexample": {
+        "category": "residual",
+        "end": 13,
+        "end_rank": 14,
+        "start": 7,
+        "start_rank": 7,
+        "steps": [
+          {
+            "after": 11,
+            "before": 7,
+            "numerator": 22,
+            "valuation": 1
+          },
+          {
+            "after": 17,
+            "before": 11,
+            "numerator": 34,
+            "valuation": 1
+          },
+          {
+            "after": 13,
+            "before": 17,
+            "numerator": 52,
+            "valuation": 2
+          }
+        ]
+      },
+      "status": "rejected_numerical"
+    },
+    {
+      "coefficients": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "counterexample": {
+        "category": "residual",
+        "end": 13,
+        "end_rank": 14,
+        "start": 7,
+        "start_rank": 8,
+        "steps": [
+          {
+            "after": 11,
+            "before": 7,
+            "numerator": 22,
+            "valuation": 1
+          },
+          {
+            "after": 17,
+            "before": 11,
+            "numerator": 34,
+            "valuation": 1
+          },
+          {
+            "after": 13,
+            "before": 17,
+            "numerator": 52,
+            "valuation": 2
+          }
+        ]
+      },
+      "status": "rejected_numerical"
+    },
+    {
+      "coefficients": [
+        1,
+        1,
+        2,
+        0
+      ],
+      "counterexample": {
+        "category": "residual",
+        "end": 13,
+        "end_rank": 14,
+        "start": 7,
+        "start_rank": 14,
+        "steps": [
+          {
+            "after": 11,
+            "before": 7,
+            "numerator": 22,
+            "valuation": 1
+          },
+          {
+            "after": 17,
+            "before": 11,
+            "numerator": 34,
+            "valuation": 1
+          },
+          {
+            "after": 13,
+            "before": 17,
+            "numerator": 52,
+            "valuation": 2
+          }
+        ]
+      },
+      "status": "rejected_numerical"
+    },
+    {
+      "coefficients": [
+        1,
+        1,
+        2,
+        1
+      ],
+      "counterexample": {
+        "category": "residual",
+        "end": 31,
+        "end_rank": 63,
+        "start": 27,
+        "start_rank": 55,
+        "steps": [
+          {
+            "after": 41,
+            "before": 27,
+            "numerator": 82,
+            "valuation": 1
+          },
+          {
+            "after": 31,
+            "before": 41,
+            "numerator": 124,
+            "valuation": 2
+          }
+        ]
+      },
+      "status": "rejected_numerical"
+    },
+    {
+      "coefficients": [
+        2,
+        0,
+        0,
+        0
+      ],
+      "counterexample": {
+        "category": "residual",
+        "end": 13,
+        "end_rank": 26,
+        "start": 7,
+        "start_rank": 0,
+        "steps": [
+          {
+            "after": 11,
+            "before": 7,
+            "numerator": 22,
+            "valuation": 1
+          },
+          {
+            "after": 17,
+            "before": 11,
+            "numerator": 34,
+            "valuation": 1
+          },
+          {
+            "after": 13,
+            "before": 17,
+            "numerator": 52,
+            "valuation": 2
+          }
+        ]
+      },
+      "status": "rejected_numerical"
+    },
+    {
+      "coefficients": [
+        2,
+        0,
+        0,
+        1
+      ],
+      "counterexample": {
+        "category": "residual",
+        "end": 13,
+        "end_rank": 26,
+        "start": 7,
+        "start_rank": 1,
+        "steps": [
+          {
+            "after": 11,
+            "before": 7,
+            "numerator": 22,
+            "valuation": 1
+          },
+          {
+            "after": 17,
+            "before": 11,
+            "numerator": 34,
+            "valuation": 1
+          },
+          {
+            "after": 13,
+            "before": 17,
+            "numerator": 52,
+            "valuation": 2
+          }
+        ]
+      },
+      "status": "rejected_numerical"
+    },
+    {
+      "coefficients": [
+        2,
+        0,
+        1,
+        0
+      ],
+      "counterexample": {
+        "category": "residual",
+        "end": 13,
+        "end_rank": 26,
+        "start": 7,
+        "start_rank": 7,
+        "steps": [
+          {
+            "after": 11,
+            "before": 7,
+            "numerator": 22,
+            "valuation": 1
+          },
+          {
+            "after": 17,
+            "before": 11,
+            "numerator": 34,
+            "valuation": 1
+          },
+          {
+            "after": 13,
+            "before": 17,
+            "numerator": 52,
+            "valuation": 2
+          }
+        ]
+      },
+      "status": "rejected_numerical"
+    },
+    {
+      "coefficients": [
+        2,
+        0,
+        1,
+        1
+      ],
+      "counterexample": {
+        "category": "residual",
+        "end": 13,
+        "end_rank": 26,
+        "start": 7,
+        "start_rank": 8,
+        "steps": [
+          {
+            "after": 11,
+            "before": 7,
+            "numerator": 22,
+            "valuation": 1
+          },
+          {
+            "after": 17,
+            "before": 11,
+            "numerator": 34,
+            "valuation": 1
+          },
+          {
+            "after": 13,
+            "before": 17,
+            "numerator": 52,
+            "valuation": 2
+          }
+        ]
+      },
+      "status": "rejected_numerical"
+    },
+    {
+      "coefficients": [
+        2,
+        0,
+        2,
+        0
+      ],
+      "counterexample": {
+        "category": "residual",
+        "end": 13,
+        "end_rank": 26,
+        "start": 7,
+        "start_rank": 14,
+        "steps": [
+          {
+            "after": 11,
+            "before": 7,
+            "numerator": 22,
+            "valuation": 1
+          },
+          {
+            "after": 17,
+            "before": 11,
+            "numerator": 34,
+            "valuation": 1
+          },
+          {
+            "after": 13,
+            "before": 17,
+            "numerator": 52,
+            "valuation": 2
+          }
+        ]
+      },
+      "status": "rejected_numerical"
+    },
+    {
+      "coefficients": [
+        2,
+        0,
+        2,
+        1
+      ],
+      "counterexample": {
+        "category": "residual",
+        "end": 13,
+        "end_rank": 26,
+        "start": 7,
+        "start_rank": 15,
+        "steps": [
+          {
+            "after": 11,
+            "before": 7,
+            "numerator": 22,
+            "valuation": 1
+          },
+          {
+            "after": 17,
+            "before": 11,
+            "numerator": 34,
+            "valuation": 1
+          },
+          {
+            "after": 13,
+            "before": 17,
+            "numerator": 52,
+            "valuation": 2
+          }
+        ]
+      },
+      "status": "rejected_numerical"
+    },
+    {
+      "coefficients": [
+        2,
+        1,
+        0,
+        0
+      ],
+      "counterexample": {
+        "category": "residual",
+        "end": 13,
+        "end_rank": 27,
+        "start": 7,
+        "start_rank": 0,
+        "steps": [
+          {
+            "after": 11,
+            "before": 7,
+            "numerator": 22,
+            "valuation": 1
+          },
+          {
+            "after": 17,
+            "before": 11,
+            "numerator": 34,
+            "valuation": 1
+          },
+          {
+            "after": 13,
+            "before": 17,
+            "numerator": 52,
+            "valuation": 2
+          }
+        ]
+      },
+      "status": "rejected_numerical"
+    },
+    {
+      "coefficients": [
+        2,
+        1,
+        0,
+        1
+      ],
+      "counterexample": {
+        "category": "residual",
+        "end": 13,
+        "end_rank": 27,
+        "start": 7,
+        "start_rank": 1,
+        "steps": [
+          {
+            "after": 11,
+            "before": 7,
+            "numerator": 22,
+            "valuation": 1
+          },
+          {
+            "after": 17,
+            "before": 11,
+            "numerator": 34,
+            "valuation": 1
+          },
+          {
+            "after": 13,
+            "before": 17,
+            "numerator": 52,
+            "valuation": 2
+          }
+        ]
+      },
+      "status": "rejected_numerical"
+    },
+    {
+      "coefficients": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "counterexample": {
+        "category": "residual",
+        "end": 13,
+        "end_rank": 27,
+        "start": 7,
+        "start_rank": 7,
+        "steps": [
+          {
+            "after": 11,
+            "before": 7,
+            "numerator": 22,
+            "valuation": 1
+          },
+          {
+            "after": 17,
+            "before": 11,
+            "numerator": 34,
+            "valuation": 1
+          },
+          {
+            "after": 13,
+            "before": 17,
+            "numerator": 52,
+            "valuation": 2
+          }
+        ]
+      },
+      "status": "rejected_numerical"
+    },
+    {
+      "coefficients": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "counterexample": {
+        "category": "residual",
+        "end": 13,
+        "end_rank": 27,
+        "start": 7,
+        "start_rank": 8,
+        "steps": [
+          {
+            "after": 11,
+            "before": 7,
+            "numerator": 22,
+            "valuation": 1
+          },
+          {
+            "after": 17,
+            "before": 11,
+            "numerator": 34,
+            "valuation": 1
+          },
+          {
+            "after": 13,
+            "before": 17,
+            "numerator": 52,
+            "valuation": 2
+          }
+        ]
+      },
+      "status": "rejected_numerical"
+    },
+    {
+      "coefficients": [
+        2,
+        1,
+        2,
+        0
+      ],
+      "counterexample": {
+        "category": "residual",
+        "end": 13,
+        "end_rank": 27,
+        "start": 7,
+        "start_rank": 14,
+        "steps": [
+          {
+            "after": 11,
+            "before": 7,
+            "numerator": 22,
+            "valuation": 1
+          },
+          {
+            "after": 17,
+            "before": 11,
+            "numerator": 34,
+            "valuation": 1
+          },
+          {
+            "after": 13,
+            "before": 17,
+            "numerator": 52,
+            "valuation": 2
+          }
+        ]
+      },
+      "status": "rejected_numerical"
+    },
+    {
+      "coefficients": [
+        2,
+        1,
+        2,
+        1
+      ],
+      "counterexample": {
+        "category": "residual",
+        "end": 13,
+        "end_rank": 27,
+        "start": 7,
+        "start_rank": 15,
+        "steps": [
+          {
+            "after": 11,
+            "before": 7,
+            "numerator": 22,
+            "valuation": 1
+          },
+          {
+            "after": 17,
+            "before": 11,
+            "numerator": 34,
+            "valuation": 1
+          },
+          {
+            "after": 13,
+            "before": 17,
+            "numerator": 52,
+            "valuation": 2
+          }
+        ]
+      },
+      "status": "rejected_numerical"
+    }
+  ],
+  "version": 1
+}
