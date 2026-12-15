@@ -1344,6 +1344,160 @@
       "native_axiom_names": []
     },
     {
+      "name": "CollatzResearch.macro_contracted_transition",
+      "simple_name": "macro_contracted_transition",
+      "module": "CollatzResearch.AscentMacro",
+      "location": "Lean/CollatzResearch/AscentMacro.lean:136",
+      "tier": "conditional_generic_theorem",
+      "approved_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "native_axiom_owners": {},
+      "native_axiom_names": []
+    },
+    {
+      "name": "CollatzResearch.macro_contracted_transition_exact",
+      "simple_name": "macro_contracted_transition_exact",
+      "module": "CollatzResearch.AscentMacro",
+      "location": "Lean/CollatzResearch/AscentMacro.lean:169",
+      "tier": "conditional_generic_theorem",
+      "approved_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "native_axiom_owners": {},
+      "native_axiom_names": []
+    },
+    {
+      "name": "CollatzResearch.macro_descent_iff",
+      "simple_name": "macro_descent_iff",
+      "module": "CollatzResearch.AscentMacro",
+      "location": "Lean/CollatzResearch/AscentMacro.lean:190",
+      "tier": "conditional_generic_theorem",
+      "approved_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "native_axiom_owners": {},
+      "native_axiom_names": []
+    },
+    {
+      "name": "CollatzResearch.macro_endpoint",
+      "simple_name": "macro_endpoint",
+      "module": "CollatzResearch.AscentMacro",
+      "location": "Lean/CollatzResearch/AscentMacro.lean:40",
+      "tier": "conditional_generic_theorem",
+      "approved_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "native_axiom_owners": {},
+      "native_axiom_names": []
+    },
+    {
+      "name": "CollatzResearch.macro_endpoint_numerator",
+      "simple_name": "macro_endpoint_numerator",
+      "module": "CollatzResearch.AscentMacro",
+      "location": "Lean/CollatzResearch/AscentMacro.lean:89",
+      "tier": "conditional_generic_theorem",
+      "approved_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "native_axiom_owners": {},
+      "native_axiom_names": []
+    },
+    {
+      "name": "CollatzResearch.macro_endpoint_valuation_ge_two",
+      "simple_name": "macro_endpoint_valuation_ge_two",
+      "module": "CollatzResearch.AscentMacro",
+      "location": "Lean/CollatzResearch/AscentMacro.lean:182",
+      "tier": "conditional_generic_theorem",
+      "approved_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "native_axiom_owners": {},
+      "native_axiom_names": []
+    },
+    {
+      "name": "CollatzResearch.macro_eventually_descends",
+      "simple_name": "macro_eventually_descends",
+      "module": "CollatzResearch.AscentMacro",
+      "location": "Lean/CollatzResearch/AscentMacro.lean:199",
+      "tier": "conditional_generic_theorem",
+      "approved_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "native_axiom_owners": {},
+      "native_axiom_names": []
+    },
+    {
+      "name": "CollatzResearch.macro_prefix",
+      "simple_name": "macro_prefix",
+      "module": "CollatzResearch.AscentMacro",
+      "location": "Lean/CollatzResearch/AscentMacro.lean:9",
+      "tier": "conditional_generic_theorem",
+      "approved_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "native_axiom_owners": {},
+      "native_axiom_names": []
+    },
+    {
+      "name": "CollatzResearch.macro_prefix_valuation",
+      "simple_name": "macro_prefix_valuation",
+      "module": "CollatzResearch.AscentMacro",
+      "location": "Lean/CollatzResearch/AscentMacro.lean:51",
+      "tier": "conditional_generic_theorem",
+      "approved_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "native_axiom_owners": {},
+      "native_axiom_names": []
+    },
+    {
+      "name": "CollatzResearch.macro_representation",
+      "simple_name": "macro_representation",
+      "module": "CollatzResearch.AscentMacro",
+      "location": "Lean/CollatzResearch/AscentMacro.lean:73",
+      "tier": "conditional_generic_theorem",
+      "approved_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "native_axiom_owners": {},
+      "native_axiom_names": []
+    },
+    {
+      "name": "CollatzResearch.macro_representation_exact",
+      "simple_name": "macro_representation_exact",
+      "module": "CollatzResearch.AscentMacro",
+      "location": "Lean/CollatzResearch/AscentMacro.lean:125",
+      "tier": "conditional_generic_theorem",
+      "approved_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "native_axiom_owners": {},
+      "native_axiom_names": []
+    },
+    {
       "name": "CollatzResearch.mandatory_family_unbounded",
       "simple_name": "mandatory_family_unbounded",
       "module": "CollatzResearch.ResidueFamilySuite",
@@ -2462,6 +2616,20 @@
       "simple_name": "valuation_of_exact_remainder",
       "module": "CollatzResearch.FamilyDescent",
       "location": "Lean/CollatzResearch/FamilyDescent.lean:41",
+      "tier": "conditional_generic_theorem",
+      "approved_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "native_axiom_owners": {},
+      "native_axiom_names": []
+    },
+    {
+      "name": "CollatzResearch.valuation_pow_two_mul_odd",
+      "simple_name": "valuation_pow_two_mul_odd",
+      "module": "CollatzResearch.AscentMacro",
+      "location": "Lean/CollatzResearch/AscentMacro.lean:108",
       "tier": "conditional_generic_theorem",
       "approved_axioms": [
         "Classical.choice",

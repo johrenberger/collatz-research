@@ -189,3 +189,20 @@ The two unclaimed rows above are specified in [convergence-frontier.md](converge
 | Declaration | Status | Module | Scope |
 |---|---|---|---|
 | `r09_residue_three_descends` | Checked | `CollatzResearch.R09Replay` | Infinite class 3 mod 256, word `[1, 4]`; no global cover is asserted. |
+
+### R10 parameterized ascent macro (no convergence claim)
+
+| Declaration | Status | Module | Scope |
+|---|---|---|---|
+| `macro_prefix` | Checked | `CollatzResearch.AscentMacro` | For positive `u`, every `j < a` has `trajectory (2^a*u-1) j + 1 = 3^j * 2^(a-j) * u`. |
+| `macro_endpoint` | Checked | `CollatzResearch.AscentMacro` | Endpoint at `a-1` for `a >= 1`. |
+| `macro_prefix_valuation` | Checked | `CollatzResearch.AscentMacro` | Each of the first `a-1` transitions has exact valuation one. |
+| `macro_representation` | Checked | `CollatzResearch.AscentMacro` | Every odd `n` has a positive-exponent representation. |
+| `macro_endpoint_numerator` | Checked | `CollatzResearch.AscentMacro` | The next numerator is `2*(3^a*u-1)`. |
+| `valuation_pow_two_mul_odd` | Checked | `CollatzResearch.AscentMacro` | Exact valuation of a power of two times an odd factor. |
+| `macro_representation_exact` | Checked | `CollatzResearch.AscentMacro` | Every odd `n` uses exponent `v₂(n+1)` and positive odd `u`. |
+| `macro_contracted_transition` | Checked | `CollatzResearch.AscentMacro` | The next step reaches the positive odd factor and retains the exact valuation. |
+| `macro_contracted_transition_exact` | Checked | `CollatzResearch.AscentMacro` | Identifies the retained factor exponent with `v₂(3^a*u-1)`. |
+| `macro_endpoint_valuation_ge_two` | Checked | `CollatzResearch.AscentMacro` | The next transition has valuation at least two. |
+| `macro_descent_iff` | Checked | `CollatzResearch.AscentMacro` | Exact residual arithmetic inequality for net strict descent. |
+| `macro_eventually_descends` | Checked | `CollatzResearch.AscentMacro` | The explicit residual inequality gives an `EventuallyDescends` witness, available for R03/R07 composition. |
