@@ -64,3 +64,29 @@ wall 0.048 seconds; the corrected run used 0.041 CPU seconds (0.029 user +
 the single campaign process; an externally killed or resource-exhausted run can
 leave incomplete output, which must not be interpreted as a complete report.
 No automatic restart, expansion, or conclusion from a timeout is authorized.
+
+## Independent finite obstruction and provenance limitation
+
+There is a single exact counterexample to **every** candidate in the frozen
+grammar, independent of corpus ordering and the held-out input selection:
+`27 + 1 = 2²·7`, so R10's macro has two steps. The equations
+`3·27 + 1 = 2·41` and `3·41 + 1 = 4·31`, with both successors odd,
+give `27 → 41 → 31`. Both endpoints are `3 mod 4`, and every candidate has
+`R(31) - R(27) = 4c3 ≥ 0`. Therefore none satisfies strict decrease at this
+one input. This is an elementary, exact arithmetic obstruction for the
+previously specified 36-candidate grammar, not a Lean theorem and not a
+prospective validation of how that grammar was selected. The independent test
+`python3 -m pytest tests/test_r11_obstruction.py` checks the arithmetic and
+exhaustively checks the 36 coefficient tuples without importing the campaign.
+No grammar or campaign was expanded to obtain it.
+
+The available Git evidence establishes that commit `499337d` contains both
+the specification and initial results, not their order of creation. Attempts to
+search the supported session records returned `Session search scope changed while
+reading`; no independently verifiable pre-run record was obtained from that
+search. The session sequence previously described is not a substitute for an
+independently accessible timestamped commitment. The subsequent shared witness
+strengthens the mathematical negative result, but cannot repair retrospective
+selection provenance. A future prospective study would require committing or
+independently timestamping its full specification before collecting outcomes;
+replaying this already-known grammar cannot retroactively supply such evidence.
