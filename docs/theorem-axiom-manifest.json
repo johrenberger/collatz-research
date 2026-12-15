@@ -1526,6 +1526,20 @@
       "native_axiom_names": []
     },
     {
+      "name": "CollatzResearch.r09_residue_three_descends",
+      "simple_name": "r09_residue_three_descends",
+      "module": "CollatzResearch.R09Replay",
+      "location": "Lean/CollatzResearch/R09Replay.lean:9",
+      "tier": "conditional_generic_theorem",
+      "approved_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "native_axiom_owners": {},
+      "native_axiom_names": []
+    },
+    {
       "name": "CollatzResearch.reached",
       "simple_name": "reached",
       "module": "CollatzResearch.ArithmeticWitness",

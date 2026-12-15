@@ -42,6 +42,7 @@ cert-test:
 # experiment artifacts.
 reproduce: smoke
 	uv run python scripts/check.py
+	uv run python scripts/r09_campaign.py
 
 # CI aggregator. Formatting, lint, Python tests, Lean build, and the
 # transitive axiom audit.

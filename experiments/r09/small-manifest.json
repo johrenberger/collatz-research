@@ -1,0 +1,76 @@
+{
+  "domain": "odd n > 1",
+  "max_depth": 4,
+  "modulus": 32,
+  "promoted": [],
+  "residual": [
+    {
+      "reason": "insufficient_modulus",
+      "residue": 3,
+      "status": "unknown",
+      "word": [
+        1
+      ]
+    },
+    {
+      "reason": "insufficient_modulus",
+      "residue": 7,
+      "status": "unknown",
+      "word": [
+        1,
+        1,
+        2
+      ]
+    },
+    {
+      "reason": "insufficient_modulus",
+      "residue": 11,
+      "status": "unknown",
+      "word": [
+        1,
+        2
+      ]
+    },
+    {
+      "reason": "insufficient_modulus",
+      "residue": 15,
+      "status": "unknown",
+      "word": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "reason": "insufficient_modulus",
+      "residue": 23,
+      "status": "unknown",
+      "word": [
+        1,
+        1
+      ]
+    },
+    {
+      "reason": "insufficient_modulus",
+      "residue": 27,
+      "status": "unknown",
+      "word": [
+        1,
+        2,
+        1
+      ]
+    },
+    {
+      "reason": "depth_cutoff",
+      "residue": 31,
+      "status": "unknown",
+      "word": [
+        1,
+        1,
+        1,
+        1
+      ]
+    }
+  ],
+  "schema": "r09-exploratory-v1"
+}

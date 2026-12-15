@@ -1,0 +1,9 @@
+{
+  "description": "R05 fixed-depth obstruction examples; each first L accelerated steps strictly increases. These are not nonconvergence claims.",
+  "cases": [
+    {"L": 1, "start": 3, "prefix": [3, 5]},
+    {"L": 2, "start": 7, "prefix": [7, 11, 17]},
+    {"L": 3, "start": 15, "prefix": [15, 23, 35, 53]},
+    {"L": 4, "start": 31, "prefix": [31, 47, 71, 107, 161]}
+  ]
+}
