@@ -214,6 +214,8 @@ At that endpoint the next numerator is `2*(3^a*u - 1)` and its two-adic valuatio
 
 **Completion artifact:** a universally quantified macro-step lemma and residual obligations, with audited axioms.
 
+**Delivered:** `CollatzResearch.macro_contracted_transition_exact`, `macro_prefix`, `macro_representation_exact`, and `macro_descent_iff` in `Lean/CollatzResearch/AscentMacro.lean`; details, counterexample, and open residual inequality are in `docs/r10-ascent-macro.md`. This is not a convergence result.
+
 ## R11 — Falsify a bounded grammar of ranking-function candidates
 
 **Story:** As a researcher, I need to test a specific invariant hypothesis against the residual families before spending weeks attempting a universal proof.
