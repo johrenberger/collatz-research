@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Frozen finite R11 experiment; exact integer arithmetic, discovery only."""
+
 import itertools
 import json
 import resource
@@ -10,17 +11,24 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def suite():
-    data = json.loads((ROOT / 'experiments/r09/replay-manifest.json').read_text())
-    residual = [('residual', row['residue'] + offset) for row in data['residual']
-                for offset in (0, 256) if row['residue'] + offset > 1]
-    return (residual + [('high_a', 2**a - 1) for a in range(2, 33)]
-            + [('boundary', n) for n in (3, 5, 7, 9)]
-            + [('held_out', n) for n in range(513, 768, 2)])
+    data = json.loads((ROOT / "experiments/r09/replay-manifest.json").read_text())
+    residual = [
+        ("residual", row["residue"] + offset)
+        for row in data["residual"]
+        for offset in (0, 256)
+        if row["residue"] + offset > 1
+    ]
+    return (
+        residual
+        + [("high_a", 2**a - 1) for a in range(2, 33)]
+        + [("boundary", n) for n in (3, 5, 7, 9)]
+        + [("held_out", n) for n in range(513, 768, 2)]
+    )
 
 
 def macro(n):
     if n <= 1 or n % 2 != 1:
-        raise ValueError('expected odd n > 1')
+        raise ValueError("expected odd n > 1")
     x, a = n + 1, 0
     while x % 2 == 0:
         x //= 2
@@ -33,7 +41,7 @@ def macro(n):
         while successor % 2 == 0:
             successor //= 2
             k += 1
-        steps.append({'before': value, 'numerator': num, 'valuation': k, 'after': successor})
+        steps.append({"before": value, "numerator": num, "valuation": k, "after": successor})
         value = successor
     return value, steps
 
@@ -48,28 +56,45 @@ def campaign():
     inputs = [(label, n, *macro(n)) for label, n in suite()]
     results = []
     for candidate in itertools.product(range(3), range(2), range(3), range(2)):
-        failures = [(label, n, m, trace) for label, n, m, trace in inputs
-                    if rank(candidate, m) >= rank(candidate, n)]
-        row = {'coefficients': list(candidate)}
+        failures = [
+            (label, n, m, trace)
+            for label, n, m, trace in inputs
+            if rank(candidate, m) >= rank(candidate, n)
+        ]
+        row = {"coefficients": list(candidate)}
         if failures:
             label, n, m, trace = failures[0]
-            row.update(status='rejected_numerical', counterexample={
-                'category': label, 'start': n, 'end': m,
-                'start_rank': rank(candidate, n), 'end_rank': rank(candidate, m),
-                'steps': trace})
+            row.update(
+                status="rejected_numerical",
+                counterexample={
+                    "category": label,
+                    "start": n,
+                    "end": m,
+                    "start_rank": rank(candidate, n),
+                    "end_rank": rank(candidate, m),
+                    "steps": trace,
+                },
+            )
         else:
-            row.update(status='survivor_unproved', obligation='strict decrease for every odd n > 1 on its R10 macro transition')
+            row.update(
+                status="survivor_unproved",
+                obligation="strict decrease for every odd n > 1 on its R10 macro transition",
+            )
         results.append(row)
-    return {'version': 1, 'candidate_count': len(results), 'input_count': len(inputs),
-            'results': results}
+    return {
+        "version": 1,
+        "candidate_count": len(results),
+        "input_count": len(inputs),
+        "results": results,
+    }
 
 
 def main():
     soft, hard = resource.getrlimit(resource.RLIMIT_CPU)
     cap = min([36000] + [v for v in (soft, hard) if v != resource.RLIM_INFINITY])
     resource.setrlimit(resource.RLIMIT_CPU, (cap, cap))
-    sys.stdout.write(json.dumps(campaign(), indent=2, sort_keys=True) + '\n')
+    sys.stdout.write(json.dumps(campaign(), indent=2, sort_keys=True) + "\n")
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     main()
