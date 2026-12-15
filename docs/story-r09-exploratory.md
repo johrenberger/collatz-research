@@ -46,7 +46,12 @@ run through the supervisor used 0.1271 s wall, 0.1202 s aggregate child CPU
 and 20096 KiB peak child RSS. An independently compiled
 Lean replay took 3.528 s wall, 3.518 s CPU and 1767072 KiB peak RSS. These
 are single observations, not portable benchmarks. The campaign runs in a
-worker capped at 1800 CPU seconds and 2 GiB address space. A supervising
+worker capped at 1800 CPU seconds and 2 GiB address space. Requested caps
+are reduced to inherited soft and hard limits; neither is raised. The worker
+never sets a CPU hard limit above the requested budget. When its soft and hard
+CPU limits coincide, the kernel may kill it without a catchable warning,
+reported conservatively as `worker_terminated_unknown`. No budget is automatically
+increased and no parallel workers are added. A supervising
 process writes all 56 original R08 residual classes as `unknown` if the
 worker exhausts its budget; a worker killed for an indeterminate reason is
 labeled `worker_terminated_unknown` rather than falsely attributed to a

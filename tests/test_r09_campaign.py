@@ -168,3 +168,89 @@ def test_committed_range_manifest_is_exact_and_reproducible():
         expected = {r for r in range(1, modulus, 2) if r % 4 != 1 and r % 32 != 19}
         assert {row["residue"] for row in run["residual"]} == expected
         assert all(row["status"] == "unknown" for row in run["residual"])
+
+
+def test_worker_respects_inherited_hard_limits_in_subprocess():
+    import json
+    import resource
+    import subprocess
+    import sys
+
+    import pytest
+
+    _, cpu_hard = resource.getrlimit(resource.RLIMIT_CPU)
+    _, memory_hard = resource.getrlimit(resource.RLIMIT_AS)
+    memory_cap = 128 * 1024**2
+    if (cpu_hard != resource.RLIM_INFINITY and cpu_hard < 1800) or (
+        memory_hard != resource.RLIM_INFINITY and memory_hard < memory_cap
+    ):
+        pytest.skip("parent hard limits prevent the requested subprocess fixture")
+
+    def limit_child():
+        resource.setrlimit(resource.RLIMIT_CPU, (1800, 1800))
+        resource.setrlimit(resource.RLIMIT_AS, (memory_cap, memory_cap))
+
+    code = """
+import json, resource, runpy
+module = runpy.run_path('scripts/r09_campaign.py')
+outcome = json.loads(module['worker_output'](1800, 2 * 1024**3))
+print(json.dumps({'cpu': resource.getrlimit(resource.RLIMIT_CPU),
+                  'memory': resource.getrlimit(resource.RLIMIT_AS),
+                  'success': 'range' in outcome}))
+"""
+    result = subprocess.run(
+        [sys.executable, "-c", code],
+        capture_output=True,
+        text=True,
+        preexec_fn=limit_child,
+        check=True,
+    )
+    report = json.loads(result.stdout)
+    assert report == {"cpu": [1800, 1800], "memory": [memory_cap, memory_cap], "success": True}
+
+
+def test_cli_completes_under_lower_inherited_address_space(tmp_path):
+    import json
+    import resource
+    import subprocess
+    import sys
+
+    import pytest
+
+    memory_cap = 96 * 1024**2
+    _, hard = resource.getrlimit(resource.RLIMIT_AS)
+    if hard != resource.RLIM_INFINITY and hard < memory_cap:
+        pytest.skip("parent hard limit prevents the subprocess fixture")
+
+    def limit_child():
+        resource.setrlimit(resource.RLIMIT_AS, (memory_cap, memory_cap))
+
+    output = tmp_path / "campaign.json"
+    result = subprocess.run(
+        [sys.executable, "scripts/r09_campaign.py", "--output", str(output)],
+        capture_output=True,
+        text=True,
+        preexec_fn=limit_child,
+        check=False,
+    )
+    assert result.returncode == 0, result.stderr
+    assert json.loads(output.read_text()) == campaign.replay_manifest()
+
+
+def test_worker_cpu_hard_limit_never_exceeds_requested_budget():
+    import json
+    import subprocess
+    import sys
+
+    code = """
+import json, resource, runpy
+module = runpy.run_path('scripts/r09_campaign.py')
+outcome = json.loads(module['worker_output'](3, 2 * 1024**3))
+print(json.dumps({'cpu': resource.getrlimit(resource.RLIMIT_CPU), 'success': 'range' in outcome}))
+"""
+    result = subprocess.run(
+        [sys.executable, "-c", code], capture_output=True, text=True, check=True
+    )
+    report = json.loads(result.stdout)
+    assert report["success"]
+    assert 0 < report["cpu"][0] <= report["cpu"][1] <= 3

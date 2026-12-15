@@ -133,12 +133,23 @@ def worker_output(cpu_seconds, memory_bytes):
     def expired(_signum, _frame):
         raise TimeoutError("CPU budget exhausted")
 
+    def bounded(limit, requested):
+        return requested if limit == resource.RLIM_INFINITY else min(limit, requested)
+
+    cpu_soft, cpu_hard = resource.getrlimit(resource.RLIMIT_CPU)
+    memory_soft, memory_hard = resource.getrlimit(resource.RLIMIT_AS)
+    # Never increase an inherited limit or exceed the requested budget. If
+    # the soft and hard CPU limits coincide, the kernel may kill directly.
+    effective_cpu_hard = bounded(cpu_hard, cpu_seconds)
+    effective_cpu_soft = bounded(cpu_soft, min(cpu_seconds, effective_cpu_hard))
+    effective_memory_hard = bounded(memory_hard, memory_bytes)
+    effective_memory_soft = bounded(memory_soft, effective_memory_hard)
     # Reject a limit already below this worker's observed resident footprint.
-    if resource.getrusage(resource.RUSAGE_SELF).ru_maxrss * 1024 > memory_bytes:
+    if resource.getrusage(resource.RUSAGE_SELF).ru_maxrss * 1024 > effective_memory_soft:
         return json.dumps({"budget_exhausted": True})
     signal.signal(signal.SIGXCPU, expired)
-    resource.setrlimit(resource.RLIMIT_CPU, (cpu_seconds, cpu_seconds + 1))
-    resource.setrlimit(resource.RLIMIT_AS, (memory_bytes, memory_bytes))
+    resource.setrlimit(resource.RLIMIT_CPU, (effective_cpu_soft, effective_cpu_hard))
+    resource.setrlimit(resource.RLIMIT_AS, (effective_memory_soft, effective_memory_hard))
     try:
         return json.dumps(
             {
