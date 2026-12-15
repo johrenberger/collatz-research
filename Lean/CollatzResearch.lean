@@ -86,3 +86,6 @@ import CollatzResearch.FamilyDescentTests
 -- Story R08: baseline residue-family descent suite and tests.
 import CollatzResearch.ResidueFamilySuite
 import CollatzResearch.ResidueFamilySuiteTests
+
+-- Story R09: replay the explicitly promoted residue family.
+import CollatzResearch.R09Replay

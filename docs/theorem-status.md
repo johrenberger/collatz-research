@@ -183,3 +183,9 @@ The two unclaimed rows above are specified in [convergence-frontier.md](converge
 | `outside_family_unbounded` | Checked | `CollatzResearch.ResidueFamilySuite` | The searched outside family is unbounded. |
 | `outside_empty_prefix` | Checked | `CollatzResearch.ResidueFamilySuite` | No positive member lies below the outside family's bound 1. |
 | `residual_exact` | Checked | `CollatzResearch.ResidueFamilySuite` | Exact odd `n > 1` complement at modulus 32; no global convergence. |
+
+### R09 searched family
+
+| Declaration | Status | Module | Scope |
+|---|---|---|---|
+| `r09_residue_three_descends` | Checked | `CollatzResearch.R09Replay` | Infinite class 3 mod 256, word `[1, 4]`; no global cover is asserted. |
