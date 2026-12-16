@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def suite():
-    data = json.loads((ROOT / "experiments/r09/replay-manifest.json").read_text())
+    data = json.loads((ROOT / "experiments/r11/r09-replay-input.json").read_text())
     residual = [
         ("residual", row["residue"] + offset)
         for row in data["residual"]

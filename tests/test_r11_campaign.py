@@ -1,5 +1,6 @@
 """Independent checks of the frozen finite discovery campaign."""
 
+import hashlib
 import importlib.util
 import json
 from pathlib import Path
@@ -9,6 +10,13 @@ import pytest
 spec = importlib.util.spec_from_file_location("r11", Path("scripts/r11_campaign.py"))
 r11 = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(r11)
+
+
+def test_frozen_r09_input_digest():
+    frozen = Path("experiments/r11/r09-replay-input.json").read_bytes()
+    assert hashlib.sha256(frozen).hexdigest() == (
+        "bad78fcaf47b880c5059c05b2af240d323110bcbdb39a9967d1f4f6132345a17"
+    )
 
 
 def test_exact_reproducibility_and_completeness():
