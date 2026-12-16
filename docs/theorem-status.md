@@ -206,3 +206,10 @@ The two unclaimed rows above are specified in [convergence-frontier.md](converge
 | `macro_endpoint_valuation_ge_two` | Checked | `CollatzResearch.AscentMacro` | The next transition has valuation at least two. |
 | `macro_descent_iff` | Checked | `CollatzResearch.AscentMacro` | Exact residual arithmetic inequality for net strict descent. |
 | `macro_eventually_descends` | Checked | `CollatzResearch.AscentMacro` | The explicit residual inequality gives an `EventuallyDescends` witness, available for R03/R07 composition. |
+
+### R12 — obstruction to a two-state affine macro ranking
+
+| Result | Status | Module | Scope |
+|---|---|---|---|
+| `r12_macro_27` | Checked | `CollatzResearch.R12Obstruction` | Exact R10 macro transition from 27 to 31. |
+| `r12_universal_strict_decrease_obstruction` | Checked | `CollatzResearch.R12Obstruction` | No natural-coefficient affine rank with R11's mod-4 states strictly decreases on every odd input greater than one. |
