@@ -84,10 +84,10 @@ def test_exponent_four_uses_exact_common_refinement():
 
 def test_promoted_family_and_residual_partition():
     result = campaign.replay_manifest()
-    assert [row["residue"] for row in result["promoted"]] == [3]
-    assert result["promoted"][0]["exceptions"] == []
+    assert [row["residue"] for row in result["promoted"]] == [3, 7, 11, 43]
+    assert all(row["exceptions"] == [] for row in result["promoted"])
     assert all(row["status"] == "unknown" for row in result["residual"])
-    assert {row["residue"] for row in result["residual"]} | {3} == {
+    assert {row["residue"] for row in result["residual"]} | {3, 7, 11, 43} == {
         row["residue"] for row in campaign.manifest(8, 12)["residual"]
     }
 
@@ -107,12 +107,17 @@ def test_lean_replay_is_generated_from_manifest_and_mutations_detected():
     result = campaign.replay_manifest()
     generated = campaign.lean_replay(result)
     assert generated == Path("Lean/CollatzResearch/R09Replay.lean").read_bytes()
-    for key, replacement in [("word", [1, 3]), ("chain", [[128, 7], [8, 1]])]:
+    for index in range(len(result["promoted"])):
+        for key, replacement in [("word", [1, 3]), ("chain", [[128, 7], [8, 1]])]:
+            altered = copy.deepcopy(result)
+            altered["promoted"][index][key] = replacement
+            assert campaign.lean_replay(altered) != generated
         altered = copy.deepcopy(result)
-        altered["promoted"][0][key] = replacement
-        assert campaign.lean_replay(altered) != generated
+        altered["promoted"][index]["threshold"] += 1
+        with pytest.raises(ValueError):
+            campaign.lean_replay(altered)
     altered = copy.deepcopy(result)
-    altered["promoted"][0]["threshold"] = 2
+    altered["promoted"].pop()
     with pytest.raises(ValueError):
         campaign.lean_replay(altered)
 
@@ -120,17 +125,17 @@ def test_lean_replay_is_generated_from_manifest_and_mutations_detected():
 def test_exact_augmented_complement_all_residues_and_representatives():
     result = campaign.replay_manifest()
     residual = [row["residue"] for row in result["residual"]]
-    assert len(residual) == len(set(residual)) == 55
+    assert len(residual) == len(set(residual)) == 52
     # Exhausts the full period; the predicate depends only on n modulo 256.
     for n in range(1, 256, 2):
         baseline = n % 4 == 1 or n % 32 == 19
-        promoted = n % 256 == 3
+        promoted = n % 256 in {3, 7, 11, 43}
         assert (n in residual) == (not baseline and not promoted)
         assert not (baseline and promoted)
         for multiplier in (1, 2, 17):
             value = n + 256 * multiplier
             assert (value % 256 in residual) == (
-                value % 4 != 1 and value % 32 != 19 and value % 256 != 3
+                value % 4 != 1 and value % 32 != 19 and value % 256 not in {3, 7, 11, 43}
             )
 
 

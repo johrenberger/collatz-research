@@ -1680,6 +1680,48 @@
       "native_axiom_names": []
     },
     {
+      "name": "CollatzResearch.r09_residue_eleven_descends",
+      "simple_name": "r09_residue_eleven_descends",
+      "module": "CollatzResearch.R09Replay",
+      "location": "Lean/CollatzResearch/R09Replay.lean:37",
+      "tier": "conditional_generic_theorem",
+      "approved_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "native_axiom_owners": {},
+      "native_axiom_names": []
+    },
+    {
+      "name": "CollatzResearch.r09_residue_forty_three_descends",
+      "simple_name": "r09_residue_forty_three_descends",
+      "module": "CollatzResearch.R09Replay",
+      "location": "Lean/CollatzResearch/R09Replay.lean:51",
+      "tier": "conditional_generic_theorem",
+      "approved_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "native_axiom_owners": {},
+      "native_axiom_names": []
+    },
+    {
+      "name": "CollatzResearch.r09_residue_seven_descends",
+      "simple_name": "r09_residue_seven_descends",
+      "module": "CollatzResearch.R09Replay",
+      "location": "Lean/CollatzResearch/R09Replay.lean:23",
+      "tier": "conditional_generic_theorem",
+      "approved_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "native_axiom_owners": {},
+      "native_axiom_names": []
+    },
+    {
       "name": "CollatzResearch.r09_residue_three_descends",
       "simple_name": "r09_residue_three_descends",
       "module": "CollatzResearch.R09Replay",
