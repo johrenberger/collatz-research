@@ -89,6 +89,7 @@ import CollatzResearch.ResidueFamilySuiteTests
 
 -- Story R09: replay the explicitly promoted residue family.
 import CollatzResearch.R09Replay
+import CollatzResearch.R09ReplayTests
 
 -- Story R10: unbounded parameterized ascent macro-step and regression tests.
 import CollatzResearch.AscentMacro

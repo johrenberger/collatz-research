@@ -18,8 +18,9 @@ these universal ranking claims. No lexicographic or negative-coefficient
 expressions are included. This is a deliberately small grammar, not a claim
 about all finite-state ranking arguments.
 
-The frozen input suite, in order, is: every residual residue in the committed
-R09 replay manifest with representative `r` and `r+256` (excluding 1);
+The frozen input suite, in order, is: every residual residue in the R09 replay manifest used by the original
+R11 run (now preserved as `experiments/r11/r09-replay-input.json`, SHA-256
+`bad78fcaf47b880c5059c05b2af240d323110bcbdb39a9967d1f4f6132345a17`) with representative `r` and `r+256` (excluding 1);
 `2^a-1` for `a=2..32` (high-a ascent); boundary inputs 3, 5, 7, 9; and
 held-out odd inputs 513 through 767 inclusive. The held-out inputs are disjoint
 from all earlier categories; duplicates within the earlier categories remain labeled.
@@ -90,3 +91,12 @@ strengthens the mathematical negative result, but cannot repair retrospective
 selection provenance. A future prospective study would require committing or
 independently timestamping its full specification before collecting outcomes;
 replaying this already-known grammar cannot retroactively supply such evidence.
+
+## R09 input snapshot
+
+The R11 suite originally read R09's live replay manifest. Later family
+promotions change that manifest's residual set, so the input bytes used by
+R11 were preserved from the pre-promotion `main` commit `3801c22` and the
+suite now reads that snapshot. Its digest is regression-tested and the R11
+results remain byte-identical. This preservation was performed after the
+original campaign and does not establish a prospective freeze.

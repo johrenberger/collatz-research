@@ -23,9 +23,7 @@
         1,
         4
       ]
-    }
-  ],
-  "residual": [
+    },
     {
       "chain": [
         [
@@ -45,9 +43,10 @@
           1
         ]
       ],
-      "reason": "candidate_not_lean_replayed",
+      "exceptions": [],
+      "lean_theorem": "CollatzResearch.r09_residue_seven_descends",
       "residue": 7,
-      "status": "unknown",
+      "status": "certified",
       "threshold": 2,
       "word": [
         1,
@@ -71,9 +70,10 @@
           1
         ]
       ],
-      "reason": "candidate_not_lean_replayed",
+      "exceptions": [],
+      "lean_theorem": "CollatzResearch.r09_residue_eleven_descends",
       "residue": 11,
-      "status": "unknown",
+      "status": "certified",
       "threshold": 1,
       "word": [
         1,
@@ -81,6 +81,34 @@
         3
       ]
     },
+    {
+      "chain": [
+        [
+          128,
+          65
+        ],
+        [
+          32,
+          17
+        ],
+        [
+          8,
+          5
+        ]
+      ],
+      "exceptions": [],
+      "lean_theorem": "CollatzResearch.r09_residue_forty_three_descends",
+      "residue": 43,
+      "status": "certified",
+      "threshold": 5,
+      "word": [
+        1,
+        2,
+        2
+      ]
+    }
+  ],
+  "residual": [
     {
       "reason": "insufficient_modulus",
       "residue": 15,
@@ -170,31 +198,6 @@
         1,
         2,
         1
-      ]
-    },
-    {
-      "chain": [
-        [
-          128,
-          65
-        ],
-        [
-          32,
-          17
-        ],
-        [
-          8,
-          5
-        ]
-      ],
-      "reason": "candidate_not_lean_replayed",
-      "residue": 43,
-      "status": "unknown",
-      "threshold": 5,
-      "word": [
-        1,
-        2,
-        2
       ]
     },
     {

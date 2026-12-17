@@ -213,3 +213,11 @@ The two unclaimed rows above are specified in [convergence-frontier.md](converge
 |---|---|---|---|
 | `r12_macro_27` | Checked | `CollatzResearch.R12Obstruction` | Exact R10 macro transition from 27 to 31. |
 | `r12_universal_strict_decrease_obstruction` | Checked | `CollatzResearch.R12Obstruction` | No natural-coefficient affine rank with R11's mod-4 states strictly decreases on every odd input greater than one. |
+
+### R09 — additional residue-family replay
+
+| Result | Status | Module | Scope |
+|---|---|---|---|
+| `r09_residue_seven_descends` | Checked | `CollatzResearch.R09Replay` | Eventual descent for the full 7 mod 256 family. |
+| `r09_residue_eleven_descends` | Checked | `CollatzResearch.R09Replay` | Eventual descent for the full 11 mod 256 family. |
+| `r09_residue_forty_three_descends` | Checked | `CollatzResearch.R09Replay` | Eventual descent for the full 43 mod 256 family. |

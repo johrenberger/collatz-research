@@ -63,51 +63,73 @@ def encoded():
     return (json.dumps(manifest(), indent=2, sort_keys=True) + "\n").encode()
 
 
+# Fixed, explicitly selected promotion set: exploration still labels every discovery unknown.
+PROMOTIONS = {
+    3: ("three", [1, 4], 1, [[128, 5], [8, 1]]),
+    7: ("seven", [1, 1, 2, 3], 2, [[128, 11], [64, 17], [16, 13], [2, 1]]),
+    11: ("eleven", [1, 2, 3], 1, [[128, 17], [32, 13], [4, 1]]),
+    43: ("forty_three", [1, 2, 2], 5, [[128, 65], [32, 17], [8, 5]]),
+}
+
+
 def replay_manifest():
-    """The one promotion is backed by the named checked Lean theorem."""
+    """Promote only the fixed evidence reproduced and checked by Lean."""
     result = manifest(8, 12)
-    row = next(row for row in result["residual"] if row["residue"] == 3)
-    if (row["word"], row["threshold"], row["chain"]) != ([1, 4], 1, [[128, 5], [8, 1]]):
-        raise ValueError("discovered evidence differs from the promoted replay")
-    result["residual"].remove(row)
-    row["status"] = "certified"
-    del row["reason"]
-    row["lean_theorem"] = "CollatzResearch.r09_residue_three_descends"
-    row["exceptions"] = []
-    result["promoted"].append(row)
+    for residue, (name, word, threshold, chain) in PROMOTIONS.items():
+        row = next(row for row in result["residual"] if row["residue"] == residue)
+        if (row["word"], row["threshold"], row["chain"]) != (word, threshold, chain):
+            raise ValueError("discovered evidence differs from the promoted replay")
+        result["residual"].remove(row)
+        row["status"] = "certified"
+        del row["reason"]
+        row["lean_theorem"] = f"CollatzResearch.r09_residue_{name}_descends"
+        row["exceptions"] = []
+        result["promoted"].append(row)
     return result
 
 
 def lean_replay(result):
-    """Generate the Lean module from exactly the promoted manifest data."""
+    """Generate bounded Lean replay and full-family threshold bridges."""
     promoted = result["promoted"]
-    if len(promoted) != 1 or result["modulus"] != 256:
+    if result["modulus"] != 256 or [r["residue"] for r in promoted] != list(PROMOTIONS):
         raise ValueError("unsupported promotion set")
-    row = promoted[0]
-    if (row["residue"], row["threshold"], row["exceptions"], row["lean_theorem"]) != (
-        3,
-        1,
-        [],
-        "CollatzResearch.r09_residue_three_descends",
-    ):
-        raise ValueError("unsupported promotion or exceptions")
-    word = ", ".join(str(k) for k in row["word"])
-    chain = ", ".join(f"⟨{m}, {r}, 0⟩" for m, r in row["chain"])
-    return f"""import CollatzResearch.FamilyDescent
+    chunks = [
+        """import CollatzResearch.FamilyDescent
 
 /-! Generated from experiments/r09/replay-manifest.json; do not edit. -/
 namespace CollatzResearch
+"""
+    ]
+    for row in promoted:
+        residue = row["residue"]
+        name, _, threshold, _ = PROMOTIONS[residue]
+        if (row["threshold"], row["exceptions"], row["lean_theorem"]) != (
+            threshold,
+            [],
+            f"CollatzResearch.r09_residue_{name}_descends",
+        ) or threshold > residue:
+            raise ValueError("unsupported promotion or exceptions")
+        word = ", ".join(str(k) for k in row["word"])
+        chain = ", ".join(f"⟨{m}, {r}, 0⟩" for m, r in row["chain"])
+        family = "r09Family" if residue == 3 else f"r09Family_{name}"
+        cdef = "r09Chain" if residue == 3 else f"r09Chain_{name}"
+        chunks.append(f"""
+def {family} : ResidueFamily := ⟨256, {residue}, 1⟩
+def {cdef} : List ResidueFamily := [{chain}]
 
-def r09Family : ResidueFamily := ⟨{result["modulus"]}, {row["residue"]}, {row["threshold"]}⟩
-def r09Chain : List ResidueFamily := [{chain}]
+theorem r09_residue_{name}_descends (n : Nat) (hn : {family}.Contains n) :
+    EventuallyDescends n := by
+  have hr : n % 256 = {residue} := hn.2.2.2
+  have hbound : {threshold} ≤ n := by
+    have hm := Nat.mod_le n 256
+    omega
+  apply checkWord_sound ⟨256, {residue}, {threshold}⟩ [{word}] {cdef} (by decide)
+  exact ⟨hn.1, hn.2.1, hbound, hr⟩
 
-theorem r09_residue_three_descends (n : Nat) (hn : r09Family.Contains n) :
-    EventuallyDescends n :=
-  checkWord_sound r09Family [{word}] r09Chain (by decide) n hn
-
-#print axioms r09_residue_three_descends
-end CollatzResearch
-""".encode()
+#print axioms r09_residue_{name}_descends
+""")
+    chunks.append("end CollatzResearch\n")
+    return "".join(chunks).encode()
 
 
 def exhausted_manifest(exponent=8, depth=12, reason="budget_exhausted"):

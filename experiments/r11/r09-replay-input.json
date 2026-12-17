@@ -1,0 +1,960 @@
+{
+  "domain": "odd n > 1",
+  "max_depth": 12,
+  "modulus": 256,
+  "promoted": [
+    {
+      "chain": [
+        [
+          128,
+          5
+        ],
+        [
+          8,
+          1
+        ]
+      ],
+      "exceptions": [],
+      "lean_theorem": "CollatzResearch.r09_residue_three_descends",
+      "residue": 3,
+      "status": "certified",
+      "threshold": 1,
+      "word": [
+        1,
+        4
+      ]
+    }
+  ],
+  "residual": [
+    {
+      "chain": [
+        [
+          128,
+          11
+        ],
+        [
+          64,
+          17
+        ],
+        [
+          16,
+          13
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "reason": "candidate_not_lean_replayed",
+      "residue": 7,
+      "status": "unknown",
+      "threshold": 2,
+      "word": [
+        1,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "chain": [
+        [
+          128,
+          17
+        ],
+        [
+          32,
+          13
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      "reason": "candidate_not_lean_replayed",
+      "residue": 11,
+      "status": "unknown",
+      "threshold": 1,
+      "word": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "reason": "insufficient_modulus",
+      "residue": 15,
+      "status": "unknown",
+      "word": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "chain": [
+        [
+          128,
+          35
+        ],
+        [
+          64,
+          53
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "reason": "candidate_not_lean_replayed",
+      "residue": 23,
+      "status": "unknown",
+      "threshold": 1,
+      "word": [
+        1,
+        1,
+        5
+      ]
+    },
+    {
+      "reason": "insufficient_modulus",
+      "residue": 27,
+      "status": "unknown",
+      "word": [
+        1,
+        2,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "reason": "insufficient_modulus",
+      "residue": 31,
+      "status": "unknown",
+      "word": [
+        1,
+        1,
+        1,
+        1,
+        2
+      ]
+    },
+    {
+      "chain": [
+        [
+          128,
+          53
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      "reason": "candidate_not_lean_replayed",
+      "residue": 35,
+      "status": "unknown",
+      "threshold": 1,
+      "word": [
+        1,
+        5
+      ]
+    },
+    {
+      "reason": "insufficient_modulus",
+      "residue": 39,
+      "status": "unknown",
+      "word": [
+        1,
+        1,
+        2,
+        1
+      ]
+    },
+    {
+      "chain": [
+        [
+          128,
+          65
+        ],
+        [
+          32,
+          17
+        ],
+        [
+          8,
+          5
+        ]
+      ],
+      "reason": "candidate_not_lean_replayed",
+      "residue": 43,
+      "status": "unknown",
+      "threshold": 5,
+      "word": [
+        1,
+        2,
+        2
+      ]
+    },
+    {
+      "reason": "insufficient_modulus",
+      "residue": 47,
+      "status": "unknown",
+      "word": [
+        1,
+        1,
+        1,
+        2,
+        2
+      ]
+    },
+    {
+      "chain": [
+        [
+          128,
+          83
+        ],
+        [
+          64,
+          61
+        ],
+        [
+          8,
+          7
+        ]
+      ],
+      "reason": "candidate_not_lean_replayed",
+      "residue": 55,
+      "status": "unknown",
+      "threshold": 4,
+      "word": [
+        1,
+        1,
+        3
+      ]
+    },
+    {
+      "reason": "insufficient_modulus",
+      "residue": 59,
+      "status": "unknown",
+      "word": [
+        1,
+        2,
+        1
+      ]
+    },
+    {
+      "reason": "insufficient_modulus",
+      "residue": 63,
+      "status": "unknown",
+      "word": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "chain": [
+        [
+          128,
+          101
+        ],
+        [
+          8,
+          3
+        ]
+      ],
+      "reason": "candidate_not_lean_replayed",
+      "residue": 67,
+      "status": "unknown",
+      "threshold": 1,
+      "word": [
+        1,
+        4
+      ]
+    },
+    {
+      "reason": "insufficient_modulus",
+      "residue": 71,
+      "status": "unknown",
+      "word": [
+        1,
+        1,
+        2,
+        2,
+        1
+      ]
+    },
+    {
+      "reason": "insufficient_modulus",
+      "residue": 75,
+      "status": "unknown",
+      "word": [
+        1,
+        2
+      ]
+    },
+    {
+      "reason": "insufficient_modulus",
+      "residue": 79,
+      "status": "unknown",
+      "word": [
+        1,
+        1,
+        1,
+        3
+      ]
+    },
+    {
+      "chain": [
+        [
+          128,
+          3
+        ],
+        [
+          64,
+          5
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      "reason": "candidate_not_lean_replayed",
+      "residue": 87,
+      "status": "unknown",
+      "threshold": 1,
+      "word": [
+        1,
+        1,
+        4
+      ]
+    },
+    {
+      "reason": "insufficient_modulus",
+      "residue": 91,
+      "status": "unknown",
+      "word": [
+        1,
+        2,
+        1,
+        1,
+        2
+      ]
+    },
+    {
+      "reason": "insufficient_modulus",
+      "residue": 95,
+      "status": "unknown",
+      "word": [
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "chain": [
+        [
+          128,
+          21
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "reason": "candidate_not_lean_replayed",
+      "residue": 99,
+      "status": "unknown",
+      "threshold": 1,
+      "word": [
+        1,
+        6
+      ]
+    },
+    {
+      "reason": "insufficient_modulus",
+      "residue": 103,
+      "status": "unknown",
+      "word": [
+        1,
+        1,
+        2,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "chain": [
+        [
+          128,
+          33
+        ],
+        [
+          32,
+          25
+        ],
+        [
+          8,
+          3
+        ]
+      ],
+      "reason": "candidate_not_lean_replayed",
+      "residue": 107,
+      "status": "unknown",
+      "threshold": 5,
+      "word": [
+        1,
+        2,
+        2
+      ]
+    },
+    {
+      "reason": "insufficient_modulus",
+      "residue": 111,
+      "status": "unknown",
+      "word": [
+        1,
+        1,
+        1,
+        2,
+        1
+      ]
+    },
+    {
+      "chain": [
+        [
+          128,
+          51
+        ],
+        [
+          64,
+          13
+        ],
+        [
+          8,
+          5
+        ]
+      ],
+      "reason": "candidate_not_lean_replayed",
+      "residue": 119,
+      "status": "unknown",
+      "threshold": 4,
+      "word": [
+        1,
+        1,
+        3
+      ]
+    },
+    {
+      "reason": "insufficient_modulus",
+      "residue": 123,
+      "status": "unknown",
+      "word": [
+        1,
+        2,
+        1,
+        2
+      ]
+    },
+    {
+      "reason": "insufficient_modulus",
+      "residue": 127,
+      "status": "unknown",
+      "word": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "chain": [
+        [
+          128,
+          69
+        ],
+        [
+          8,
+          5
+        ]
+      ],
+      "reason": "candidate_not_lean_replayed",
+      "residue": 131,
+      "status": "unknown",
+      "threshold": 1,
+      "word": [
+        1,
+        4
+      ]
+    },
+    {
+      "reason": "insufficient_modulus",
+      "residue": 135,
+      "status": "unknown",
+      "word": [
+        1,
+        1,
+        2
+      ]
+    },
+    {
+      "chain": [
+        [
+          128,
+          81
+        ],
+        [
+          32,
+          29
+        ],
+        [
+          4,
+          3
+        ]
+      ],
+      "reason": "candidate_not_lean_replayed",
+      "residue": 139,
+      "status": "unknown",
+      "threshold": 1,
+      "word": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "chain": [
+        [
+          128,
+          87
+        ],
+        [
+          64,
+          3
+        ],
+        [
+          32,
+          5
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "reason": "candidate_not_lean_replayed",
+      "residue": 143,
+      "status": "unknown",
+      "threshold": 2,
+      "word": [
+        1,
+        1,
+        1,
+        4
+      ]
+    },
+    {
+      "reason": "insufficient_modulus",
+      "residue": 151,
+      "status": "unknown",
+      "word": [
+        1,
+        1
+      ]
+    },
+    {
+      "reason": "insufficient_modulus",
+      "residue": 155,
+      "status": "unknown",
+      "word": [
+        1,
+        2,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "reason": "insufficient_modulus",
+      "residue": 159,
+      "status": "unknown",
+      "word": [
+        1,
+        1,
+        1,
+        1,
+        2,
+        1
+      ]
+    },
+    {
+      "chain": [
+        [
+          128,
+          117
+        ],
+        [
+          4,
+          3
+        ]
+      ],
+      "reason": "candidate_not_lean_replayed",
+      "residue": 163,
+      "status": "unknown",
+      "threshold": 1,
+      "word": [
+        1,
+        5
+      ]
+    },
+    {
+      "reason": "insufficient_modulus",
+      "residue": 167,
+      "status": "unknown",
+      "word": [
+        1,
+        1,
+        2,
+        1,
+        2
+      ]
+    },
+    {
+      "chain": [
+        [
+          128,
+          1
+        ],
+        [
+          32,
+          1
+        ],
+        [
+          8,
+          1
+        ]
+      ],
+      "reason": "candidate_not_lean_replayed",
+      "residue": 171,
+      "status": "unknown",
+      "threshold": 5,
+      "word": [
+        1,
+        2,
+        2
+      ]
+    },
+    {
+      "reason": "insufficient_modulus",
+      "residue": 175,
+      "status": "unknown",
+      "word": [
+        1,
+        1,
+        1,
+        2
+      ]
+    },
+    {
+      "chain": [
+        [
+          128,
+          19
+        ],
+        [
+          64,
+          29
+        ],
+        [
+          8,
+          3
+        ]
+      ],
+      "reason": "candidate_not_lean_replayed",
+      "residue": 183,
+      "status": "unknown",
+      "threshold": 4,
+      "word": [
+        1,
+        1,
+        3
+      ]
+    },
+    {
+      "chain": [
+        [
+          128,
+          25
+        ],
+        [
+          32,
+          19
+        ],
+        [
+          16,
+          13
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "reason": "candidate_not_lean_replayed",
+      "residue": 187,
+      "status": "unknown",
+      "threshold": 2,
+      "word": [
+        1,
+        2,
+        1,
+        3
+      ]
+    },
+    {
+      "reason": "insufficient_modulus",
+      "residue": 191,
+      "status": "unknown",
+      "word": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        2
+      ]
+    },
+    {
+      "chain": [
+        [
+          128,
+          37
+        ],
+        [
+          8,
+          7
+        ]
+      ],
+      "reason": "candidate_not_lean_replayed",
+      "residue": 195,
+      "status": "unknown",
+      "threshold": 1,
+      "word": [
+        1,
+        4
+      ]
+    },
+    {
+      "reason": "insufficient_modulus",
+      "residue": 199,
+      "status": "unknown",
+      "word": [
+        1,
+        1,
+        2,
+        2
+      ]
+    },
+    {
+      "chain": [
+        [
+          128,
+          49
+        ],
+        [
+          32,
+          5
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "reason": "candidate_not_lean_replayed",
+      "residue": 203,
+      "status": "unknown",
+      "threshold": 1,
+      "word": [
+        1,
+        2,
+        4
+      ]
+    },
+    {
+      "reason": "insufficient_modulus",
+      "residue": 207,
+      "status": "unknown",
+      "word": [
+        1,
+        1,
+        1,
+        3,
+        1
+      ]
+    },
+    {
+      "chain": [
+        [
+          128,
+          67
+        ],
+        [
+          64,
+          37
+        ],
+        [
+          4,
+          3
+        ]
+      ],
+      "reason": "candidate_not_lean_replayed",
+      "residue": 215,
+      "status": "unknown",
+      "threshold": 1,
+      "word": [
+        1,
+        1,
+        4
+      ]
+    },
+    {
+      "reason": "insufficient_modulus",
+      "residue": 219,
+      "status": "unknown",
+      "word": [
+        1,
+        2,
+        1,
+        1
+      ]
+    },
+    {
+      "reason": "insufficient_modulus",
+      "residue": 223,
+      "status": "unknown",
+      "word": [
+        1,
+        1,
+        1,
+        1,
+        3
+      ]
+    },
+    {
+      "reason": "insufficient_modulus",
+      "residue": 227,
+      "status": "unknown",
+      "word": [
+        1
+      ]
+    },
+    {
+      "reason": "insufficient_modulus",
+      "residue": 231,
+      "status": "unknown",
+      "word": [
+        1,
+        1,
+        2,
+        1,
+        1
+      ]
+    },
+    {
+      "chain": [
+        [
+          128,
+          97
+        ],
+        [
+          32,
+          9
+        ],
+        [
+          8,
+          7
+        ]
+      ],
+      "reason": "candidate_not_lean_replayed",
+      "residue": 235,
+      "status": "unknown",
+      "threshold": 5,
+      "word": [
+        1,
+        2,
+        2
+      ]
+    },
+    {
+      "reason": "insufficient_modulus",
+      "residue": 239,
+      "status": "unknown",
+      "word": [
+        1,
+        1,
+        1,
+        2,
+        1,
+        1
+      ]
+    },
+    {
+      "chain": [
+        [
+          128,
+          115
+        ],
+        [
+          64,
+          45
+        ],
+        [
+          8,
+          1
+        ]
+      ],
+      "reason": "candidate_not_lean_replayed",
+      "residue": 247,
+      "status": "unknown",
+      "threshold": 4,
+      "word": [
+        1,
+        1,
+        3
+      ]
+    },
+    {
+      "reason": "insufficient_modulus",
+      "residue": 251,
+      "status": "unknown",
+      "word": [
+        1,
+        2,
+        1,
+        2,
+        1
+      ]
+    },
+    {
+      "reason": "insufficient_modulus",
+      "residue": 255,
+      "status": "unknown",
+      "word": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    }
+  ],
+  "schema": "r09-exploratory-v1"
+}
