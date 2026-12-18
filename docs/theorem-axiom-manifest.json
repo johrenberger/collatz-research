@@ -573,10 +573,36 @@
       "native_axiom_names": []
     },
     {
+      "name": "CollatzResearch.PostR09Residual",
+      "simple_name": "PostR09Residual",
+      "module": "CollatzResearch.ResidualEquivalence",
+      "location": "Lean/CollatzResearch/ResidualEquivalence.lean:43",
+      "tier": "kernel_proof",
+      "approved_axioms": [
+        "propext"
+      ],
+      "native_axiom_owners": {},
+      "native_axiom_names": []
+    },
+    {
       "name": "CollatzResearch.ReachesOne",
       "simple_name": "ReachesOne",
       "module": "CollatzResearch.CoverageTree",
       "location": "Lean/CollatzResearch/CoverageTree.lean:170",
+      "tier": "kernel_proof",
+      "approved_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "native_axiom_owners": {},
+      "native_axiom_names": []
+    },
+    {
+      "name": "CollatzResearch.ResidualDescent",
+      "simple_name": "ResidualDescent",
+      "module": "CollatzResearch.ResidualEquivalence",
+      "location": "Lean/CollatzResearch/ResidualEquivalence.lean:47",
       "tier": "kernel_proof",
       "approved_axioms": [
         "Classical.choice",
@@ -1305,7 +1331,7 @@
       "name": "CollatzResearch.exists_odd_normalization",
       "simple_name": "exists_odd_normalization",
       "module": "CollatzResearch.StandardMapBridge",
-      "location": "Lean/CollatzResearch/StandardMapBridge.lean:107",
+      "location": "Lean/CollatzResearch/StandardMapBridge.lean:116",
       "tier": "conditional_generic_theorem",
       "approved_axioms": [
         "Classical.choice",
@@ -2709,7 +2735,7 @@
       "name": "CollatzResearch.universal_standard_convergence_of_universal_odd_convergence",
       "simple_name": "universal_standard_convergence_of_universal_odd_convergence",
       "module": "CollatzResearch.StandardMapBridge",
-      "location": "Lean/CollatzResearch/StandardMapBridge.lean:139",
+      "location": "Lean/CollatzResearch/StandardMapBridge.lean:148",
       "tier": "conditional_generic_theorem",
       "approved_axioms": [
         "Classical.choice",

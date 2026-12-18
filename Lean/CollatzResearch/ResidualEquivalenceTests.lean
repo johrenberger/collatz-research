@@ -27,12 +27,12 @@ namespace CollatzResearch
 
 /-- **Trace 1: hitting time zero.** The terminal start.
 
-The standard map fixes one: `standardStep 1 = 4` is *not* what the
-trajectory does at step zero, because the hitting time is zero, so the
-trajectory is at one before any step is taken. The converse's base case
-is exactly this: `accelerated_reaches_one_of_standard 1` produces the
-zero-step witness, and `standard_first_hit 1` reports the least hitting
-time zero rather than a later one. -/
+The standard map does *not* fix one — `standardStep 1 = 4` — but the
+hitting time is zero, so the trajectory is at one before any step is
+taken. The converse's base case is exactly this:
+`accelerated_reaches_one_of_standard 1` produces the zero-step witness,
+and `standard_first_hit 1` reports the least hitting time zero rather
+than a later one. -/
 example : standardTrajectory 1 0 = 1 := by decide
 example : accelerated_orbit 1 0 = 1 := rfl
 example : acceleratedStep 1 = 1 := by native_decide
