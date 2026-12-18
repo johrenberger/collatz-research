@@ -84,6 +84,15 @@ at an even input. `StandardReachesOne` has no such ambiguity.
 -/
 def StandardReachesOne (n : Nat) : Prop := ∃ k, standardTrajectory n k = 1
 
+/-- A standard reaching witness has a least hitting time. Earlier times do not
+hit one; this keeps the standard clock explicit in converse arguments. -/
+theorem standard_first_hit (n : Nat) (h : StandardReachesOne n) :
+    ∃ k, standardTrajectory n k = 1 ∧
+      ∀ j, j < k → standardTrajectory n j ≠ 1 := by
+  refine ⟨Nat.find h, Nat.find_spec h, ?_⟩
+  intro j hj
+  exact Nat.find_min h hj
+
 /-- **Odd-part normalization of a positive input.**
 
 For every positive `n` there are `a` and `q` with `q` odd and positive,
@@ -149,5 +158,57 @@ theorem universal_standard_convergence_of_universal_odd_convergence
   rw [← standardTrajectory_compose n a m']
   rw [hstd]
   exact hstd'
+
+/-- The intermediate halving steps cannot hit one. -/
+theorem standard_no_early_hit (n j : Nat) (ho : Odd n)
+    (hj : j < (3*n+1).factorization 2) :
+    standardTrajectory n (j+1) ≠ 1 := by
+  rw [standardTrajectory_succ_shift, standardStep_of_odd n ho]
+  have hd : 2^(j+1) ∣ 3*n+1 :=
+    (Nat.Prime.pow_dvd_iff_le_factorization Nat.prime_two (by positivity)).2 (by omega)
+  have hd' : 2^j ∣ 3*n+1 := dvd_trans (pow_dvd_pow 2 (by omega)) hd
+  rw [standardTrajectory_pow_div _ _ hd']
+  obtain ⟨m, hm⟩ := hd
+  rw [hm, pow_succ]
+  rw [show 2 ^ j * 2 * m = 2 ^ j * (2 * m) by ring,
+    Nat.mul_div_cancel_left _ (Nat.pow_pos (by decide : 0 < 2))]
+  omega
+
+/-- Standard reachability on odd inputs implies accelerated reachability. -/
+theorem accelerated_reaches_one_of_standard (n : Nat) (ho : Odd n)
+    (h : StandardReachesOne n) : ReachesOne n := by
+  obtain ⟨k, hk, hmin⟩ := standard_first_hit n h
+  induction k using Nat.strong_induction_on generalizing n with
+  | h k ih =>
+    by_cases hn : n = 1
+    · exact ⟨0, by simpa [hn, accelerated_orbit]⟩
+    have hkpos : 0 < k := by
+      by_contra hh
+      have : k = 0 := by omega
+      subst k
+      exact hn (by simpa using hk)
+    let a := 1 + (3*n+1).factorization 2
+    have hak : a ≤ k := by
+      by_contra hh
+      have hsmall : k - 1 < (3*n+1).factorization 2 := by dsimp [a] at hh; omega
+      have he := standard_no_early_hit n (k-1) ho hsmall
+      have : k - 1 + 1 = k := by omega
+      rw [this] at he
+      exact he hk
+    have hnext : standardTrajectory (acceleratedStep n) (k-a) = 1 := by
+      rw [← acceleratedStep_equiv_standardStep n ho, standardTrajectory_compose]
+      change standardTrajectory n (a + (k-a)) = 1
+      rw [Nat.add_sub_of_le hak]
+      exact hk
+    have hnextmin : ∀ j, j < k-a → standardTrajectory (acceleratedStep n) j ≠ 1 := by
+      intro j hj
+      rw [← acceleratedStep_equiv_standardStep n ho, standardTrajectory_compose]
+      apply hmin
+      omega
+    obtain ⟨m, hm⟩ := ih (k-a) (by dsimp [a]; omega) (acceleratedStep n)
+      (acceleratedStep_odd_of_odd n ho) ⟨k-a, hnext⟩ hnext hnextmin
+    refine ⟨m+1, ?_⟩
+    rw [← trajectory_eq_accelerated_orbit, trajectory_succ_shift, trajectory_eq_accelerated_orbit]
+    exact hm
 
 end CollatzResearch

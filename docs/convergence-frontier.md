@@ -614,3 +614,15 @@ validation of a change.
 | `ValidTree ∧ IsComplete` does not imply `OrbitAlignedTree` | `CoverageTree.lean:83`, `:266`, `:272`, `:308`, `:709`, `:721` |
 | `Digest.lean` absent | `git ls-tree` over `Lean/` |
 | `coverage_tree_soundness_orbit` has no dependent theorem | `git grep` over `Lean/`; the theorem itself was deleted by ADR 0011 |
+
+### STORY-005: standard and residual equivalences
+
+`universalStandardConvergence_iff_universalOddDescent` proves that every
+positive standard orbit reaches one iff `UniversalOddDescent` holds. Its
+reverse bridge uses a least standard hit and accounts for the complete odd
+accelerated step before inducting on the remaining standard time.
+`universalOddDescent_iff_residualDescent` reduces the same open obligation to
+odd inputs greater than one excluding 1 mod 4, 19 mod 32, and 3, 7, 11, 43
+mod 256. There are 52 remaining residue classes modulo 256. Neither theorem
+proves convergence or the residual obligation. The singleton family cover is
+a restatement assuming universal descent, not a proof of it.

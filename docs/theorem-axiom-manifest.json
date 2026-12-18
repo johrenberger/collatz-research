@@ -833,6 +833,20 @@
       "native_axiom_names": []
     },
     {
+      "name": "CollatzResearch.accelerated_reaches_one_of_standard",
+      "simple_name": "accelerated_reaches_one_of_standard",
+      "module": "CollatzResearch.StandardMapBridge",
+      "location": "Lean/CollatzResearch/StandardMapBridge.lean:177",
+      "tier": "conditional_generic_theorem",
+      "approved_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "native_axiom_owners": {},
+      "native_axiom_names": []
+    },
+    {
       "name": "CollatzResearch.applyOrbitReaches",
       "simple_name": "applyOrbitReaches",
       "module": "CollatzResearch.CoverageTreeOrbitTests",
@@ -2028,6 +2042,20 @@
       "native_axiom_names": []
     },
     {
+      "name": "CollatzResearch.standard_first_hit",
+      "simple_name": "standard_first_hit",
+      "module": "CollatzResearch.StandardMapBridge",
+      "location": "Lean/CollatzResearch/StandardMapBridge.lean:89",
+      "tier": "conditional_generic_theorem",
+      "approved_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "native_axiom_owners": {},
+      "native_axiom_names": []
+    },
+    {
       "name": "CollatzResearch.stepOk",
       "simple_name": "stepOk",
       "module": "CollatzResearch.ArithmeticWitness",
@@ -2617,6 +2645,20 @@
       "module": "CollatzResearch.FamilyDescent",
       "location": "Lean/CollatzResearch/FamilyDescent.lean:309",
       "tier": "conditional_generic_theorem",
+      "approved_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "native_axiom_owners": {},
+      "native_axiom_names": []
+    },
+    {
+      "name": "CollatzResearch.universalStandardConvergence_iff_universalOddDescent",
+      "simple_name": "universalStandardConvergence_iff_universalOddDescent",
+      "module": "CollatzResearch.ResidualEquivalence",
+      "location": "Lean/CollatzResearch/ResidualEquivalence.lean:7",
+      "tier": "kernel_proof",
       "approved_axioms": [
         "Classical.choice",
         "Quot.sound",

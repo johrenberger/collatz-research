@@ -328,4 +328,16 @@ theorem family_descent_with_prefix (f : ResidueFamily) (threshold : Nat)
   · exact prefix_sound n (prefix_complete n hn h)
   · exact tail_sound n hn (Nat.le_of_not_gt h)
 
+/-- The singleton cover restates universal descent; it does not discharge it. -/
+theorem universalOddDescent_of_singleton (h : UniversalOddDescent) :
+    UniversalOddDescent := by
+  apply universalOddDescent_of_family_cover [⟨2, 1, 3⟩]
+  · intro n ho hn
+    refine ⟨⟨2, 1, 3⟩, by simp, ?_⟩
+    exact ⟨by omega, ho, by change 3 ≤ n; have hh := Nat.odd_iff.mp ho; omega, Nat.odd_iff.mp ho⟩
+  · intro f hf n hn
+    simp only [List.mem_singleton] at hf
+    subst f
+    exact h n hn.2.1 (by have hh : 3 ≤ n := hn.2.2.1; omega)
+
 end CollatzResearch
