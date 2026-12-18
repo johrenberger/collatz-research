@@ -2653,7 +2653,7 @@
       "name": "CollatzResearch.universalOddDescent_iff_residualDescent",
       "simple_name": "universalOddDescent_iff_residualDescent",
       "module": "CollatzResearch.ResidualEquivalence",
-      "location": "Lean/CollatzResearch/ResidualEquivalence.lean:23",
+      "location": "Lean/CollatzResearch/ResidualEquivalence.lean:49",
       "tier": "kernel_proof",
       "approved_axioms": [
         "Classical.choice",
@@ -2695,7 +2695,7 @@
       "name": "CollatzResearch.universalStandardConvergence_iff_universalOddDescent",
       "simple_name": "universalStandardConvergence_iff_universalOddDescent",
       "module": "CollatzResearch.ResidualEquivalence",
-      "location": "Lean/CollatzResearch/ResidualEquivalence.lean:7",
+      "location": "Lean/CollatzResearch/ResidualEquivalence.lean:33",
       "tier": "kernel_proof",
       "approved_axioms": [
         "Classical.choice",
