@@ -124,7 +124,7 @@ example : (List.range 256 |>.filter (fun n => decide
 /-- **Countertest: the equivalences carry no universal-descent hypothesis.
 
 Both equivalences are closed iff statements. The residual side is a
-proposition about the excluded classes, not a hypothesis on the
+proposition about the remaining post-R09 classes, not a hypothesis on the
 equivalence, and the singleton cover is a restatement that assumes
 universal descent rather than a proof of it. -/
 example : (∀ n, 0 < n → StandardReachesOne n) ↔ UniversalOddDescent :=

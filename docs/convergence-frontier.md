@@ -640,7 +640,7 @@ The oddness hypothesis is essential and is exercised by countertest: the
 standard map halves an even input, while the accelerated map is the odd part
 of `3n + 1`, so at two the standard map sends two to one in one step and the
 accelerated map sends two to seven. Four boundary traces cover the induction
-boundary — hitting time zero at one, the first odd hitting time at five, the
+boundary — hitting time zero at one, the smallest odd hitting time at five, the
 least-versus-later hit at three (seven is the least hit, ten is a later one,
 because the standard map does not fix one), and the even-input domain
 separation.
