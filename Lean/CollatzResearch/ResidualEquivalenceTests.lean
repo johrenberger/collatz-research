@@ -37,16 +37,16 @@ example : standardTrajectory 1 0 = 1 := by decide
 example : accelerated_orbit 1 0 = 1 := rfl
 example : acceleratedStep 1 = 1 := by native_decide
 
-/-- **Trace 2: the first odd hitting time is five, at the input five.
+/-- **Trace 2: the smallest odd hitting time is five, at the input five.
 
-Five is the least odd input above one whose standard trajectory reaches
-one, and it does so after five standard steps: five, sixteen, eight,
-four, two, one. The accelerated map reaches one in a single step over
-the same segment, because the whole halving run happens at once. The
-converse therefore has to bridge a five-step standard clock to a
-one-step accelerated clock, and the composition
-`acceleratedStep_equiv_standardStep` is what licenses the clock
-change. -/
+Five reaches one after five standard steps: five, sixteen, eight, four,
+two, one. It realises the smallest standard hitting time among odd inputs
+above one: three is the only smaller odd input above one, and it reaches
+one later, at step seven. The accelerated map reaches one in a single step
+over the same segment, because the whole halving run happens at once. The
+converse therefore has to bridge a five-step standard clock to a one-step
+accelerated clock, and the composition `acceleratedStep_equiv_standardStep`
+is what licenses the clock change. -/
 example : standardTrajectory 5 4 = 2 := by decide
 example : standardTrajectory 5 5 = 1 := by decide
 example : acceleratedStep 5 = 1 := by native_decide
@@ -58,27 +58,36 @@ The standard trajectory from three visits one at step seven and again at
 step ten, because one is not absorbing for the standard map: the map
 sends one to four, four to two, and two back to one. `standard_first_hit`
 must therefore report the *least* hitting time, seven, and reject the
-later one, ten. Without that, the induction on the hitting time would
-have no well-founded measure. The rejected later hit is still a valid
-witness of `StandardReachesOne 3`, which is what makes the leastness
-requirement non-vacuous. -/
+later one, ten. The seven steps before seven are checked one at a time
+below, so the least hit is pinned to seven rather than merely exhibited.
+Without leastness, the induction on the hitting time would have no
+well-founded measure. The rejected later hit is still a valid witness of
+`StandardReachesOne 3`, which is what makes the leastness requirement
+non-vacuous. -/
 example : standardTrajectory 3 7 = 1 := by decide
 example : standardTrajectory 3 10 = 1 := by decide
-example : ¬ (standardTrajectory 3 6 = 1) := by decide
+example : standardTrajectory 3 0 ≠ 1 := by decide
+example : standardTrajectory 3 1 ≠ 1 := by decide
+example : standardTrajectory 3 2 ≠ 1 := by decide
+example : standardTrajectory 3 3 ≠ 1 := by decide
+example : standardTrajectory 3 4 ≠ 1 := by decide
+example : standardTrajectory 3 5 ≠ 1 := by decide
+example : standardTrajectory 3 6 ≠ 1 := by decide
 example : ∃ k, standardTrajectory 3 k = 1 ∧ ∀ j, j < k → standardTrajectory 3 j ≠ 1 :=
   standard_first_hit 3 ⟨7, by decide⟩
 
 /-- **Trace 4: the odd domain is where the converse is stated.
 
-The standard map reaches one from every positive input, but the
-accelerated map is only the odd part of `3n + 1`, so the converse is
-stated for odd inputs. The even inputs are the countertests: the
+The accelerated map is only the odd part of `3n + 1`, so the converse is
+stated for odd inputs. The even inputs below are the countertests: the
 standard map halves them, and the accelerated map does something else
 entirely. At two, the standard map sends two to one in a single step,
 while the accelerated map sends two to seven, which is neither one nor
 the standard successor. This is why `accelerated_reaches_one_of_standard`
 carries an oddness hypothesis, and why the residual predicate is
-restricted to odd inputs above one.
+restricted to odd inputs above one. Nothing here says what the standard
+map does from an arbitrary positive input; that is the open question, and
+these traces say nothing about it.
 
 The accelerated values are `native_decide`, since
 `Nat.factorization` does not reduce in the kernel. -/

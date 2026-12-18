@@ -1,9 +1,35 @@
 import CollatzResearch.ResidueFamilySuite
 import CollatzResearch.R09Replay
 
+/-!
+# STORY-005 — the standard converse and the residual-cover equivalence
+
+Two equivalences between propositions, and no convergence claim.
+
+`universalStandardConvergence_iff_universalOddDescent` says that
+universal convergence on the positive domain of the standard map is
+equivalent to `UniversalOddDescent`. `universalOddDescent_iff_residualDescent`
+says that `UniversalOddDescent` is equivalent to eventual descent on the 52
+odd residue classes modulo 256 that the post-R09 suite leaves open.
+
+Neither side is proved here. Universal standard convergence and residual
+descent are both still open, and these theorems say only that they stand
+or fall together. The singleton application in `FamilyDescent` likewise
+restates universal descent rather than discharging it, so no part of this
+module reduces the open obligation.
+
+**Trust discipline (ADR 0009).** Every result here rests on `propext`,
+`Classical.choice`, and `Quot.sound` only. There are no admissions, and no
+compiler-evaluated evidence on any proof path.
+-/
+
 namespace CollatzResearch
 
-/-- Universal standard convergence is exactly universal odd descent. -/
+/-- Universal standard convergence is equivalent to universal odd descent.
+
+The statement is an equivalence between two propositions, not a proof of
+either: universal convergence on the positive domain of the standard map
+stands or falls with `UniversalOddDescent`. -/
 theorem universalStandardConvergence_iff_universalOddDescent :
     (∀ n, 0 < n → StandardReachesOne n) ↔ UniversalOddDescent := by
   constructor
