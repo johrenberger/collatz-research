@@ -626,3 +626,25 @@ odd inputs greater than one excluding 1 mod 4, 19 mod 32, and 3, 7, 11, 43
 mod 256. There are 52 remaining residue classes modulo 256. Neither theorem
 proves convergence or the residual obligation. The singleton family cover is
 a restatement assuming universal descent, not a proof of it.
+
+The converse rests on three new results in `StandardMapBridge.lean`.
+`standard_first_hit` gives a standard reaching witness a least hitting
+time and reports that no earlier time hits one; it is kernel-clean and
+depends on no axioms at all. `standard_no_early_hit` shows that on the odd
+domain the intervening halving steps cannot reach one, which is the
+hypothesis that the first standard hit cannot precede the next odd state at
+a nonterminal odd start. `accelerated_reaches_one_of_standard` combines the
+two by strong induction on the remaining standard time.
+
+The oddness hypothesis is essential and is exercised by countertest: the
+standard map halves an even input, while the accelerated map is the odd part
+of `3n + 1`, so at two the standard map sends two to one in one step and the
+accelerated map sends two to seven. Four boundary traces cover the induction
+boundary — hitting time zero at one, the first odd hitting time at five, the
+least-versus-later hit at three (seven is the least hit, ten is a later one,
+because the standard map does not fix one), and the even-input domain
+separation.
+
+The axiom manifest records all six new exported results. `standard_first_hit`
+is the only one whose trusted base is empty; the other five rest on
+`propext`, `Classical.choice`, and `Quot.sound`.

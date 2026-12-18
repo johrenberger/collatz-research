@@ -181,7 +181,7 @@ theorem accelerated_reaches_one_of_standard (n : Nat) (ho : Odd n)
   induction k using Nat.strong_induction_on generalizing n with
   | h k ih =>
     by_cases hn : n = 1
-    · exact ⟨0, by simpa [hn, accelerated_orbit]⟩
+    · exact ⟨0, by simp [hn, accelerated_orbit]⟩
     have hkpos : 0 < k := by
       by_contra hh
       have : k = 0 := by omega
