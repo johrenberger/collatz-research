@@ -50,7 +50,7 @@ change. -/
 example : standardTrajectory 5 4 = 2 := by decide
 example : standardTrajectory 5 5 = 1 := by decide
 example : acceleratedStep 5 = 1 := by native_decide
-example : accelerated_orbit 5 1 = 1 := by native_decide
+example : ReachesOne 5 := accelerated_reaches_one_of_standard 5 (by decide) ⟨5, by decide⟩
 
 /-- **Trace 3: the first hit is the *least* hit, not merely a hit.
 
