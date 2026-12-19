@@ -46,14 +46,17 @@ example : ∃ k, standardTrajectory 1 k = 1 ∧ ∀ j, j < k → standardTraject
 Five reaches one after five standard steps: five, sixteen, eight, four,
 two, one. It realises the smallest standard hitting time among odd inputs
 above one, and the reason is the shape of the preimage tree of one under
-the standard map: the preimages of one are two, then four, then eight,
-then sixteen, and each of those is even. So the only odd input that
-reaches one within four standard steps is one itself, whose hitting time
-is zero. The accelerated map reaches one in a single step over the same
-segment, because the whole halving run happens at once. The converse
-therefore has to bridge a five-step standard clock to a one-step
-accelerated clock, and the composition `acceleratedStep_equiv_standardStep`
-is what licenses the clock change. -/
+the standard map. Its levels are {1}, {2}, {4}, {1, 8}, {2, 16},
+{4, 5, 32}: the tree is not a pure even chain, because the standard map
+does not fix one, so one is itself a preimage of four. The only odd input
+in the first five levels is one itself, whose hitting time is zero; the
+next odd input, five, appears at the fifth level. So no odd input above
+one reaches one in fewer than five standard steps. The accelerated map
+reaches one in a single step over the same segment, because the whole
+halving run happens at once. The converse therefore has to bridge a
+five-step standard clock to a one-step accelerated clock, and the
+composition `acceleratedStep_equiv_standardStep` is what licenses the clock
+change. -/
 example : standardTrajectory 5 4 = 2 := by decide
 example : standardTrajectory 5 5 = 1 := by decide
 example : acceleratedStep 5 = 1 := by native_decide
