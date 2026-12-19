@@ -573,10 +573,36 @@
       "native_axiom_names": []
     },
     {
+      "name": "CollatzResearch.PostR09Residual",
+      "simple_name": "PostR09Residual",
+      "module": "CollatzResearch.ResidualEquivalence",
+      "location": "Lean/CollatzResearch/ResidualEquivalence.lean:43",
+      "tier": "kernel_proof",
+      "approved_axioms": [
+        "propext"
+      ],
+      "native_axiom_owners": {},
+      "native_axiom_names": []
+    },
+    {
       "name": "CollatzResearch.ReachesOne",
       "simple_name": "ReachesOne",
       "module": "CollatzResearch.CoverageTree",
       "location": "Lean/CollatzResearch/CoverageTree.lean:170",
+      "tier": "kernel_proof",
+      "approved_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "native_axiom_owners": {},
+      "native_axiom_names": []
+    },
+    {
+      "name": "CollatzResearch.ResidualDescent",
+      "simple_name": "ResidualDescent",
+      "module": "CollatzResearch.ResidualEquivalence",
+      "location": "Lean/CollatzResearch/ResidualEquivalence.lean:47",
       "tier": "kernel_proof",
       "approved_axioms": [
         "Classical.choice",
@@ -824,6 +850,20 @@
       "module": "CollatzResearch.CoverageTree",
       "location": "Lean/CollatzResearch/CoverageTree.lean:130",
       "tier": "kernel_proof",
+      "approved_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "native_axiom_owners": {},
+      "native_axiom_names": []
+    },
+    {
+      "name": "CollatzResearch.accelerated_reaches_one_of_standard",
+      "simple_name": "accelerated_reaches_one_of_standard",
+      "module": "CollatzResearch.StandardMapBridge",
+      "location": "Lean/CollatzResearch/StandardMapBridge.lean:178",
+      "tier": "conditional_generic_theorem",
       "approved_axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -1291,7 +1331,7 @@
       "name": "CollatzResearch.exists_odd_normalization",
       "simple_name": "exists_odd_normalization",
       "module": "CollatzResearch.StandardMapBridge",
-      "location": "Lean/CollatzResearch/StandardMapBridge.lean:107",
+      "location": "Lean/CollatzResearch/StandardMapBridge.lean:116",
       "tier": "conditional_generic_theorem",
       "approved_axioms": [
         "Classical.choice",
@@ -2028,6 +2068,30 @@
       "native_axiom_names": []
     },
     {
+      "name": "CollatzResearch.standard_first_hit",
+      "simple_name": "standard_first_hit",
+      "module": "CollatzResearch.StandardMapBridge",
+      "location": "Lean/CollatzResearch/StandardMapBridge.lean:89",
+      "tier": "conditional_generic_theorem",
+      "approved_axioms": [],
+      "native_axiom_owners": {},
+      "native_axiom_names": []
+    },
+    {
+      "name": "CollatzResearch.standard_no_early_hit",
+      "simple_name": "standard_no_early_hit",
+      "module": "CollatzResearch.StandardMapBridge",
+      "location": "Lean/CollatzResearch/StandardMapBridge.lean:163",
+      "tier": "conditional_generic_theorem",
+      "approved_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "native_axiom_owners": {},
+      "native_axiom_names": []
+    },
+    {
       "name": "CollatzResearch.stepOk",
       "simple_name": "stepOk",
       "module": "CollatzResearch.ArithmeticWitness",
@@ -2612,6 +2676,20 @@
       ]
     },
     {
+      "name": "CollatzResearch.universalOddDescent_iff_residualDescent",
+      "simple_name": "universalOddDescent_iff_residualDescent",
+      "module": "CollatzResearch.ResidualEquivalence",
+      "location": "Lean/CollatzResearch/ResidualEquivalence.lean:49",
+      "tier": "kernel_proof",
+      "approved_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "native_axiom_owners": {},
+      "native_axiom_names": []
+    },
+    {
       "name": "CollatzResearch.universalOddDescent_of_family_cover",
       "simple_name": "universalOddDescent_of_family_cover",
       "module": "CollatzResearch.FamilyDescent",
@@ -2626,10 +2704,38 @@
       "native_axiom_names": []
     },
     {
+      "name": "CollatzResearch.universalOddDescent_of_singleton",
+      "simple_name": "universalOddDescent_of_singleton",
+      "module": "CollatzResearch.FamilyDescent",
+      "location": "Lean/CollatzResearch/FamilyDescent.lean:332",
+      "tier": "conditional_generic_theorem",
+      "approved_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "native_axiom_owners": {},
+      "native_axiom_names": []
+    },
+    {
+      "name": "CollatzResearch.universalStandardConvergence_iff_universalOddDescent",
+      "simple_name": "universalStandardConvergence_iff_universalOddDescent",
+      "module": "CollatzResearch.ResidualEquivalence",
+      "location": "Lean/CollatzResearch/ResidualEquivalence.lean:33",
+      "tier": "kernel_proof",
+      "approved_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "native_axiom_owners": {},
+      "native_axiom_names": []
+    },
+    {
       "name": "CollatzResearch.universal_standard_convergence_of_universal_odd_convergence",
       "simple_name": "universal_standard_convergence_of_universal_odd_convergence",
       "module": "CollatzResearch.StandardMapBridge",
-      "location": "Lean/CollatzResearch/StandardMapBridge.lean:139",
+      "location": "Lean/CollatzResearch/StandardMapBridge.lean:148",
       "tier": "conditional_generic_theorem",
       "approved_axioms": [
         "Classical.choice",
