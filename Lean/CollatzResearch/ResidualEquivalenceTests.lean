@@ -32,19 +32,26 @@ hitting time is zero, so the trajectory is at one before any step is
 taken. The converse's base case is exactly this:
 `accelerated_reaches_one_of_standard 1` produces the zero-step witness,
 and `standard_first_hit 1` reports the least hitting time zero rather
-than a later one. -/
+than a later one. Both are exercised here, so the docstring's claims are
+the file's claims. -/
 example : standardTrajectory 1 0 = 1 := by decide
 example : accelerated_orbit 1 0 = 1 := rfl
 example : acceleratedStep 1 = 1 := by native_decide
+example : ReachesOne 1 := accelerated_reaches_one_of_standard 1 (by decide) ⟨0, by decide⟩
+example : ∃ k, standardTrajectory 1 k = 1 ∧ ∀ j, j < k → standardTrajectory 1 j ≠ 1 :=
+  standard_first_hit 1 ⟨0, by decide⟩
 
 /-- **Trace 2: the smallest odd hitting time is five, at the input five.
 
 Five reaches one after five standard steps: five, sixteen, eight, four,
 two, one. It realises the smallest standard hitting time among odd inputs
-above one: three is the only smaller odd input above one, and it reaches
-one later, at step seven. The accelerated map reaches one in a single step
-over the same segment, because the whole halving run happens at once. The
-converse therefore has to bridge a five-step standard clock to a one-step
+above one, and the reason is the shape of the preimage tree of one under
+the standard map: the preimages of one are two, then four, then eight,
+then sixteen, and each of those is even. So the only odd input that
+reaches one within four standard steps is one itself, whose hitting time
+is zero. The accelerated map reaches one in a single step over the same
+segment, because the whole halving run happens at once. The converse
+therefore has to bridge a five-step standard clock to a one-step
 accelerated clock, and the composition `acceleratedStep_equiv_standardStep`
 is what licenses the clock change. -/
 example : standardTrajectory 5 4 = 2 := by decide
