@@ -98,3 +98,6 @@ import CollatzResearch.AscentMacroTests
 -- Story R12: a formal obstruction to the R11-state ranking approach.
 import CollatzResearch.R12Obstruction
 import CollatzResearch.R12ObstructionTests
+
+import CollatzResearch.ResidualEquivalence
+import CollatzResearch.ResidualEquivalenceTests
