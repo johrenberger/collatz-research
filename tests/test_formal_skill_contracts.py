@@ -129,3 +129,13 @@ def test_manual_fallback_preserves_controller_gate() -> None:
     assert "unverified required review provenance block" in workflow
     assert "Only the maintainer may merge" in workflow
     assert "does not automatically enforce budgets, tool isolation" in workflow
+
+
+def test_manual_fallback_stop_and_review_requirements() -> None:
+    workflow = (ROOT / ".openclaw/skills/formal-math-workflow/SKILL.md").read_text(encoding="utf-8")
+    fallback = workflow.split("## Separately authorized manual fallback", 1)[1].split(
+        "## Load only what the current state needs", 1
+    )[0]
+    fallback = " ".join(fallback.split())
+    assert "Stop and ask the owner if the limit is reached, state is uncertain" in fallback
+    assert "require separate mathematical and formal verification reviews" in fallback
