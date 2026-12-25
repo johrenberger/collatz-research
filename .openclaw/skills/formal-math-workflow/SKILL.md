@@ -57,6 +57,43 @@ and its recovery and enforcement tests have been independently reviewed and
 verified for the installed version.
 This gate does not prohibit separately authorized work outside this workflow.
 
+## Separately authorized manual fallback
+
+This is a distinct, human-supervised process, not an invocation, resumption,
+or implementation of the formal-math controller. The availability gate above
+remains fail-closed. The fallback applies only when the owner explicitly authorizes this
+fallback for a named story and accepts its limitations. The fallback itself
+must be reviewed and merged before it is used. It does not waive repository
+review policies or the maintainer's merge authority.
+
+Before edits, record the owner authorization, story, scope, permitted files,
+base commit, clean worktree status, finite token and active-time limits, review
+round and repair limits, and a stop/escalation condition in a durable handoff.
+Record actual usage where available; if it cannot be measured reliably,
+disclose that limitation and stop before the declared limit might be exceeded.
+Do not silently increase a limit. Stop and ask the owner if the limit is reached,
+state is uncertain, scope changes, or an architectural/trust-boundary decision
+is required. Reconcile the handoff with git and evidence before resuming; if
+it cannot be reconciled, stop. A handoff is not a controller checkpoint.
+
+Preserve the story's exact claim and validation requirements. No new admissions
+or unapproved trust-boundary changes; record commands, results, proof dependencies,
+base and exact final head. For consequential formal changes require separate
+mathematical and formal verification reviews, each independent of the implementer
+and blind to the other's initial verdict, under the applicable repository review
+protocol. Record role, review evidence and exact head. A new head invalidates
+prior approvals. Missing or conflicting reviews, unresolved P0/P1 findings,
+failed or missing required CI, or unverified required review provenance block
+readiness; escalate rather than represent an unavailable guarantee as satisfied.
+Only the maintainer may merge; no automatic merge.
+
+This manual process does not automatically enforce budgets, tool isolation,
+review provenance, or recovery. Separate session identifiers alone do not
+prove authenticated independence; see issues #161 and #162. Do not claim
+controller dispatch, durable typed checkpoints, runtime attestations, or
+budget enforcement. Record which checks were performed and their limitations.
+This fallback does not resolve #160, #161 or #162.
+
 ## Load only what the current state needs
 
 At every state entry, read the story's record through the verified working-state
