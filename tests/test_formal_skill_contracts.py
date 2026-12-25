@@ -121,9 +121,7 @@ def test_migration_preserves_budget_and_enables_three_round_ceiling(tmp_path: Pa
 
 
 def test_manual_fallback_preserves_controller_gate() -> None:
-    workflow = (ROOT / ".openclaw/skills/formal-math-workflow/SKILL.md").read_text(
-        encoding="utf-8"
-    )
+    workflow = (ROOT / ".openclaw/skills/formal-math-workflow/SKILL.md").read_text(encoding="utf-8")
     assert "Do not start or resume a\nstory under this workflow" in workflow
     assert "availability gate above\nremains fail-closed" in workflow
     assert "owner explicitly authorizes" in workflow
