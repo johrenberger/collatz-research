@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import importlib.util
 import json
+import sqlite3
 from pathlib import Path
 
 import pytest
@@ -43,8 +44,14 @@ def test_build_query_provenance_and_staleness(
         r["manifest_tier"] == "unclassified" and r["manifest_approved_axioms"] is None
         for r in result["results"]
     )
-    search.query(db, "ResidualDescent", "HEAD~1")
-    assert json.loads(capsys.readouterr().out)["stale"]
+    # Simulate an older index without relying on parent history in a shallow clone.
+    with sqlite3.connect(db) as con:
+        con.execute("UPDATE meta SET sha = ?", ("0" * 40,))
+    search.query(db, "ResidualDescent", "HEAD")
+    stale = json.loads(capsys.readouterr().out)
+    assert stale["stale"]
+    assert stale["source_sha"] == "0" * 40
+    assert stale["comparison_sha"] == built["source_sha"]
     with pytest.raises(ValueError, match="already exists"):
         search.build(db, "HEAD")
 
