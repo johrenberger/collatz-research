@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import sqlite3
 import subprocess
@@ -47,13 +48,19 @@ def build(db: Path, ref: str) -> None:
     db = db.resolve()
     if db.is_relative_to(ROOT):
         raise ValueError("index must be outside the repository checkout")
-    if db.exists():
-        raise ValueError("index already exists; choose a fresh path")
     sha = git("rev-parse", "--verify", f"{ref}^{{commit}}").strip()
     paths = git("ls-tree", "-r", "--name-only", sha).splitlines()
     manifest = json.loads(git("show", f"{sha}:{MANIFEST}"))
-    records = {(r["location"].split(":")[0], r["simple_name"]): r for r in manifest["results"]}
+    records = {}
+    for record in manifest["results"]:
+        path, line = record["location"].rsplit(":", 1)
+        records[(path, int(line), record["simple_name"])] = record
     db.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        fd = os.open(db, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
+    except FileExistsError as exc:
+        raise ValueError("index already exists; choose a fresh path") from exc
+    os.close(fd)
     try:
         with sqlite3.connect(db) as con:
             con.executescript(
@@ -73,7 +80,7 @@ def build(db: Path, ref: str) -> None:
                     else None
                 )
                 for start, end, name, body in chunks(path, git("show", f"{sha}:{path}")):
-                    rec = records.get((path, name))
+                    rec = records.get((path, start, name))
                     con.execute(
                         "INSERT INTO chunks VALUES (?,?,?,?,?,?,?,?)",
                         (

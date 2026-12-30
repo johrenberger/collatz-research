@@ -35,3 +35,44 @@ FTS on top-five relevance, citation accuracy, latency and index/build size. Meas
 before claiming improvement. Consider pinned Mathlib and local embeddings only
 after the baseline evaluation, and do not send corpus data to an external provider
 without explicit authorization. This pilot does not modify the proof workflow.
+
+## Initial baseline (2026-12-30)
+
+Dataset: `benchmarks/research-search.json`; source commit
+`26188be2b0cf37bf4572b2afd7871a0a7abaac73`. The implementer selected both
+questions and one known-relevant source path per answerable case; relevance
+judgments are not independently reviewed or exhaustive. The ten held-out cases
+were declared separately from the ten tuning cases, but were authored together,
+so treat this as an exploratory split, not an independent generalization test.
+Each half contains five exact symbol queries, four natural-language queries, and
+one synthetic no-match query.
+
+Reproduce using a fresh index path outside the checkout:
+
+```sh
+python3 scripts/research_search.py build /absolute/path/index.sqlite --ref 26188be2b0cf37bf4572b2afd7871a0a7abaac73
+python3 scripts/benchmark_research_search.py /absolute/path/index.sqlite > /absolute/path/results.json
+```
+
+On one local run, the index was 1,134,592 bytes and built in 0.298 seconds.
+For each half, the designated source path was in the top five for 8/9 answerable
+FTS queries and 5/9 raw `git grep` queries. Each method returned no result for
+both synthetic no-match cases. Median subprocess wall times, including startup,
+were 57.66 ms FTS versus 7.31 ms grep on tuning; held-out medians were 55.85 ms
+versus 6.69 ms. Results depend on machine and cache state. The benchmark sends
+the entire natural-language query verbatim to case-insensitive fixed-string grep;
+that is a deliberately simple raw-query baseline, not a capable human searcher
+choosing keywords. FTS ranks chunks while grep lists unique files, so top-five
+units differ and duplicate FTS chunks can reduce path diversity.
+
+All 89 returned FTS ranges were within their source files. For the 66 named
+results, the indicated start line contained the extracted name; 23 unnamed
+preambles were not subject to that name check. These checks do **not** establish
+semantic relevance, correct Lean declaration boundaries, complete hypotheses,
+or valid proof/axiom claims. The excluded approved-axiom manifest is used for
+metadata only, not text search. The benchmark did not evaluate retrieval of the
+actual axiom dependency set, Mathlib, embeddings, or stale external documents.
+The two named misses in this run were questions about the theorem-status ledger.
+No embedding model has been evaluated, and this result does not establish a vector
+search benefit. A broader, independently judged benchmark and alternative keyword
+baselines are needed before choosing production architecture.

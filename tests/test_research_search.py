@@ -52,3 +52,50 @@ def test_build_query_provenance_and_staleness(
 def test_index_inside_checkout_rejected() -> None:
     with pytest.raises(ValueError, match="outside"):
         search.build(ROOT / "should-not-exist.sqlite", "HEAD")
+
+
+def test_existing_file_is_not_overwritten(tmp_path: Path) -> None:
+    db = tmp_path / "existing.sqlite"
+    db.write_bytes(b"preserve")
+    with pytest.raises(ValueError, match="already exists"):
+        search.build(db, "HEAD")
+    assert db.read_bytes() == b"preserve"
+
+
+def test_name_match_requires_exact_path_and_line(
+    tmp_path: Path, capsys: pytest.CaptureFixture
+) -> None:
+    db = tmp_path / "index.sqlite"
+    search.build(db, "HEAD")
+    capsys.readouterr()
+    search.query(db, "ResidualDescent", "HEAD")
+    result = json.loads(capsys.readouterr().out)
+    record = next(r for r in result["results"] if r["name"] == "ResidualDescent")
+    assert record["path"] == "Lean/CollatzResearch/ResidualEquivalence.lean"
+    assert record["manifest_tier"] != "unclassified"
+
+
+def test_manifest_mismatch_does_not_assign_metadata(
+    tmp_path: Path, capsys: pytest.CaptureFixture, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    manifest = {
+        "results": [{"location": "Lean/X.lean:99", "simple_name": "foo", "tier": "kernel_proof"}]
+    }
+
+    def fake_git(*args: str) -> str:
+        if args[0] == "rev-parse":
+            return "a" * 40
+        if args[0] == "ls-tree":
+            return "Lean/X.lean\n"
+        if args[-1].endswith(search.MANIFEST):
+            return json.dumps(manifest)
+        return "theorem foo : True := by trivial\n"
+
+    monkeypatch.setattr(search, "git", fake_git)
+    db = tmp_path / "index.sqlite"
+    search.build(db, "HEAD")
+    capsys.readouterr()
+    search.query(db, "foo", "HEAD")
+    record = json.loads(capsys.readouterr().out)["results"][0]
+    assert record["manifest_tier"] == "unclassified"
+    assert record["manifest_approved_axioms"] is None
