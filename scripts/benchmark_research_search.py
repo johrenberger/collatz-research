@@ -13,6 +13,35 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def grep_matches(data: bytes, sha: str) -> list[dict]:
+    """Parse Git's NUL-delimited filename and line number, retaining the first five hits."""
+    matches = []
+    while data and len(matches) < 5:
+        path, data = data.split(b"\0", 1)
+        line, data = data.split(b"\0", 1)
+        _, separator, data = data.partition(b"\n")
+        if not separator:
+            raise ValueError("unterminated git grep match")
+        matches.append(
+            {
+                "path": path.decode("utf-8").removeprefix(sha + ":"),
+                "start_line": int(line),
+                "end_line": int(line),
+            }
+        )
+    return matches
+
+
+def citation_hit(results: list[dict], ranges: list[dict]) -> bool:
+    # Anchor containment prevents a large unrelated chunk merely overlapping a target.
+    return any(
+        result["path"] == target["path"]
+        and target["start_line"] <= result["start_line"] <= target["end_line"]
+        for result in results
+        for target in ranges
+    )
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("db", type=Path)
@@ -28,16 +57,16 @@ def main() -> None:
     for case in cases["cases"]:
         t0 = time.perf_counter()
         proc = subprocess.run(
-            ["git", "grep", "-i", "-F", "-l", "--", case["query"], sha, "--", *paths],
+            ["git", "grep", "-i", "-F", "-n", "-z", "--", case["query"], sha, "--", *paths],
             cwd=ROOT,
             capture_output=True,
-            text=True,
             check=False,
         )
         grep_ms = 1000 * (time.perf_counter() - t0)
         if proc.returncode not in (0, 1):
-            raise RuntimeError(proc.stderr)
-        grep_paths = [line.removeprefix(sha + ":") for line in proc.stdout.splitlines()][:5]
+            raise RuntimeError(proc.stderr.decode("utf-8", errors="replace"))
+        grep_results = grep_matches(proc.stdout, sha)
+        grep_paths = [r["path"] for r in grep_results]
         t0 = time.perf_counter()
         query = subprocess.run(
             [
@@ -72,6 +101,16 @@ def main() -> None:
                 "query": case["query"],
                 "relevant": case["relevant"],
                 "grep_paths": grep_paths,
+                "grep_results": grep_results,
+                "judged_ranges": case.get("judged_ranges", []),
+                "grep_citation_hit": (
+                    citation_hit(grep_results, case["judged_ranges"])
+                    if case.get("judged_ranges")
+                    else None
+                ),
+                "fts_citation_hit": (
+                    citation_hit(fts, case["judged_ranges"]) if case.get("judged_ranges") else None
+                ),
                 "fts_results": fts,
                 "grep_hit": bool(expected.intersection(grep_paths)) if expected else None,
                 "fts_hit": bool(expected.intersection(fts_paths)) if expected else None,
@@ -87,7 +126,7 @@ def main() -> None:
                 "source_sha": sha,
                 "index_bytes": args.db.stat().st_size,
                 "method": (
-                    "Raw query to git grep -i -F -l versus FTS OR tokens; top five files/chunks; "
+                    "Raw git grep -i -F -n -z versus FTS OR; top five lines/chunks; "
                     "timings include startup. Range validity is not semantic accuracy."
                 ),
                 "cases": results,

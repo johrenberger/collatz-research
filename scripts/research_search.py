@@ -49,7 +49,7 @@ def build(db: Path, ref: str) -> None:
     if db.is_relative_to(ROOT):
         raise ValueError("index must be outside the repository checkout")
     sha = git("rev-parse", "--verify", f"{ref}^{{commit}}").strip()
-    paths = git("ls-tree", "-r", "--name-only", sha).splitlines()
+    paths = git("ls-tree", "-rz", "--name-only", sha).split("\0")
     manifest = json.loads(git("show", f"{sha}:{MANIFEST}"))
     records = {}
     for record in manifest["results"]:

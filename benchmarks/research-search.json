@@ -2,25 +2,225 @@
   "source_sha": "26188be2b0cf37bf4572b2afd7871a0a7abaac73",
   "judgment_method": "Manually selected source files by direct inspection of repository names and declarations; one known relevant path per answerable question, not an exhaustive relevance set. These are development judgments, not independent review.",
   "cases": [
-    {"id":"t01","split":"tuning","query":"ResidualDescent","relevant":["Lean/CollatzResearch/ResidualEquivalence.lean"]},
-    {"id":"t02","split":"tuning","query":"macro_prefix","relevant":["Lean/CollatzResearch/AscentMacro.lean"]},
-    {"id":"t03","split":"tuning","query":"r12_universal_strict_decrease_obstruction","relevant":["Lean/CollatzResearch/R12Obstruction.lean"]},
-    {"id":"t04","split":"tuning","query":"standard_first_hit","relevant":["Lean/CollatzResearch/StandardMapBridge.lean"]},
-    {"id":"t05","split":"tuning","query":"universalOddDescent_iff_residualDescent","relevant":["Lean/CollatzResearch/ResidualEquivalence.lean"]},
-    {"id":"t06","split":"tuning","query":"What remains open in the convergence frontier?","relevant":["docs/convergence-frontier.md"]},
-    {"id":"t07","split":"tuning","query":"Why does a two state affine rank fail to decrease?","relevant":["docs/r12-obstruction.md"]},
-    {"id":"t08","split":"tuning","query":"How is the macro ascent prefix represented?","relevant":["Lean/CollatzResearch/AscentMacro.lean"]},
-    {"id":"t09","split":"tuning","query":"Which results are checked and what are their hypotheses?","relevant":["docs/theorem-status.md"]},
-    {"id":"t10","split":"tuning","query":"unicorn quasar watermelon 918273","relevant":[]},
-    {"id":"h01","split":"held_out","query":"PostR09Residual","relevant":["Lean/CollatzResearch/ResidualEquivalence.lean"]},
-    {"id":"h02","split":"held_out","query":"macro_endpoint","relevant":["Lean/CollatzResearch/AscentMacro.lean"]},
-    {"id":"h03","split":"held_out","query":"r12_macro_27","relevant":["Lean/CollatzResearch/R12Obstruction.lean"]},
-    {"id":"h04","split":"held_out","query":"universalStandardConvergence_iff_universalOddDescent","relevant":["Lean/CollatzResearch/ResidualEquivalence.lean"]},
-    {"id":"h05","split":"held_out","query":"valuation_pow_two_mul_odd","relevant":["Lean/CollatzResearch/AscentMacro.lean"]},
-    {"id":"h06","split":"held_out","query":"Which residual classes remain after R09?","relevant":["Lean/CollatzResearch/ResidualEquivalence.lean"]},
-    {"id":"h07","split":"held_out","query":"Which obstruction demonstrates that a rank is not universally decreasing?","relevant":["docs/r12-obstruction.md"]},
-    {"id":"h08","split":"held_out","query":"Where are theorem statuses and proof assumptions listed?","relevant":["docs/theorem-status.md"]},
-    {"id":"h09","split":"held_out","query":"What is the least hitting time for the standard map?","relevant":["Lean/CollatzResearch/StandardMapBridge.lean"]},
-    {"id":"h10","split":"held_out","query":"zircon pineapple observatory 714092","relevant":[]}
-  ]
+    {
+      "id": "t01",
+      "split": "tuning",
+      "query": "ResidualDescent",
+      "relevant": [
+        "Lean/CollatzResearch/ResidualEquivalence.lean"
+      ]
+    },
+    {
+      "id": "t02",
+      "split": "tuning",
+      "query": "macro_prefix",
+      "relevant": [
+        "Lean/CollatzResearch/AscentMacro.lean"
+      ]
+    },
+    {
+      "id": "t03",
+      "split": "tuning",
+      "query": "r12_universal_strict_decrease_obstruction",
+      "relevant": [
+        "Lean/CollatzResearch/R12Obstruction.lean"
+      ]
+    },
+    {
+      "id": "t04",
+      "split": "tuning",
+      "query": "standard_first_hit",
+      "relevant": [
+        "Lean/CollatzResearch/StandardMapBridge.lean"
+      ]
+    },
+    {
+      "id": "t05",
+      "split": "tuning",
+      "query": "universalOddDescent_iff_residualDescent",
+      "relevant": [
+        "Lean/CollatzResearch/ResidualEquivalence.lean"
+      ]
+    },
+    {
+      "id": "t06",
+      "split": "tuning",
+      "query": "What remains open in the convergence frontier?",
+      "relevant": [
+        "docs/convergence-frontier.md"
+      ]
+    },
+    {
+      "id": "t07",
+      "split": "tuning",
+      "query": "Why does a two state affine rank fail to decrease?",
+      "relevant": [
+        "docs/r12-obstruction.md"
+      ]
+    },
+    {
+      "id": "t08",
+      "split": "tuning",
+      "query": "How is the macro ascent prefix represented?",
+      "relevant": [
+        "Lean/CollatzResearch/AscentMacro.lean"
+      ]
+    },
+    {
+      "id": "t09",
+      "split": "tuning",
+      "query": "Which results are checked and what are their hypotheses?",
+      "relevant": [
+        "docs/theorem-status.md"
+      ]
+    },
+    {
+      "id": "t10",
+      "split": "tuning",
+      "query": "unicorn quasar watermelon 918273",
+      "relevant": []
+    },
+    {
+      "id": "h01",
+      "split": "held_out",
+      "query": "PostR09Residual",
+      "relevant": [
+        "Lean/CollatzResearch/ResidualEquivalence.lean"
+      ],
+      "judged_ranges": [
+        {
+          "path": "Lean/CollatzResearch/ResidualEquivalence.lean",
+          "start_line": 43,
+          "end_line": 46
+        }
+      ]
+    },
+    {
+      "id": "h02",
+      "split": "held_out",
+      "query": "macro_endpoint",
+      "relevant": [
+        "Lean/CollatzResearch/AscentMacro.lean"
+      ],
+      "judged_ranges": [
+        {
+          "path": "Lean/CollatzResearch/AscentMacro.lean",
+          "start_line": 40,
+          "end_line": 50
+        }
+      ]
+    },
+    {
+      "id": "h03",
+      "split": "held_out",
+      "query": "r12_macro_27",
+      "relevant": [
+        "Lean/CollatzResearch/R12Obstruction.lean"
+      ],
+      "judged_ranges": [
+        {
+          "path": "Lean/CollatzResearch/R12Obstruction.lean",
+          "start_line": 14,
+          "end_line": 28
+        }
+      ]
+    },
+    {
+      "id": "h04",
+      "split": "held_out",
+      "query": "universalStandardConvergence_iff_universalOddDescent",
+      "relevant": [
+        "Lean/CollatzResearch/ResidualEquivalence.lean"
+      ],
+      "judged_ranges": [
+        {
+          "path": "Lean/CollatzResearch/ResidualEquivalence.lean",
+          "start_line": 33,
+          "end_line": 41
+        }
+      ]
+    },
+    {
+      "id": "h05",
+      "split": "held_out",
+      "query": "valuation_pow_two_mul_odd",
+      "relevant": [
+        "Lean/CollatzResearch/AscentMacro.lean"
+      ],
+      "judged_ranges": [
+        {
+          "path": "Lean/CollatzResearch/AscentMacro.lean",
+          "start_line": 108,
+          "end_line": 124
+        }
+      ]
+    },
+    {
+      "id": "h06",
+      "split": "held_out",
+      "query": "Which residual classes remain after R09?",
+      "relevant": [
+        "Lean/CollatzResearch/ResidualEquivalence.lean"
+      ],
+      "judged_ranges": [
+        {
+          "path": "Lean/CollatzResearch/ResidualEquivalence.lean",
+          "start_line": 43,
+          "end_line": 46
+        }
+      ]
+    },
+    {
+      "id": "h07",
+      "split": "held_out",
+      "query": "Which obstruction demonstrates that a rank is not universally decreasing?",
+      "relevant": [
+        "docs/r12-obstruction.md"
+      ],
+      "judged_ranges": [
+        {
+          "path": "docs/r12-obstruction.md",
+          "start_line": 1,
+          "end_line": 5
+        }
+      ]
+    },
+    {
+      "id": "h08",
+      "split": "held_out",
+      "query": "Where are theorem statuses and proof assumptions listed?",
+      "relevant": [
+        "docs/theorem-status.md"
+      ],
+      "judged_ranges": [
+        {
+          "path": "docs/theorem-status.md",
+          "start_line": 1,
+          "end_line": 159
+        }
+      ]
+    },
+    {
+      "id": "h09",
+      "split": "held_out",
+      "query": "What is the least hitting time for the standard map?",
+      "relevant": [
+        "Lean/CollatzResearch/StandardMapBridge.lean"
+      ],
+      "judged_ranges": [
+        {
+          "path": "Lean/CollatzResearch/StandardMapBridge.lean",
+          "start_line": 87,
+          "end_line": 94
+        }
+      ]
+    },
+    {
+      "id": "h10",
+      "split": "held_out",
+      "query": "zircon pineapple observatory 714092",
+      "relevant": []
+    }
+  ],
+  "citation_judgment_method": "Manually inspected one target declaration or section per answerable held-out case at source_sha; anchor-line inclusion is a proxy for relevance, not exhaustive or independent."
 }

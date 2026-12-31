@@ -3,6 +3,7 @@ from __future__ import annotations
 import importlib.util
 import json
 import sqlite3
+import subprocess
 from pathlib import Path
 
 import pytest
@@ -93,7 +94,7 @@ def test_manifest_mismatch_does_not_assign_metadata(
         if args[0] == "rev-parse":
             return "a" * 40
         if args[0] == "ls-tree":
-            return "Lean/X.lean\n"
+            return "Lean/X.lean\0"
         if args[-1].endswith(search.MANIFEST):
             return json.dumps(manifest)
         return "theorem foo : True := by trivial\n"
@@ -106,3 +107,39 @@ def test_manifest_mismatch_does_not_assign_metadata(
     record = json.loads(capsys.readouterr().out)["results"][0]
     assert record["manifest_tier"] == "unclassified"
     assert record["manifest_approved_axioms"] is None
+
+
+def test_tracked_unicode_lean_filename_is_indexed(
+    tmp_path: Path, capsys: pytest.CaptureFixture, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    repo = tmp_path / "repo"
+    repo.mkdir()
+    subprocess.run(["git", "init", "-q", str(repo)], check=True)
+    (repo / "Lean").mkdir()
+    (repo / "Lean" / "Ω.lean").write_text("theorem unicodeWitness : True := by trivial\n")
+    (repo / "docs").mkdir()
+    (repo / "docs" / "theorem-axiom-manifest.json").write_text('{"results": []}')
+    subprocess.run(["git", "-C", str(repo), "add", "."], check=True)
+    subprocess.run(
+        [
+            "git",
+            "-C",
+            str(repo),
+            "-c",
+            "user.name=Test",
+            "-c",
+            "user.email=test@example.com",
+            "commit",
+            "-qm",
+            "fixture",
+        ],
+        check=True,
+    )
+    monkeypatch.setattr(search, "ROOT", repo)
+    db = tmp_path / "unicode.sqlite"
+    search.build(db, "HEAD")
+    capsys.readouterr()
+    search.query(db, "unicodeWitness", "HEAD")
+    result = json.loads(capsys.readouterr().out)
+    assert result["results"][0]["path"] == "Lean/Ω.lean"
+    assert result["results"][0]["start_line"] == 1

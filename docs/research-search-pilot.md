@@ -58,12 +58,12 @@ On one local run, the index was 1,134,592 bytes and built in 0.298 seconds.
 For each half, the designated source path was in the top five for 8/9 answerable
 FTS queries and 5/9 raw `git grep` queries. Each method returned no result for
 both synthetic no-match cases. Median subprocess wall times, including startup,
-were 57.66 ms FTS versus 7.31 ms grep on tuning; held-out medians were 55.85 ms
-versus 6.69 ms. Results depend on machine and cache state. The benchmark sends
+were 57.83 ms FTS versus 7.89 ms grep on tuning; held-out medians were 58.16 ms
+versus 7.32 ms. Results depend on machine and cache state. The benchmark sends
 the entire natural-language query verbatim to case-insensitive fixed-string grep;
 that is a deliberately simple raw-query baseline, not a capable human searcher
-choosing keywords. FTS ranks chunks while grep lists unique files, so top-five
-units differ and duplicate FTS chunks can reduce path diversity.
+choosing keywords. FTS ranks chunks while grep returns matching lines, so top-five units differ;
+multiple lines or chunks from one file can reduce path diversity.
 
 All 89 returned FTS ranges were within their source files. For the 66 named
 results, the indicated start line contained the extracted name; 23 unnamed
@@ -76,3 +76,17 @@ The two named misses in this run were questions about the theorem-status ledger.
 No embedding model has been evaluated, and this result does not establish a vector
 search benefit. A broader, independently judged benchmark and alternative keyword
 baselines are needed before choosing production architecture.
+
+### Judged citation ranges
+
+For the nine answerable held-out queries, the dataset now records one manually
+selected target declaration or section range per query at the pinned revision.
+The benchmark captures `git grep -n -z` file and line numbers. A citation hit
+requires a result's path and its *start line* (for FTS, the chunk anchor; for
+grep, the matched line) to fall within a judged range. Both methods are scored
+against the same ranges and limited to five results. On the local run, grep
+scored 5/9 and FTS 6/9 citation hits. These are top-five hit rates on a small,
+non-exhaustive, self-judged set, not precision, independent validation, or proof
+of semantic accuracy. A broad section, especially the theorem ledger, can make
+the anchor test permissive; the cited source still needs human inspection.
+The synthetic no-answer case has no judged range and is reported separately.
